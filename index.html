@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Una red de documentos, obras y espacios entre el Museo de la Solidaridad, el Instituto Di Tella y una intervención hipotética.">
+<title>Lugar entre</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header><span>LATITUD SUR 2026</span><a href="https://docs.google.com/spreadsheets/d/1Y6xTt1cpGYax2LEtk3vlsKR9suu2gFe28tF3QjsdLHI/edit">Archivo de datos</a></header>
+<main>
+  <section class="home" aria-labelledby="home-title">
+    <div class="hero"><h1 id="home-title">Lugar entre</h1><p>Museo de la Solidaridad · Instituto Di Tella · Encuentro hipotético</p></div>
+    <div class="network" aria-label="Red de piezas. Selecciona una imagen para seguir sus conexiones."></div>
+    <div class="network-key"><span><i class="related"></i>Relación entre piezas del archivo</span><span><i class="proposal"></i>Vínculo con la propuesta del grupo</span></div>
+  </section>
+  <section class="branch" hidden aria-labelledby="branch-title">
+    <nav class="branch-top" aria-label="Navegación del recorrido"><button type="button" id="open-network">Volver a la red</button><button type="button" id="back-branch" hidden>Volver a la pieza anterior</button></nav>
+    <div class="branch-intro" aria-live="polite"></div>
+    <div class="network branch-graph" aria-label="Pieza seleccionada y todas sus conexiones directas"></div>
+  </section>
+</main>
+<dialog id="letter-reader" aria-labelledby="reader-title">
+  <div class="reader-top"><div><h2 id="reader-title"></h2><p class="meta" id="reader-count"></p></div><form method="dialog"><button type="submit">Cerrar</button></form></div>
+  <div class="reader-pages"></div>
+</dialog>
+<footer><a href="https://miro.com/app/board/uXjVEJOoNhU=/?moveToWidget=3458764691716805032&amp;cot=14">Cartografía en Miro</a></footer>
+<script src="catalogo.js"></script>
+<script src="tablero.js"></script>
+</body>
+</html>
+
