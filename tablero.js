@@ -117,6 +117,24 @@ for (const [id,name,description] of researchRecords) {
 const leParc = [];
 Object.assign(leParc,{0:'LE-PARC',2:'Julio Le Parc',3:'Persona',5:'En 1964 participó en el Premio Internacional Di Tella y el Instituto adquirió Inestabilidad. Donó una obra al Museo de la Solidaridad en 1972. Más tarde volvió a donar al MIRSA y, tras el contacto de Miria Contreras, sugirió artistas residentes en Francia para la red de apoyo.',7:'1964–1977',11:'Di Tella y Museo de la Solidaridad',12:leParcSolidarity,13:'Resistencia y continuidad'});
 records.set(leParc[0],{row:leParc,index:-1});
+const debutCatalog = 'https://www.mssa.cl/wp-content/uploads/2018/09/catalogo_debut_bilingue_descarga.pdf';
+const sharedArtists = [
+  ['NOE','Luis Felipe Noé','1964–1976','Participó en el Premio Internacional Di Tella de 1964. Esto no tiene nombre II (1976) integra la colección del MSSA.',leParcAward,'https://carnegieart.org/wp-content/uploads/2022/09/23_LabelTexts_CI58.pdf','E30'],
+  ['BERNI','Antonio Berni','Década de 1960','Expuso en el Di Tella y tiene obra registrada en la colección del MSSA.','https://www.utdt.edu/ver_contenido.php?id_contenido=1608&id_item_menu=3365',debutCatalog,'E21'],
+  ['PORTER','Liliana Porter','1968–1969','Presentó una muestra postal en Experiencias 69 I. El MSSA conserva fotograbados de la carpeta Wrinkle, fechados en 1968.','https://icaa.mfah.org/s/es/item/773755',debutCatalog,'E21'],
+  ['PATERNOSTO','César Paternosto','1966–1971','Participó en el Premio Nacional Di Tella de 1966. Modelo para armar, fechado en 1971, figura en la colección del MSSA.','https://media.bellasartes.gob.ar/h/Publicaciones/paternosto.pdf',debutCatalog,'E30'],
+  ['SAKAI','Kazuya Sakai','1960–1972','Fue invitado al primer Premio Di Tella en 1960. Donó al Museo de la Solidaridad un acrílico de gran formato, Sin título.','https://icaa.mfah.org/s/en/item/755026','https://www.mssa.cl/wp-content/uploads/2016/05/Folio-046-A-los-artistas-del-mundo.pdf','E30'],
+  ['ESPINOSA','Manuel Espinosa','1967–1973','Expuso en el Di Tella en 1967. Una carta de 1973 registra su gestión para que Agnes Denes contribuyera al Museo de la Solidaridad.','https://repositorio.utdt.edu/server/api/core/bitstreams/03881d66-8653-426f-b0a9-450e9da0866d/content','https://revistas.usp.br/ars/pt_BR/article/download/176140/167589/461529','E21'],
+  ['OCAMPO','Miguel Ocampo','1960–1972','Fue invitado al primer Premio Di Tella en 1960. Una obra suya fechada en 1972 figura entre las piezas cuya incorporación al MSSA documenta el Consejo de Monumentos.','https://icaa.mfah.org/s/en/item/755026','https://www.monumentos.gob.cl/sites/default/files/articles-74868_documento_01.pdf','E30'],
+  ['BONEVARDI','Marcelo Bonevardi','1972','Drawing (dibujando), de 1972, figura entre las obras inventariadas para el MSSA.','', 'https://www.monumentos.gob.cl/sites/default/files/articles-74868_documento_01.pdf','']
+];
+const artistSources = new Map();
+for (const [id,name,dates,description,diTellaSource,museumSource] of sharedArtists) {
+  const row = [];
+  Object.assign(row,{0:id,2:name,3:'Persona',5:description,7:dates,11:diTellaSource?'Di Tella y Museo de la Solidaridad':'Museo de la Solidaridad',12:museumSource,13:'Trayectorias de artistas'});
+  records.set(id,{row,index:-1});
+  artistSources.set(id,diTellaSource);
+}
 const letters = [...records.keys()].filter(id => /^E(5[6-9]|6[0-9]|7[0-7])$/.test(id));
 const letterThreads = [
   {name:'Territorios', color:'#6ed897', notes:[
@@ -174,6 +192,10 @@ const sharedArtistEdges = [
   {a:'LE-PARC',b:'E02',thread:letterThreads[2],kind:'documental',note:'Le Parc volvió a donar obras al MIRSA y colaboró en la red francesa.'},
   {a:'LE-PARC',b:'E47',thread:letterThreads[2],kind:'documental',note:'Tras el contacto de Miria Contreras, Le Parc sugirió nombres de artistas residentes en Francia.'}
 ];
+for (const [id,,,description,,,entry] of sharedArtists) {
+  if (entry) sharedArtistEdges.push({a:id,b:entry,thread:letterThreads[3],kind:'documental',note:description.split('. ')[0]+'.'});
+  sharedArtistEdges.push({a:id,b:id==='ESPINOSA'?'E16':'E01',thread:letterThreads[id==='ESPINOSA'?2:3],kind:'documental',note:id==='ESPINOSA'?'La correspondencia documenta su gestión de una posible donación.':'La ficha de la pieza enlaza al registro de su obra en la colección.'});
+}
 const coloredEdges = [...letterEdges,...diTellaNetworks.flatMap(({thread,edges})=>edges.map(([a,b])=>({a,b,thread}))),...sharedArtistEdges];
 function threadNote(id,thread) {
   if (id==='LE-PARC') {
@@ -321,7 +343,7 @@ function sourceDetails(id) {
   if (id === 'E56') details.append(element('p','Envío sin confirmar.'));
   if (imageCredits[id]) details.append(element('p',imageCredits[id].label));
   if (letterPages[id]?.length) details.append(element('p','Hojas del PDF original · '+letterPages[id].join(', ')+'. Se conserva la página completa de cada escaneo.'));
-  for (const [label,url] of [['Fuente documental',row[12]],['Memoria del Di Tella de 1964',id==='LE-PARC' ? leParcAward : null],['Fuente de la fotografía',imageCredits[id]?.url],['Imagen en alta resolución',row[6]]]) {
+  for (const [label,url] of [['Fuente documental',row[12]],['Registro del Di Tella',id==='LE-PARC' ? leParcAward : artistSources.get(id)],['Fuente de la fotografía',imageCredits[id]?.url],['Imagen en alta resolución',row[6]]]) {
     if (!/^https?:\/\//i.test(url||'')) continue;
     const link = element('a',label);
     link.href = url;
