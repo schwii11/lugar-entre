@@ -36,3 +36,21 @@ svg text{fill:var(--ink)}.accent{fill:var(--red)}.labels{pointer-events:none}.ma
 .world.inspecting .node.related,.world.inspecting .node.inspected{opacity:1}
 .node.inspected rect.hit-area{stroke:var(--red);stroke-width:4}
 .connection-preview{position:fixed;top:.65rem;left:50%;transform:translateX(-50%);z-index:4;width:max-content;max-width:calc(100vw - 1.2rem);padding:.3rem .6rem;border-bottom:1px solid var(--red);background:white;text-align:center;font-size:.85rem;pointer-events:none}
+/* La anotación se lee junto a la imagen dentro del encuadre. */
+#controls.idle:not(:has(:focus-visible)):not(:hover){opacity:0}
+#detail{right:clamp(.7rem,3.4vw,3.5rem);width:min(34vw,40rem);background:#fff;border:0;border-left:1px solid var(--red);padding:0 0 0 clamp(.75rem,1.4vw,1.4rem);max-height:70vh;transition:opacity .38s}
+#detail.leaving{opacity:0;pointer-events:none}
+#detail h1{font-size:clamp(1.3rem,2.3vw,3.4rem);line-height:1.05;margin:.25rem 0 .5rem}
+#detail p{margin:.35rem 0}
+#detail .direct-source{font-size:.8rem}
+#detail details[open]{padding-bottom:.6rem}
+.node.pending rect.hit-area{stroke:var(--red);stroke-width:3}
+.node.pending .year{fill:var(--red)}
+.thread{stroke-width:5;opacity:.93}
+.thread[data-kind="curatorial"]{stroke-width:4;opacity:.74}
+.thread[data-kind="proyecto"]{stroke-width:5.5;opacity:.86}
+.context-note{position:fixed;left:50%;top:.6rem;transform:translateX(-50%);margin:0;padding:.3rem .5rem;background:#fff;border-bottom:1px solid var(--red);font-size:.82rem;color:var(--red);z-index:2;pointer-events:none}
+@media(max-width:700px){
+  #detail{right:.55rem;width:calc(100% - 1.1rem);max-height:35vh;padding-left:.65rem;bottom:4.4rem}
+  #detail h1{font-size:1.25rem}
+}
