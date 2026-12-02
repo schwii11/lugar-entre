@@ -54,3 +54,23 @@ svg text{fill:var(--ink)}.accent{fill:var(--red)}.labels{pointer-events:none}.ma
   #detail{right:.55rem;width:calc(100% - 1.1rem);max-height:35vh;padding-left:.65rem;bottom:4.4rem}
   #detail h1{font-size:1.25rem}
 }
+/* Edición para exposición */
+.period{fill:#862032;font:700 25px 'Courier New',monospace;letter-spacing:1.5px}
+.mast-gap{stroke:#a6192e;stroke-width:4}
+.mast-between{font-style:italic}
+.moment{font-size:29px}
+.plate{font-size:25px}
+.node .year{font-size:24px}
+.edge{stroke:#763340;stroke-width:2.55;opacity:.39}
+.edge.curatorial{opacity:.3;stroke-dasharray:3 9}
+.edge.proyecto{stroke:#9e273a;stroke-width:3.05;opacity:.56}
+.relation-bundle.near .edge{opacity:.63}
+.thread{stroke-width:5.7}
+.relation .relation-reason{font:400 clamp(.96rem,1.25vw,1.42rem)/1.35 Georgia,serif;color:var(--ink)}
+.transition-period{font:700 .83rem 'Courier New',monospace;letter-spacing:.035em;color:var(--red)}
+#controls.idle:not(:has(:focus-visible)):not(:hover){pointer-events:none}
+#controls .exports{position:relative;margin:0;padding:.37rem .55rem;font-size:.86rem}
+#controls .exports a{display:block;padding:.3rem 0}
+#controls .exports[open]{background:#fff}
+@media(max-width:700px){#controls .exports{font-size:.72rem;padding:.3rem .45rem}}
+.node .reviewed-name{font:700 23px Georgia,serif;fill:var(--red)}

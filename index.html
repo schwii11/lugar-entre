@@ -12,12 +12,16 @@
     <div id="surface" aria-label="Mapa de la investigación"></div>
     <aside id="detail" hidden aria-label="Pieza enfocada"></aside>
     <nav id="controls" aria-label="Controles de proyección">
-      <button id="overview" type="button">Vista general</button>
-      <button id="static" type="button" aria-pressed="false">Modo estático</button>
+      <button id="overview" type="button">Cartografía</button>
       <button id="pause" type="button">Pausar</button>
       <button id="explore" type="button" aria-pressed="false">Explorar</button>
-      <button id="install" type="button" aria-pressed="false">Instalación</button>
+      <button id="install" type="button" aria-pressed="false">Exposición autónoma</button>
       <button id="fullscreen" type="button" aria-pressed="false">Pantalla completa</button>
+      <details class="exports">
+        <summary>Exportar</summary>
+        <a href="Lugar-entre-cartografia.png" download>PNG · 6000 × 2000</a>
+        <a href="Lugar-entre-cartografia.pdf" download>PDF panorámico</a>
+      </details>
     </nav>
     <p id="mode" class="sr-only" aria-live="polite"></p>
   </main>
