@@ -74,3 +74,4 @@ svg text{fill:var(--ink)}.accent{fill:var(--red)}.labels{pointer-events:none}.ma
 #controls .exports[open]{background:#fff}
 @media(max-width:700px){#controls .exports{font-size:.72rem;padding:.3rem .45rem}}
 .node .reviewed-name{font:700 23px Georgia,serif;fill:var(--red)}
+.node .code-date{font:500 19px 'Courier New',monospace;fill:#302d29;text-anchor:middle}

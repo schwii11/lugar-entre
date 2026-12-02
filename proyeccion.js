@@ -2,6 +2,7 @@
   const map = window.arrangeProjection(window.proyeccion,window.proporciones);
   const imageReview=new Map([
     ['E28',{title:'Ambientes',label:'Imagen en revisión',note:'El archivo asociado requiere confirmar su correspondencia con los ambientes de La Menesunda.'}],
+    ['E31',{title:'Experiencias 1968',label:'Montaje en la ficha',note:'El montaje original incluye La familia obrera, visible en E34. Las demás imágenes del montaje se conservan juntas para su consulta.'}],
     ['E33',{title:'Oscar Bony',label:'Véase E34',note:'La familia obrera se muestra en E34, cuya fotografía tiene crédito de colección.'}]
   ]);
   const {categories, route} = window.relacionesLugarEntre;
@@ -104,7 +105,7 @@
   let inspected=null;
   for(const node of map.nodes.values()){
     const review=imageReview.get(node.id);
-    const group=svgEl('g',{class:'node'+(node.photo&&!review?'':' missing'),transform:`translate(${node.x} ${node.y})`,tabindex:0,role:'button','aria-label':node.name+' · '+node.neighbors.size+' conexiones'});
+    const group=svgEl('g',{class:'node'+(node.photo&&!review?'':' missing'),transform:`translate(${node.x} ${node.y})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones'});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
     group.append(svgEl('rect',{...box,class:'hit-area'}));
     if(review){
@@ -119,9 +120,11 @@
       });
       group.append(image);
     }
-    else group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
+    else{
+      group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
+      if(year(node))group.append(svgEl('text',{x:0,y:28,class:'code-date'},year(node)));
+    }
     if(node.photo)group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
-    group.append(svgEl('title',{},node.name));
     group.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch'&&state!=='auto')inspect(node.id);});
     group.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch'&&inspected===node.id)inspect(null);});
     group.addEventListener('focus',()=>{inspect(node.id);});
@@ -146,7 +149,10 @@
     const node=map.nodes.get(box.id);
     const {x,y,width,height}=box;
     mask.append(svgEl('rect',{x,y,width,height,fill:'black'}));
-    if(node.photo)mask.append(svgEl('rect',{x,y:y+height+5,width,height:26,fill:'black'}));
+    for(const text of elements.get(node.id).querySelectorAll('text')){
+      const bounds=text.getBBox();
+      mask.append(svgEl('rect',{x:node.x+bounds.x-3,y:node.y+bounds.y-2,width:bounds.width+6,height:bounds.height+4,fill:'black'}));
+    }
   }
   for(const text of legend.querySelectorAll('text')){
     const {x,y,width,height}=text.getBBox();
@@ -177,6 +183,7 @@
   const clock=createClock(), planner=createPlanner(map);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let state='overview', installation=false, selected=null, generation=0, idleTimer=0, controlsTimer=0;
+  let contextTimer=0;
   let moving=[...view], drag=null, dragMoved=false;
   const contextNote=html('p',null,'context-note');
   contextNote.hidden=true;
@@ -190,6 +197,7 @@
   function interrupt(){
     generation++;
     clearTimeout(idleTimer);
+    clearTimeout(contextTimer);
     clock.cancel();
     contextNote.hidden=true;
     detail.classList.remove('leaving');
@@ -283,6 +291,9 @@
   function disclosure(label,...items){
     const el=html('details');
     el.append(html('summary',label),...items.filter(Boolean));
+    el.addEventListener('toggle',()=>{
+      if(el.open&&state==='auto')pause();
+    });
     return el;
   }
   function showDetail(node,nextId,chosenLink){
@@ -296,7 +307,7 @@
     const review=imageReview.get(node.id);
     if(review){
       detail.append(html('p',review.note,'muted'));
-      const reference=html('a','Ver imagen del registro para revisión');
+      const reference=html('a','Ver imagen original del registro');
       reference.href=node.photo;
       reference.target='_blank';
       reference.rel='noopener';
@@ -324,11 +335,21 @@
         const item=html('li');
         const edges=map.bundles.get(map.pair(node.id,id));
         item.append(button(map.nodes.get(id).name,()=>state==='free'?focusFree(id):begin(id)));
+        const reasons=new Map();
         for(const edge of edges){
-          const category=categoryById.get(edge.categoryId);
-          const entry=html('p',[types[edge.kind],category?.name||edge.label,edge.note].filter(Boolean).join(' · '),'muted');
-          const source=external('Fuente del vínculo',edge.source);
-          if(source)entry.append(document.createTextNode(' '),source);
+          const key=JSON.stringify([edge.kind,edge.note?.trim()]);
+          if(!reasons.has(key))reasons.set(key,{edge,labels:new Set(),sources:new Set()});
+          const reason=reasons.get(key);
+          const label=categoryById.get(edge.categoryId)?.name||edge.label;
+          if(label)reason.labels.add(label);
+          if(edge.source)reason.sources.add(edge.source);
+        }
+        for(const {edge,labels,sources} of reasons.values()){
+          const entry=html('p',[types[edge.kind],[...labels].join(' / '),edge.note].filter(Boolean).join(' · '),'muted');
+          for(const url of sources){
+            const source=external('Fuente del vínculo',url);
+            if(source)entry.append(document.createTextNode(' '),source);
+          }
           item.append(entry);
         }
         list.append(item);
@@ -350,7 +371,6 @@
       const pageList=disclosure('Leer carta completa · '+node.pages.length+' '+(node.pages.length===1?'hoja':'hojas'),pages);
       pageList.addEventListener('toggle',()=>{
         if(!pageList.open||pages.children.length)return;
-        if(state==='auto')pause();
         node.pages.forEach((src,index)=>{
           const img=html('img');
           img.src=src;img.alt='Hoja '+(index+1)+' de '+node.pages.length;img.loading='lazy';
@@ -493,7 +513,12 @@
     try{
       if(document.fullscreenElement)await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
-    }catch{}
+    }catch{
+      const message='Pantalla completa · Solicitud no disponible';
+      showContext(message);
+      clearTimeout(contextTimer);
+      contextTimer=setTimeout(()=>{if(contextNote.textContent===message)contextNote.hidden=true;},3500);
+    }
   }
   function overview(){
     installation=false;
@@ -531,7 +556,7 @@
     }else if(event.key.toLowerCase()==='f'&&!event.repeat){
       event.preventDefault();
       toggleFullscreen();
-    }else if(event.key===' '&&!event.repeat&&!event.target.closest('button,a,summary,input,textarea')&&(state==='auto'||state==='paused')){
+    }else if(event.key===' '&&!event.repeat&&!event.target.closest?.('button,a,summary,input,textarea')&&(state==='auto'||state==='paused')){
       event.preventDefault();
       if(state==='paused')resume();
       else pause();
