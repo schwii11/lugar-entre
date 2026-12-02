@@ -16,7 +16,8 @@
   };
   const main=$('#surface'), detail=$('#detail'), controls=$('#controls');
   const view=[0,0,map.width,map.height];
-  const svg=svgEl('svg',{viewBox:view.join(' '),role:'group','aria-label':'Cartografía de Lugar entre'});
+  const aspect=map.width/map.height;
+  const svg=svgEl('svg',{viewBox:view.join(' '),preserveAspectRatio:'xMidYMid meet',role:'group','aria-label':'Cartografía de Lugar entre'});
   const world=svgEl('g',{class:'world'});
   const wires=svgEl('g',{'aria-hidden':true});
   const thread=svgEl('path',{class:'thread',pathLength:1});
@@ -29,28 +30,27 @@
   main.append(svg);
   const label=(text,x,y,cls)=>legend.append(svgEl('text',{x,y,class:cls},text));
   const rule=(x1,y1,x2,y2)=>legend.append(svgEl('line',{x1,y1,x2,y2,class:'map-rule'}));
-  label('LATITUD SUR 2026',57,53,'footer-label accent');
-  label('Lugar entre',50,147,'mast');
-  label('Del hormigón al neón',58,188,'subtitle');
-  label('77 elementos del catálogo · 81 registros · 22 cartas',1510,145,'footer-label');
-  label('Cartografía temporal y relacional',1510,173,'footer-label');
-  rule(56,217,2040,217);
-  label('Museo de la Solidaridad',56,255,'institution');
-  label('Instituto Torcuato Di Tella',1300,255,'institution');
-  label('Encuentro hipotético',862,407,'institution project-label');
-  label('Edificio Defensa de la Raza',864,433,'moment');
-  label('Trayectorias entre instituciones',854,1071,'moment');
+  label('LATITUD SUR 2026',78,91,'plate accent');
+  label('Lugar entre',69,248,'mast');
+  label('Del hormigón al neón',82,302,'subtitle');
+  label('Museo de la Solidaridad',1250,176,'institution');
+  label('Instituto Torcuato Di Tella',4210,139,'institution');
+  label('Encuentro hipotético',2800,287,'institution project-label');
+  label('Edificio Defensa de la Raza',2802,333,'plate accent');
+  label('Trayectorias entre instituciones',2420,1530,'moment');
   map.labels.forEach(({name,x,y})=>label(name,x,y,'moment'));
-  rule(56,1313,2040,1313);
-  label('La superficie de cada imagen es proporcional a su cantidad de conexiones dentro de la investigación.',57,1349,'footer-label');
-  label('Continua  Documentada     Punteada  Lectura del grupo     Discontinua  Propuesta',1190,1349,'footer-label');
-  label('Los recuadros punteados identifican fichas con imagen pendiente.',57,1377,'footer-label');
+  rule(77,1922,5923,1922);
+  label('77 elementos del catálogo · 81 registros · 22 cartas',78,1965,'plate');
+  label('Trazo continuo: vínculo documentado · Puntos: lectura del grupo · Guiones: propuesta',2250,1965,'plate');
+  label('Fichas sin imagen: código en rojo',5340,1965,'plate');
   const activeEdges=new Map(), elements=new Map();
   const types={documental:'Vínculo documentado',curatorial:'Lectura del grupo',proyecto:'Vínculo con la propuesta'};
   for(const [key,edges] of map.bundles){
     const [a,b]=[map.nodes.get(edges[0].a),map.nodes.get(edges[0].b)];
     const kind=edges.find(edge=>edge.kind==='documental')?.kind||edges[0].kind;
-    const path=svgEl('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'edge '+kind});
+    const dx=b.x-a.x,dy=b.y-a.y;
+    const bow=Math.min(74,Math.hypot(dx,dy)*.09);
+    const path=svgEl('path',{d:['M',a.x,a.y,'Q',(a.x+b.x)/2,(a.y+b.y)/2-bow,b.x,b.y].join(' '),class:'edge '+kind});
     wires.append(path);
     activeEdges.set(key,path);
   }
@@ -59,10 +59,10 @@
   for(const node of map.nodes.values()){
     const group=svgEl('g',{class:'node'+(node.photo?'':' missing'),transform:`translate(${node.x} ${node.y})`,tabindex:0,role:'button','aria-label':node.name+' · '+node.neighbors.size+' conexiones'});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
-    group.append(svgEl('rect',box));
+    group.append(svgEl('rect',{...box,class:'hit-area'}));
     if(node.photo)group.append(svgEl('image',{...box,href:node.photo,preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'}));
-    else group.append(svgEl('text',{x:0,y:4,class:'code'},node.id.length<6?node.id:'Ficha'));
-    group.append(svgEl('text',{x:0,y:node.h/2+15,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
+    else group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
+    if(node.photo)group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
     group.append(svgEl('title',{},node.name));
     group.addEventListener('click',()=>{
       if(dragMoved)return;
@@ -118,9 +118,9 @@
           const distance=Math.hypot(target[0]-from[0],target[1]-from[1]);
           const pullback=Math.min(150,distance*.19)*Math.sin(Math.PI*ease);
           frame[0]-=pullback/2;
-          frame[1]-=pullback/3;
+          frame[1]-=pullback/(2*aspect);
           frame[2]+=pullback;
-          frame[3]+=pullback/1.5;
+          frame[3]+=pullback/aspect;
         }
         setView(frame);
         if(progress<1)animation=requestAnimationFrame(step);
@@ -131,8 +131,8 @@
   }
   function targetFrame(node){
     const narrow=innerWidth<700;
-    const width=Math.max(295,node.w/(narrow ? .49 : .34),node.h/(narrow ? .41 : .44)*1.5);
-    const height=width/1.5;
+    const width=Math.max(710,node.w/(narrow ? .49 : .34),node.h/(narrow ? .41 : .44)*aspect);
+    const height=width/aspect;
     return [node.x-width*(narrow ? .5 : .34),node.y-height*(narrow ? .31 : .49),width,height];
   }
   function setState(next){

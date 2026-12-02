@@ -9,3 +9,22 @@ svg text{fill:var(--ink)}.accent{fill:var(--red)}.labels{pointer-events:none}.ma
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .thread{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;pointer-events:none}
 .world.focused .node.active image{filter:drop-shadow(0 4px 7px #30251e40)}
+/* Composición para el muro de 6 × 2 unidades de referencia. */
+:root{--ink:#171614;--red:#a6192e;--muted:#55504d;--rule:#bdb7b1}
+.mast{font:700 188px/.9 Georgia,serif;letter-spacing:-14px}
+.subtitle{font:italic 43px Georgia,serif;letter-spacing:-1px}
+.institution{font:700 56px Georgia,serif;letter-spacing:-2px}
+.project-label{fill:var(--red)}
+.moment{font-size:27px;font-weight:700;letter-spacing:-.45px;fill:#282522}
+.plate{font:500 24px 'Courier New',monospace}
+.map-rule{stroke:var(--ink);stroke-width:2}
+.edge{stroke:#952d3c;stroke-width:2;opacity:.29}
+.edge.curatorial{stroke-dasharray:3 9}
+.edge.proyecto{stroke:#a6192e;stroke-dasharray:13 7;opacity:.52}
+.node rect.hit-area{fill:transparent;stroke:none}
+.node .year{font:500 23px 'Courier New',monospace;text-anchor:start;fill:#302d29}
+.node.missing .code{font:700 21px 'Courier New',monospace;fill:var(--red);text-decoration:underline;text-underline-offset:4px}
+.node:is(:hover,:focus,.active) rect.hit-area{stroke:var(--red);stroke-width:4}
+.world.focused .node.active image{filter:none}
+#controls{background:#fff;border:0;border-top:1px solid var(--ink)}
+#detail{box-shadow:none}
