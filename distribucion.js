@@ -41,14 +41,17 @@
       byId.get(edge.a).neighbors.add(edge.b);
       byId.get(edge.b).neighbors.add(edge.a);
     }
-    const maximum = Math.max(1,...[...byId.values()].map(node=>node.neighbors.size));
+    const counts = [...byId.values()].map(node=>node.neighbors.size);
+    const minimum = Math.min(...counts);
+    const maximum = Math.max(...counts);
     const occupied = typography.concat(labels.map(label=>[label.x-8,label.y-27,label.x+label.name.length*16,label.y+12]));
     const order = [...byId.values()].sort((a,b)=>b.neighbors.size-a.neighbors.size||a.id.localeCompare(b.id));
     function available(box) {
       return !occupied.some(other=>box[0]<other[2] && box[2]>other[0] && box[1]<other[3] && box[3]>other[1]);
     }
     order.forEach((node,index)=>{
-      node.area=node.photo ? 18900+140400*(node.neighbors.size/maximum)**.89 : 2600;
+      const centrality=(node.neighbors.size-minimum)/(maximum-minimum || 1);
+      node.area=node.photo ? 11900+157000*centrality : 2600;
       const ratio = ratios[node.photo]||1.3;
       node.w=Math.sqrt(node.area*ratio);
       node.h=node.area/node.w;
@@ -58,7 +61,7 @@
       const halfY = node.h/2;
       const centerX=(primary[0]+primary[2])/2;
       const centerY=(primary[1]+primary[3])/2;
-      const known = [...node.neighbors].map(id=>byId.get(id)).filter(other=>other.x!==undefined && other.zone===node.zone);
+      const known = [...node.neighbors].map(id=>byId.get(id)).filter(other=>other.x!==undefined);
       for (const region of [primary,fallback,[75,375,5925,1895]]) {
         let best;
         if (region[2]-region[0]<2*halfX || region[3]-region[1]<2*halfY+44) continue;
@@ -68,7 +71,7 @@
           const box=[x-halfX,y-halfY-6,x+halfX,y+halfY+37];
           if (!available(box)) continue;
           const closeness=known.length ? known.reduce((sum,other)=>sum+Math.hypot(x-other.x,y-other.y),0)/known.length : 0;
-          const score=.52*Math.hypot(x-centerX,y-centerY)+.24*closeness+175*mix(k+index*19,5);
+          const score=.52*Math.hypot(x-centerX,y-centerY)+.43*closeness+135*mix(k+index*19,5);
           if (!best||score<best.score) best={x,y,box,score};
         }
         if (best) {

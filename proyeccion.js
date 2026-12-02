@@ -1,5 +1,7 @@
 (() => {
   const map = window.arrangeProjection(window.proyeccion,window.proporciones);
+  const {categories, route} = window.relacionesLugarEntre;
+  const categoryById = new Map(categories.map(category => [category.id, category]));
   const $ = selector=>document.querySelector(selector);
   const ns='http://www.w3.org/2000/svg';
   const svgEl=(tag,attrs={},text)=>{
@@ -25,9 +27,19 @@
   threadLayer.append(thread);
   const legend=svgEl('g',{class:'labels','aria-hidden':true});
   const pieces=svgEl('g');
+  const obstacles=[...map.nodes.values()].map(node=>({
+    id:node.id,x:node.x-Math.max(node.w/2,node.photo?0:node.id.length*6.5),y:node.y-node.h/2,
+    width:Math.max(node.w,node.photo?0:node.id.length*13),height:node.h
+  }));
+  const mask=svgEl('mask',{id:'espacio-entre-piezas',maskUnits:'userSpaceOnUse',x:0,y:0,width:map.width,height:map.height});
+  mask.append(svgEl('rect',{width:map.width,height:map.height,fill:'white'}));
+  wires.setAttribute('mask','url(#espacio-entre-piezas)');
   world.append(wires,threadLayer,legend,pieces);
-  svg.append(world);
+  svg.append(mask,world);
   main.append(svg);
+  const preview=html('output',null,'connection-preview');
+  preview.hidden=true;
+  main.append(preview);
   const label=(text,x,y,cls)=>legend.append(svgEl('text',{x,y,class:cls},text));
   const rule=(x1,y1,x2,y2)=>legend.append(svgEl('line',{x1,y1,x2,y2,class:'map-rule'}));
   label('LATITUD SUR 2026',78,91,'plate accent');
@@ -40,22 +52,43 @@
   label('Trayectorias entre instituciones',2420,1530,'moment');
   map.labels.forEach(({name,x,y})=>label(name,x,y,'moment'));
   rule(77,1922,5923,1922);
-  label('77 elementos del catálogo · 81 registros · 22 cartas',78,1965,'plate');
-  label('Trazo continuo: vínculo documentado · Puntos: lectura del grupo · Guiones: propuesta',2250,1965,'plate');
-  label('Fichas sin imagen: código en rojo',5340,1965,'plate');
+  label('Área: nodos relacionados · Fecha: incidencia',78,1960,'plate');
+  label('Líneas: relaciones entre piezas · Continuo: histórica · Puntos: conceptual · Guiones: proyectual',1540,1960,'plate');
+  label('Encuentro central: propuesta hipotética',4720,1960,'plate');
+  const namedCategories=categories.filter(category=>category.name);
+  if(!namedCategories.length)label('Categorías de relación · pendientes de definición',1540,1990,'plate');
+  namedCategories.forEach((category,index)=>{
+    const x=1540+index*990;
+    const sample=svgEl('line',{x1:x,x2:x+65,y1:1983,y2:1983,stroke:category.color||'#a6192e','stroke-width':5});
+    if(category.dash)sample.setAttribute('stroke-dasharray',category.dash);
+    legend.append(sample);
+    label(category.name,x+85,1990,'plate');
+  });
   const activeEdges=new Map(), elements=new Map();
   const types={documental:'Vínculo documentado',curatorial:'Lectura del grupo',proyecto:'Vínculo con la propuesta'};
   for(const [key,edges] of map.bundles){
     const [a,b]=[map.nodes.get(edges[0].a),map.nodes.get(edges[0].b)];
     const kind=edges.find(edge=>edge.kind==='documental')?.kind||edges[0].kind;
-    const dx=b.x-a.x,dy=b.y-a.y;
-    const bow=Math.min(74,Math.hypot(dx,dy)*.09);
-    const path=svgEl('path',{d:['M',a.x,a.y,'Q',(a.x+b.x)/2,(a.y+b.y)/2-bow,b.x,b.y].join(' '),class:'edge '+kind});
-    wires.append(path);
-    activeEdges.set(key,path);
+    const path=route(a,b,obstacles);
+    const group=svgEl('g',{class:'relation-bundle'});
+    const styles=new Map();
+    for(const edge of edges){
+      const category=categoryById.get(edge.categoryId);
+      if(category?.name)styles.set(category.id,{category,kind:edge.kind});
+    }
+    if(!styles.size)styles.set('',{kind});
+    [...styles.values()].forEach(({category,kind},index)=>{
+      const line=svgEl('path',{d:path,class:'edge '+kind,transform:`translate(0 ${index*4})`});
+      if(category?.color)line.style.stroke=category.color;
+      if(category?.dash)line.style.strokeDasharray=category.dash;
+      group.append(line);
+    });
+    wires.append(group);
+    activeEdges.set(key,group);
   }
   const letterCode=id=>/^E(5[6-9]|6[0-9]|7[0-7])$/.test(id)?'C'+String(Number(id.slice(1))-56).padStart(2,'0'):id;
   const year=node=>node.zone==='proyecto'?'Propuesta':node.date?.match(/\d{4}/)?.[0]||'';
+  let inspected=null, touchSelection=null;
   for(const node of map.nodes.values()){
     const group=svgEl('g',{class:'node'+(node.photo?'':' missing'),transform:`translate(${node.x} ${node.y})`,tabindex:0,role:'button','aria-label':node.name+' · '+node.neighbors.size+' conexiones'});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
@@ -64,19 +97,62 @@
     else group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
     if(node.photo)group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
     group.append(svgEl('title',{},node.name));
-    group.addEventListener('click',()=>{
+    group.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')inspect(node.id);});
+    group.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch'&&inspected===node.id)inspect(null);});
+    group.addEventListener('focus',()=>{if(!touchSelection)inspect(node.id);});
+    group.addEventListener('blur',()=>{if(inspected===node.id&&!touchSelection)inspect(null);});
+    group.addEventListener('click',event=>{
       if(dragMoved)return;
+      if(event.pointerType==='touch'&&touchSelection!==node.id&&(state==='overview'||state==='free')){
+        touchSelection=node.id;
+        inspect(node.id);
+        return;
+      }
+      touchSelection=null;
+      inspect(null);
       if(state==='free')focusFree(node.id);
       else begin(node.id);
     });
     group.addEventListener('keydown',event=>{
       if(event.key!=='Enter'&&event.key!==' ')return;
       event.preventDefault();
+      inspect(null);
       if(state==='free')focusFree(node.id);
       else begin(node.id);
     });
     pieces.append(group);
     elements.set(node.id,group);
+  }
+  for(const box of obstacles){
+    const node=map.nodes.get(box.id);
+    const {x,y,width,height}=box;
+    mask.append(svgEl('rect',{x,y,width,height,fill:'black'}));
+    if(node.photo)mask.append(svgEl('rect',{x,y:y+height+5,width,height:26,fill:'black'}));
+  }
+  for(const text of legend.querySelectorAll('text')){
+    const {x,y,width,height}=text.getBBox();
+    mask.append(svgEl('rect',{x:x-3,y,width:width+6,height,fill:'black'}));
+  }
+  function inspect(id){
+    inspected=id;
+    const node=map.nodes.get(id);
+    const peers=node?.neighbors;
+    world.classList.toggle('inspecting',Boolean(node));
+    for(const [key,element] of elements){
+      element.classList.toggle('inspected',key===id);
+      element.classList.toggle('related',Boolean(peers?.has(key)));
+    }
+    const names=new Set();
+    for(const [key,element] of activeEdges){
+      const related=Boolean(node&&key.split('|').includes(id));
+      element.classList.toggle('related',related);
+      if(related)for(const edge of map.bundles.get(key)){
+        const name=categoryById.get(edge.categoryId)?.name;
+        if(name)names.add(name);
+      }
+    }
+    preview.hidden=!node;
+    preview.textContent=node?[node.name,node.neighbors.size+(node.neighbors.size===1?' conexión':' conexiones'),...names].join(' · '):'';
   }
   const timing={travel:2300,image:6500,letterMin:15000,letterMax:30000,context:9000};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -219,7 +295,13 @@
         const item=html('li');
         const edges=map.bundles.get(map.pair(node.id,id));
         item.append(button(map.nodes.get(id).name,()=>state==='free'?focusFree(id):begin(id)));
-        for(const note of new Set(edges.map(edge=>[types[edge.kind],edge.label,edge.note].filter(Boolean).join(' · '))))item.append(html('p',note,'muted'));
+        for(const edge of edges){
+          const category=categoryById.get(edge.categoryId);
+          const entry=html('p',[types[edge.kind],category?.name||edge.label,edge.note].filter(Boolean).join(' · '),'muted');
+          const source=external('Fuente del vínculo',edge.source);
+          if(source)entry.append(document.createTextNode(' '),source);
+          item.append(entry);
+        }
         list.append(item);
       }
       detail.append(disclosure('Ver conexiones',list));
@@ -325,6 +407,8 @@
   function stop(){
     const token=interrupt();
     selected=null;
+    touchSelection=null;
+    inspect(null);
     mark(null);
     detail.hidden=true;
     setState('overview');
@@ -386,6 +470,10 @@
   },{passive:false});
   svg.addEventListener('pointerdown',event=>{
     dragMoved=false;
+    if(touchSelection&&!event.target.closest('.node')){
+      touchSelection=null;
+      inspect(null);
+    }
     if(state==='free')drag={x:event.clientX,y:event.clientY,view:[...moving]};
   });
   svg.addEventListener('pointermove',event=>{

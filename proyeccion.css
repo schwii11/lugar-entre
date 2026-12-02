@@ -28,3 +28,11 @@ svg text{fill:var(--ink)}.accent{fill:var(--red)}.labels{pointer-events:none}.ma
 .world.focused .node.active image{filter:none}
 #controls{background:#fff;border:0;border-top:1px solid var(--ink)}
 #detail{box-shadow:none}
+.relation-bundle .edge{transition:opacity .24s,stroke-width .24s}
+.relation-bundle.near .edge{opacity:.53}
+.world.inspecting .relation-bundle:not(.related) .edge{opacity:.09}
+.world.inspecting .relation-bundle.related .edge{opacity:1;stroke-width:5}
+.world.inspecting .node:not(.related):not(.inspected){opacity:.51}
+.world.inspecting .node.related,.world.inspecting .node.inspected{opacity:1}
+.node.inspected rect.hit-area{stroke:var(--red);stroke-width:4}
+.connection-preview{position:fixed;top:.65rem;left:50%;transform:translateX(-50%);z-index:4;width:max-content;max-width:calc(100vw - 1.2rem);padding:.3rem .6rem;border-bottom:1px solid var(--red);background:white;text-align:center;font-size:.85rem;pointer-events:none}
