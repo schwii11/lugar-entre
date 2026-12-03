@@ -1,8 +1,8 @@
 (() => {
   const timing = {
-    activate: 900, travelMin: 850, travelMax: 1600,
-    photo: [1900, 3100], history: [2500, 3900], document: [3200, 5200],
-    overview: 3500, idle: 25000, fade: 260, stopsBeforeOverview: 10
+    activate: 820, travelMin: 780, travelMax: 1450,
+    photo: [1750, 2800], history: [2250, 3500], document: [2900, 4700],
+    overview: 3200, idle: 25000, fade: 230, stopsBeforeOverview: 10
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const year = node => Number(node.date?.match(/\d{4}/)?.[0] || 0);
@@ -16,13 +16,34 @@
     return clamp(limits[0] + count * 70 + Math.max(0, node.pages.length - 1) * 750, ...limits);
   }
 
-  function createPlanner(map, available=()=>true) {
+  function createPlanner(map, available=()=>true, routeIds=[]) {
     const visited = new Set(), memory = new Map(), categories = new Map();
-    let cycle = 0;
+    let cycle = 0, routeCursor = 0;
+    function routeTarget() {
+      if(!routeIds.length)return null;
+      const minimum=Math.min(...routeIds.map(id=>categories.get(id)||0));
+      for(let offset=0;offset<routeIds.length;offset++){
+        const index=(routeCursor+offset)%routeIds.length;
+        if((categories.get(routeIds[index])||0)===minimum)return routeIds[index];
+      }
+      return routeIds[0];
+    }
+    function categoryFor(edge,target=routeTarget()) {
+      const ids=categoryIds(edge);
+      if(target&&ids.includes(target))return target;
+      return ids.slice().sort((a,b)=>(categories.get(a)||0)-(categories.get(b)||0)
+        ||routeIds.indexOf(a)-routeIds.indexOf(b))[0]||null;
+    }
+    function routeEdgeScore(edge,target) {
+      const ids=categoryIds(edge);
+      const mean=ids.length?ids.reduce((sum,id)=>sum+(categories.get(id)||0),0)/ids.length:0;
+      return mean-(target&&ids.includes(target)?4.2:0)-(ids.length>1 ? .9 : 0);
+    }
     function reset() {
       visited.clear();
       categories.clear();
       cycle++;
+      routeCursor=routeIds.length?cycle%routeIds.length:0;
       for (const [id, weight] of memory) {
         if (weight >= .5) memory.set(id, weight * .55);
         else memory.delete(id);
@@ -31,10 +52,15 @@
     function visit(id, link) {
       visited.add(id);
       memory.set(id, (memory.get(id) || 0) + 1);
-      for(const id of categoryIds(link))categories.set(id,(categories.get(id)||0)+1);
+      for(const id of categoryIds(link)){
+        categories.set(id,(categories.get(id)||0)+1);
+        const index=routeIds.indexOf(id);
+        if(index>=0)routeCursor=(index+1)%routeIds.length;
+      }
     }
     function next(node) {
       const date = year(node);
+      const target=routeTarget();
       let choice;
       for (const id of node.neighbors) {
         if (visited.has(id)||!available(id)) continue;
@@ -42,13 +68,19 @@
         const nextDate = year(other);
         const delta = date && nextDate ? nextDate - date : null;
         for (const edge of map.bundles.get(map.pair(node.id,id))) {
+          const ids=categoryIds(edge);
+          const counts=ids.map(category=>(categories.get(category)||0));
           const history = edge.kind === 'documental';
           const temporal = delta === null ? 1.1 : Math.min(35,Math.abs(delta)) * .045 + (delta < 0 ? .75 : 0);
-          const category = categoryIds(edge).reduce((sum,id)=>sum+(categories.get(id)||0),0)*.35;
+          const categoryPressure=counts.length?counts.reduce((sum,count)=>sum+count,0)/counts.length*.42:0;
+          const uncovered=counts.filter(count=>count===(Math.min(...routeIds.map(route=>(categories.get(route)||0)))||0)).length;
+          const routeBonus=target&&ids.includes(target)?-3.2:0;
+          const crossingBonus=ids.length>1&&((target&&ids.includes(target))||uncovered>0)?-.85:0;
           const cross = other.zone !== node.zone && (history || edge.kind === 'proyecto') ? -.44 : 0;
-          const score = (memory.get(id) || 0)*2.6 + temporal + category + cross
+          const score = (memory.get(id) || 0)*2.6 + temporal + categoryPressure + cross
+            + routeBonus + crossingBonus - Math.min(uncovered,2)*.85
             + (history ? -.5 : 0) + (edge.note ? 0 : 2) + (other.photo ? 0 : .18);
-          if (!choice || score < choice.score) choice = {id, edge, score};
+          if (!choice || score < choice.score) choice = {id, edge, score, categoryId:categoryFor(edge,target)};
         }
       }
       if(choice)return choice;
@@ -64,8 +96,8 @@
             const first=step.first||id;
             if(!visited.has(id)){
               const edges=map.bundles.get(map.pair(node.id,first));
-              const edge=edges.find(link=>link.kind==='documental'&&link.note)||edges[0];
-              return {id:first,edge};
+              const edge=edges.slice().sort((a,b)=>routeEdgeScore(a,target)-routeEdgeScore(b,target))[0];
+              return {id:first,edge,categoryId:categoryFor(edge,target)};
             }
             following.push({id,first});
           }
@@ -76,10 +108,14 @@
     function seed(previous) {
       const zones=['museo','ditella','puente','proyecto'];
       const preferred=zones[cycle%zones.length];
+      const target=routeTarget();
+      const reaches=(node,category)=>[...node.neighbors].some(id=>map.bundles.get(map.pair(node.id,id))
+        ?.some(edge=>categoryIds(edge).includes(category)));
       const weight=node=>(memory.get(node.id)||0)*3 + (node.zone===previous?.zone?1.8:0)
         + (node.zone===preferred?-.6:0) + (node.photo?0:1)
         + (node.neighbors.size?-.6:0) - Math.min(node.neighbors.size,14)*.04
-        + ((year(node)+cycle*7)%23)*.009;
+        + ((year(node)+cycle*7)%23)*.009 + (target&&reaches(node,target)?-.8:0)
+        + ([...node.neighbors].some(id=>map.bundles.get(map.pair(node.id,id))?.some(edge=>categoryIds(edge).length>1))?-.24:0);
       return [...map.nodes.values()].filter(node=>!visited.has(node.id)&&available(node.id))
         .sort((a,b)=>weight(a)-weight(b)||a.id.localeCompare(b.id))[0]?.id;
     }

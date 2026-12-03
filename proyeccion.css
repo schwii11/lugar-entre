@@ -114,3 +114,37 @@ body{background:var(--paper);background-image:radial-gradient(#38312b16 .65px,tr
 .category-definition{font-size:17px;fill:#45413d}
 .category-tags{font-weight:700;color:var(--red);letter-spacing:.02em}
 @media(max-width:700px){.mast{font-size:78px}.institution{font-size:34px}.moment{font-size:22px}}
+
+/* Fondo de sala y controles reducidos para la exposición autónoma. */
+body{background-color:#e8e1d6;background-image:radial-gradient(ellipse at 50% 44%,#fffdf8 0,#f4efe6 57%,#e4dcd1 100%);background-size:cover;background-attachment:fixed}
+html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden}
+html:fullscreen main,html:fullscreen #surface{position:fixed;inset:0;width:100vw;height:100vh}
+#detail{background:#f6f1e8f5;border-left-color:var(--red);box-shadow:0 16px 48px #1c171424}
+#detail .category-description{font-size:.83rem;color:var(--muted);padding-left:.6rem;border-left:2px solid #b8afa4}
+#controls{gap:.3rem .55rem;padding:.32rem .48rem;background:#211f1eec;color:#f7f2e9;border:1px solid #fff3;border-left:3px solid var(--red);border-radius:999px;box-shadow:0 12px 34px #17110f38;backdrop-filter:blur(12px)}
+#controls button,#controls summary{color:inherit;font-size:.82rem}
+#controls button{padding:.43rem .58rem}
+#controls .primary{background:var(--red);color:#fff;border-radius:999px;padding:.5rem .86rem;font-weight:700}
+#controls .primary:hover{background:#9f1423}
+#controls summary{list-style:none;cursor:pointer;padding:.43rem .58rem}
+#controls summary::-webkit-details-marker{display:none}
+#route-guide,#secondary-controls{position:relative;margin:0;padding:0}
+#route-guide[open]>.route-list{position:absolute;left:50%;bottom:calc(100% + .85rem);transform:translateX(-50%)}
+.route-list{display:grid;grid-template-columns:repeat(3,minmax(12rem,1fr));gap:.85rem;width:min(72vw,860px);padding:1rem;background:#211f1ef5;color:#f7f2e9;border:1px solid #ffffff38;border-top:3px solid var(--red);box-shadow:0 14px 40px #17110f46}
+.route-card{padding:.1rem .7rem;border-left:3px solid var(--route-color)}
+.route-card h2{font:700 .9rem/1.2 Georgia,serif;margin:0 0 .4rem;color:var(--route-color)}
+.route-card p{font-size:.78rem;line-height:1.4;margin:0;color:#e7e0d7}
+.relation-bundle.route-crossing .edge{opacity:1;stroke-width:5;filter:drop-shadow(0 0 3px #fff8)}
+#secondary-controls[open]>.options-panel{position:absolute;left:50%;bottom:calc(100% + .85rem);transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch;min-width:12rem;padding:.5rem;background:#211f1ef5;border:1px solid #ffffff38;box-shadow:0 14px 40px #17110f46}
+#controls .exports{margin:0;padding:0;background:transparent;color:#f7f2e9}
+#controls .exports[open]{background:transparent}
+#controls .exports a{display:block;padding:.35rem .6rem;color:#f7f2e9;font-size:.78rem}
+#controls .exports details{padding:.2rem .6rem}
+#controls .exports details summary{padding:.3rem 0;font-size:.76rem}
+@media(max-width:700px){
+  #controls{max-width:calc(100vw - .7rem);gap:.15rem .25rem;padding:.22rem .3rem}
+  #controls button,#controls summary{font-size:.72rem;padding:.36rem .4rem}
+  #controls .primary{padding:.42rem .62rem}
+  .route-list{grid-template-columns:1fr;width:min(calc(100vw - 1.2rem),28rem);max-height:55vh;overflow:auto}
+  #detail{background:#f6f1e8f5}
+}

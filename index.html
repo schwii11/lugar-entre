@@ -12,20 +12,29 @@
     <div id="surface" aria-label="Mapa de la investigación"></div>
     <aside id="detail" hidden aria-label="Pieza enfocada"></aside>
     <nav id="controls" aria-label="Controles de proyección">
-      <button id="overview" type="button">Cartografía</button>
-      <button id="pause" type="button">Pausar</button>
-      <button id="explore" type="button" aria-pressed="false">Explorar</button>
-      <button id="install" type="button" aria-pressed="false">Exposición autónoma</button>
+      <button id="install" class="primary" type="button">Iniciar recorrido</button>
+      <button id="pause" type="button" hidden>Pausar</button>
       <button id="fullscreen" type="button" aria-pressed="false">Pantalla completa</button>
-      <details class="exports">
-        <summary>Exportar</summary>
-        <a href="Lugar-entre-montaje-previo.png" download>PNG · vista previa 1500 × 500</a>
-        <a href="Lugar-entre-cartografia.svg" download>SVG vectorial · 6000 × 2000</a>
-        <details>
-          <summary>Conservar descargas de la entrega anterior</summary>
-          <a href="Lugar-entre-cartografia.png" download>PNG · versión anterior</a>
-          <a href="Lugar-entre-cartografia.pdf" download>PDF panorámico · versión anterior</a>
-        </details>
+      <details id="route-guide">
+        <summary>Los tres caminos</summary>
+        <div id="route-list" class="route-list" aria-label="Descripción de los caminos"></div>
+      </details>
+      <details id="secondary-controls">
+        <summary>Más</summary>
+        <div class="options-panel">
+          <button id="overview" type="button">Volver al mapa</button>
+          <button id="explore" type="button" aria-pressed="false">Exploración libre</button>
+          <details class="exports">
+            <summary>Exportar</summary>
+            <a href="Lugar-entre-montaje-previo.png" download>PNG · vista previa 1500 × 500</a>
+            <a href="Lugar-entre-cartografia.svg" download>SVG vectorial · 6000 × 2000</a>
+            <details>
+              <summary>Descargas de la entrega anterior</summary>
+              <a href="Lugar-entre-cartografia.png" download>PNG · versión anterior</a>
+              <a href="Lugar-entre-cartografia.pdf" download>PDF panorámico · versión anterior</a>
+            </details>
+          </details>
+        </div>
       </details>
     </nav>
     <p id="mode" class="sr-only" aria-live="polite"></p>
