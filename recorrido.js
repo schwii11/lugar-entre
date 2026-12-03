@@ -1,8 +1,8 @@
 (() => {
   const timing = {
-    activate: 1450, travelMin: 2200, travelMax: 4000,
-    photo: [6000, 10000], history: [10000, 18000], document: [20000, 40000],
-    overview: 12000, regroup: 10500, idle: 25000, fade: 380
+    activate: 1500, travelMin: 2000, travelMax: 4000,
+    photo: [8000, 12000], history: [12000, 20000], document: [25000, 40000],
+    overview: 10000, idle: 25000, fade: 380, stopsBeforeOverview: 5
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const year = node => Number(node.date?.match(/\d{4}/)?.[0] || 0);
@@ -11,11 +11,11 @@
   function readingTime(node, relation) {
     const count = words(node.description) + words(relation?.note);
     const document = node.pages.length || /documento|carta/i.test(node.type);
-    const limits = document ? timing.document : (count > 15 || /evento|momento/i.test(node.type) ? timing.history : timing.photo);
+    const limits = document ? timing.document : (count > 15 || /evento|momento|hecho/i.test(node.type) ? timing.history : timing.photo);
     return clamp(limits[0] + count * 210 + Math.max(0, node.pages.length - 1) * 3300, ...limits);
   }
 
-  function createPlanner(map) {
+  function createPlanner(map, available=()=>true) {
     const visited = new Set(), memory = new Map(), categories = new Map();
     let cycle = 0;
     function reset() {
@@ -36,7 +36,7 @@
       const date = year(node);
       let choice;
       for (const id of node.neighbors) {
-        if (visited.has(id)) continue;
+        if (visited.has(id)||!available(id)) continue;
         const other = map.nodes.get(id);
         const nextDate = year(other);
         const delta = date && nextDate ? nextDate - date : null;
@@ -58,7 +58,7 @@
         const following=[];
         for(const step of frontier){
           for(const id of map.nodes.get(step.id).neighbors){
-            if(explored.has(id))continue;
+            if(explored.has(id)||!available(id))continue;
             explored.add(id);
             const first=step.first||id;
             if(!visited.has(id)){
@@ -79,7 +79,7 @@
         + (node.zone===preferred?-.6:0) + (node.photo?0:1)
         + (node.neighbors.size?-.6:0) - Math.min(node.neighbors.size,14)*.04
         + ((year(node)+cycle*7)%23)*.009;
-      return [...map.nodes.values()].filter(node=>!visited.has(node.id))
+      return [...map.nodes.values()].filter(node=>!visited.has(node.id)&&available(node.id))
         .sort((a,b)=>weight(a)-weight(b)||a.id.localeCompare(b.id))[0]?.id;
     }
     return {visit,next,seed,reset};
@@ -94,11 +94,12 @@
       else clearTimeout(handle);
       handle=null;
     }
-    function finish(completed) {
+    function finish(completed,error) {
       clear();
       const current=job;
       job=null;
-      current?.resolve(completed);
+      if(error)current?.reject(error);
+      else current?.resolve(completed);
     }
     function schedule() {
       if (!job || paused) return;
@@ -108,13 +109,19 @@
     function tick(now) {
       handle=null;
       const ratio=clamp((job.elapsed+now-job.started)/job.duration,0,1);
-      job.render(ratio);
+      try {
+        job.render(ratio);
+      } catch(error) {
+        finish(false,error);
+        return;
+      }
       if(ratio===1)finish(true);
       else schedule();
     }
     function run(duration,render) {
-      return new Promise(resolve=>{
-        job={duration:Math.max(1,duration),render,resolve,elapsed:0,started:performance.now()};
+      finish(false);
+      return new Promise((resolve,reject)=>{
+        job={duration:Math.max(1,duration),render,resolve,reject,elapsed:0,started:performance.now()};
         schedule();
       });
     }

@@ -1,27 +1,37 @@
 (() => {
   const width = 6000;
   const height = 2000;
+  // Los momentos guían la composición, pero no crean columnas ni separan
+  // las dos instituciones: los nodos vecinos pueden ocupar todo el campo.
   const zones = {
-    museo:[75,125,2620,1890], ditella:[3590,100,5925,1890],
-    proyecto:[2410,390,4060,1520], puente:[2300,1510,4310,1890]
+    museo:[1720,1080], ditella:[4290,1040],
+    proyecto:[3020,940], puente:[3020,1450]
   };
   const moments = {
-    'Gestación de la utopía solidaria':[80,390,1410,1050],
-    'Articulación de las redes de solidaridad':[1260,645,2450,1470],
-    'Materialización de la solidaridad':[70,1135,1210,1515],
-    'Interrupción de la utopía':[1060,1530,1740,1830],
-    'Resistencia y continuidad':[150,1560,1050,1875],
-    'Gestación de la experimentación':[4140,280,5880,760],
-    'Experimentación sensorial':[4470,820,5910,1375],
-    'Ruptura y transformación':[4070,1255,5170,1880],
-    'Reactivación de la memoria':[5180,1550,5900,1880],
-    'Encuentro de ambas utopías':[2510,530,3990,1450]
+    'Gestación de la utopía solidaria':[1120,720],
+    'Articulación de las redes de solidaridad':[2340,1060],
+    'Materialización de la solidaridad':[1100,1290],
+    'Interrupción de la utopía':[1650,1540],
+    'Resistencia y continuidad':[830,1660],
+    'Gestación de la experimentación':[4780,640],
+    'Experimentación sensorial':[4960,1080],
+    'Ruptura y transformación':[4310,1450],
+    'Reactivación de la memoria':[5200,1620],
+    'Encuentro de ambas utopías':[3160,1080]
   };
-  const labels = Object.entries(moments).map(([name,[x,y]])=>({name,x,y:y-20}));
-  const typography = [
-    [65,70,1080,325], [1220,105,2650,230], [2770,235,4070,358],
-    [4180,70,5780,155], [2410,1490,3750,1546]
+  const labels = [
+    {name:'Gestación de la utopía solidaria',x:480,y:510},
+    {name:'Articulación de las redes de solidaridad',x:2100,y:430},
+    {name:'Materialización de la solidaridad',x:410,y:1450},
+    {name:'Interrupción de la utopía',x:1270,y:1740},
+    {name:'Resistencia y continuidad',x:250,y:1840},
+    {name:'Gestación de la experimentación',x:4550,y:455},
+    {name:'Experimentación sensorial',x:4770,y:1360},
+    {name:'Ruptura y transformación',x:4060,y:1710},
+    {name:'Reactivación de la memoria',x:5110,y:1820},
+    {name:'Encuentro de ambas utopías',x:2860,y:390}
   ];
+  const typography = [[65,35,1330,260],[2110,35,3910,300],[4480,35,5890,300]];
   const pair = (a,b)=>a<b ? a+'|'+b : b+'|'+a;
   function mix(number,base) {
     let value=0;
@@ -42,48 +52,59 @@
       byId.get(edge.b).neighbors.add(edge.a);
     }
     const counts = [...byId.values()].map(node=>node.neighbors.size);
-    const minimum = Math.min(...counts);
-    const maximum = Math.max(...counts);
-    const occupied = typography.concat(labels.map(label=>[label.x-8,label.y-27,label.x+label.name.length*16,label.y+12]));
-    const order = [...byId.values()].sort((a,b)=>b.neighbors.size-a.neighbors.size||a.id.localeCompare(b.id));
+    const minimum = Math.min(...counts), maximum = Math.max(...counts);
+    const occupied=typography.concat(labels.map(label=>[
+      label.x-12,label.y-36,label.x+label.name.length*17,label.y+14
+    ]));
+    const order=[...byId.values()].sort((a,b)=>
+      b.neighbors.size-a.neighbors.size||a.id.localeCompare(b.id));
     function available(box) {
-      return !occupied.some(other=>box[0]<other[2] && box[2]>other[0] && box[1]<other[3] && box[3]>other[1]);
+      return !occupied.some(other=>
+        box[0]<other[2]&&box[2]>other[0]&&box[1]<other[3]&&box[3]>other[1]);
     }
     order.forEach((node,index)=>{
-      const centrality=(node.neighbors.size-minimum)/(maximum-minimum || 1);
-      node.area=node.photo ? 11900+157000*centrality : 2600;
-      const ratio = ratios[node.photo]||1.3;
+      const centrality=(node.neighbors.size-minimum)/(maximum-minimum||1);
+      // Unos pocos documentos dominan; las demás piezas conservan lectura.
+      node.area=node.photo?20500+172000*Math.pow(centrality,.9):3900;
+      const ratio=ratios[node.photo]||1.3;
       node.w=Math.sqrt(node.area*ratio);
       node.h=node.area/node.w;
-      const primary = node.zone==='puente' ? zones.puente : moments[node.moment]||zones[node.zone];
-      const fallback = zones[node.zone];
-      const halfX = Math.max(46,node.w/2)+14;
-      const halfY = node.h/2;
-      const centerX=(primary[0]+primary[2])/2;
-      const centerY=(primary[1]+primary[3])/2;
-      const known = [...node.neighbors].map(id=>byId.get(id)).filter(other=>other.x!==undefined);
-      for (const region of [primary,fallback,[75,375,5925,1895]]) {
-        let best;
-        if (region[2]-region[0]<2*halfX || region[3]-region[1]<2*halfY+44) continue;
-        for(let k=1;k<=1050;k++){
-          const x=region[0]+halfX+mix(k+index*37,2)*(region[2]-region[0]-2*halfX);
-          const y=region[1]+halfY+6+mix(k+index*37,3)*(region[3]-region[1]-2*halfY-46);
-          const box=[x-halfX,y-halfY-6,x+halfX,y+halfY+37];
-          if (!available(box)) continue;
-          const closeness=known.length ? known.reduce((sum,other)=>sum+Math.hypot(x-other.x,y-other.y),0)/known.length : 0;
-          const score=.52*Math.hypot(x-centerX,y-centerY)+.43*closeness+135*mix(k+index*19,5);
-          if (!best||score<best.score) best={x,y,box,score};
+      const seed=[...node.id].reduce((value,char)=>value*31+char.charCodeAt(0),17);
+      node.angle=((seed%19)-9)*.34;
+      const zone=zones[node.zone]||zones.museo;
+      const moment=moments[node.moment]||zone;
+      const local={x:moment[0]*.64+zone[0]*.36,y:moment[1]*.64+zone[1]*.36};
+      const anchor={x:local.x*.72+width*.28,y:local.y*.78+height*.22};
+      const organic={x:420+mix(seed,2)*(width-840),y:470+mix(seed,3)*(height-740)};
+      const halfX=node.w/2+15,halfY=node.h/2+25;
+      const known=[...node.neighbors].map(id=>byId.get(id)).filter(other=>other.x!==undefined);
+      let best;
+      for(let k=1;k<=1750;k++){
+        const n=k+index*89;
+        const x=170+mix(n,2)*(width-340);
+        const y=365+mix(n,3)*(height-590);
+        const box=[x-halfX,y-halfY-5,x+halfX,y+halfY+42];
+        const boxArea=(box[2]-box[0])*(box[3]-box[1]);
+        let overlap=0;
+        for(const other of occupied){
+          const w=Math.max(0,Math.min(box[2],other[2])-Math.max(box[0],other[0]));
+          const h=Math.max(0,Math.min(box[3],other[3])-Math.max(box[1],other[1]));
+          overlap+=w*h;
         }
-        if (best) {
-          Object.assign(node,{x:best.x,y:best.y});
-          occupied.push(best.box);
-          break;
-        }
+        const anchorDistance=Math.hypot(x-anchor.x,(y-anchor.y)*1.18);
+        const linkedDistance=known.length
+          ?known.reduce((sum,other)=>sum+Math.hypot(x-other.x,(y-other.y)*1.18),0)/known.length
+          :anchorDistance;
+        const organicDistance=Math.hypot(x-organic.x,(y-organic.y)*1.18);
+        const irregularity=170*mix(n+index*13,5);
+        const collisionPenalty=overlap?350+1500*overlap/boxArea:0;
+        const score=.12*anchorDistance+.38*linkedDistance+.50*organicDistance+irregularity+collisionPenalty;
+        if(!best||score<best.score)best={x,y,box,score};
       }
-      if (node.x===undefined) throw Error('Sin espacio para '+node.id);
+      if(best){Object.assign(node,{x:best.x,y:best.y});occupied.push(best.box);}
+      else throw Error('Sin espacio para '+node.id);
     });
     return {width,height,labels,nodes:byId,bundles,pair};
   }
   window.arrangeProjection=arrange;
 })();
-

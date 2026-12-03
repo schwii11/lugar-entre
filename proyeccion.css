@@ -75,3 +75,36 @@ svg text{fill:var(--ink)}.accent{fill:var(--red)}.labels{pointer-events:none}.ma
 @media(max-width:700px){#controls .exports{font-size:.72rem;padding:.3rem .45rem}}
 .node .reviewed-name{font:700 23px Georgia,serif;fill:var(--red)}
 .node .code-date{font:500 19px 'Courier New',monospace;fill:#302d29;text-anchor:middle}
+#surface[data-playback="auto"] .world.focused .node:not(.active):not(.adjacent){opacity:.83}
+main:has(#surface[data-playback="auto"]) #controls.idle{opacity:0;pointer-events:none}
+
+/* Collage de archivo: papel blanco, recortes de distinto peso y tinta roja. */
+:root{--paper:#faf9f6;--ink:#171614;--red:#ce202b;--muted:#57514d;--rule:#26221f}
+body{background:var(--paper);background-image:radial-gradient(#38312b16 .65px,transparent .65px);background-size:7px 7px}
+.mast{font:700 113px/.88 Georgia,serif;letter-spacing:-8px}
+.subtitle{font:italic 32px Georgia,serif;letter-spacing:-.8px}
+.institution{font:700 42px/.96 'Arial Narrow',Arial,sans-serif;letter-spacing:-1.5px}
+.period{font:700 20px 'Courier New',monospace;letter-spacing:.4px;fill:#b51e2b}
+.plate{font:600 19px 'Courier New',monospace;letter-spacing:.2px}
+.moment{font:600 25px 'Segoe Print','Bradley Hand',cursive;letter-spacing:-.7px;fill:#aa1f2a}
+.project-label{fill:#c2212d}
+.labels text{paint-order:stroke;stroke:var(--paper);stroke-width:13px;stroke-linejoin:round}
+.map-rule{stroke:#201c19;stroke-width:2}
+.edge{stroke:#b21e2a;stroke-width:3.1;opacity:.4}
+.edge.curatorial{stroke:#a51022;stroke-width:2.7;stroke-dasharray:3 8;opacity:.43}
+.edge.proyecto{stroke:#df2a32;stroke-width:3.5;stroke-dasharray:12 8;opacity:.68}
+.node rect.hit-area{fill:transparent;stroke:none}
+.node .photo-shadow{fill:#27211d38;stroke:none}
+.node .photo-mat{fill:#fff;stroke:#2b2521;stroke-width:1.4}
+.node .archive-image{filter:grayscale(1) contrast(1.14) brightness(1.04)}
+.node .year{font:600 20px 'Courier New',monospace;fill:#26221f}
+.node .code{font:700 19px 'Courier New',monospace;fill:#282321}
+.node:hover .photo-mat,.node:focus .photo-mat,.node.active .photo-mat{stroke:var(--red);stroke-width:4}
+.thread{stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1.5px .8px #6a0c1980)}
+.thread[data-kind="curatorial"]{stroke-width:7}
+.thread[data-kind="proyecto"]{stroke-width:8.5}
+.node.pending rect.hit-area{stroke:var(--red);stroke-width:4}
+.node.pending .year{fill:var(--red)}
+#detail{background:#fff;border-left:3px solid var(--red);box-shadow:5px 8px 22px #1b14111e}
+#controls{background:#faf9f6ed;border-color:#322b27}
+@media(max-width:700px){.mast{font-size:78px}.institution{font-size:34px}.moment{font-size:22px}}

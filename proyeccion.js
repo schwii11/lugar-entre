@@ -7,6 +7,7 @@
   ]);
   const {categories, route} = window.relacionesLugarEntre;
   const categoryById = new Map(categories.map(category => [category.id, category]));
+  const failedImages=new Set();
   const $ = selector=>document.querySelector(selector);
   const ns='http://www.w3.org/2000/svg';
   const svgEl=(tag,attrs={},text)=>{
@@ -48,21 +49,21 @@
   main.append(preview);
   const label=(text,x,y,cls)=>legend.append(svgEl('text',{x,y,class:cls},text));
   const rule=(x1,y1,x2,y2,cls='map-rule')=>legend.append(svgEl('line',{x1,y1,x2,y2,class:cls}));
-  label('LATITUD SUR 2026',78,91,'plate accent');
-  label('Lugar',69,248,'mast');
-  label('entre',611,248,'mast mast-between');
-  rule(558,225,598,225,'mast-gap');
-  label('Del hormigón al neón',82,315,'subtitle');
-  label('Museo de la Solidaridad',1250,176,'institution');
-  label('Instituto Torcuato Di Tella',4210,139,'institution');
+  label('LATITUD SUR 2026  /  ARCHIVO EN TRÁNSITO',78,71,'plate accent');
+  label('Lugar',69,188,'mast');
+  label('entre',400,188,'mast mast-between');
+  rule(360,160,389,160,'mast-gap');
+  label('Del hormigón al neón',78,230,'subtitle');
+  label('Museo de la Solidaridad',1510,96,'institution');
+  label('Instituto Torcuato Di Tella',4180,96,'institution');
   const incidence=node=>node.zone==='proyecto'?null:node.date?.match(/\b\d{4}\b/)?.[0]||null;
-  for(const [zone,x,y] of [['museo',1250,223],['ditella',4210,82]]){
+  for(const [zone,x,y] of [['museo',1510,143],['ditella',4180,143]]){
     const years=[...map.nodes.values()].filter(node=>node.zone===zone).map(incidence).filter(Boolean).sort();
     if(years.length)label('INCIDENCIAS  '+years[0]+'–'+years.at(-1),x,y,'period');
   }
-  label('Encuentro hipotético',2800,287,'institution project-label');
-  label('Edificio Defensa de la Raza',2802,333,'plate accent');
-  label('Trayectorias entre instituciones',2420,1530,'moment');
+  label('Encuentro hipotético',2920,195,'institution project-label');
+  label('Edificio Defensa de la Raza',2922,237,'plate accent');
+  label('Trayectorias entre instituciones',2380,1845,'moment');
   map.labels.forEach(({name,x,y})=>label(name,x,y,'moment'));
   rule(77,1922,5923,1922);
   label('Área de imagen · nodos relacionados',78,1960,'plate');
@@ -103,17 +104,21 @@
   const letterCode=id=>/^E(5[6-9]|6[0-9]|7[0-7])$/.test(id)?'C'+String(Number(id.slice(1))-56).padStart(2,'0'):id;
   const year=node=>node.zone==='proyecto'?'Propuesta':incidence(node)||'';
   let inspected=null;
-  for(const node of map.nodes.values()){
+  for(const node of [...map.nodes.values()].sort((a,b)=>(a.area||0)-(b.area||0))){
     const review=imageReview.get(node.id);
-    const group=svgEl('g',{class:'node'+(node.photo&&!review?'':' missing'),transform:`translate(${node.x} ${node.y})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones'});
+    const group=svgEl('g',{class:'node'+(node.photo&&!review?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones'});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
     group.append(svgEl('rect',{...box,class:'hit-area'}));
     if(review){
       group.append(svgEl('text',{x:-node.w/2,y:0,class:'reviewed-name'},review.title));
       group.append(svgEl('text',{x:-node.w/2,y:27,class:'year'},review.label));
     }else if(node.photo){
-      const image=svgEl('image',{...box,href:node.photo,preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
+      group.append(svgEl('rect',{x:box.x-6,y:box.y-6,width:box.width+18,height:box.height+18,class:'photo-shadow','aria-hidden':'true'}));
+      group.append(svgEl('rect',{x:box.x-9,y:box.y-9,width:box.width+18,height:box.height+18,class:'photo-mat','aria-hidden':'true'}));
+      const image=svgEl('image',{...box,href:node.photo,preserveAspectRatio:'xMidYMid meet',class:'archive-image','aria-hidden':'true'});
       image.addEventListener('error',()=>{
+        failedImages.add(node.id);
+        console.warn('Lugar entre · imagen no disponible',node.id,node.photo);
         image.remove();
         group.classList.add('missing');
         group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
@@ -180,7 +185,7 @@
     preview.textContent=node?[node.name,node.neighbors.size+(node.neighbors.size===1?' conexión':' conexiones'),...names].join(' · '):'';
   }
   const {timing,clamp,readingTime,createPlanner,createClock}=window.recorridoLugarEntre;
-  const clock=createClock(), planner=createPlanner(map);
+  const clock=createClock(), planner=createPlanner(map,id=>!failedImages.has(id));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let state='overview', installation=false, selected=null, generation=0, idleTimer=0, controlsTimer=0;
   let contextTimer=0;
@@ -236,6 +241,7 @@
   }
   function setState(next){
     state=next;
+    main.dataset.playback=next;
     $('#mode').textContent={overview:'Vista general',auto:'Recorrido automático',paused:'Recorrido pausado',free:'Exploración libre'}[next];
     $('#pause').textContent=next==='paused'?'Reanudar':'Pausar';
     $('#pause').disabled=next==='overview'||next==='free';
@@ -248,6 +254,10 @@
       controls.classList.add('idle');
       if(!controls.matches(':hover,:focus-within'))$('.exports').open=false;
     },4200);
+  }
+  function hideControls(){
+    clearTimeout(controlsTimer);
+    controls.classList.add('idle');
   }
   function mark(id,destination){
     world.classList.toggle('focused',Boolean(id));
@@ -395,21 +405,16 @@
     detail.hidden=false;
     detail.scrollTop=0;
   }
-  function begin(id){
+  function begin(id,automatic=false){
     const token=interrupt();
     planner.reset();
     inspect(null);
     mark(null);
     detail.hidden=true;
     setState('auto');
-    showControls();
-    loop(id,token).catch(error=>{
-      if(token!==generation)return;
-      console.error(error);
-      stop();
-      showContext('Vista general · Recorrido reiniciado');
-      scheduleInstallation();
-    });
+    if(automatic)hideControls();
+    else showControls();
+    void loop(id,token);
   }
   const warmed=new Set();
   function warm(src){
@@ -424,55 +429,89 @@
     contextNote.hidden=false;
   }
   async function loop(id,token){
-    let flight=null;
+    let flight=null, stops=0;
     while(token===generation){
-      const node=map.nodes.get(id);
-      selected=id;
-      if(!flight)mark(id);
-      setPhase(flight?'desplazamiento':'acercamiento');
-      if(!await camera(targetFrame(node),token,flight))return;
-      planner.visit(id,flight?.edge);
-      mark(id);
-      setPhase('observacion');
-      const choice=planner.next(node);
-      const next=choice?.id;
-      const jump=next?null:planner.seed(node);
-      const upcoming=map.nodes.get(next||jump);
-      warm(node.pages[1]);
-      warm(upcoming?.photo);
-      showDetail(node,next||jump,choice?.edge);
-      if(!await wait(readingTime(node,choice?.edge),token))return;
-      if(next){
-        setPhase('activacion');
-        flight=activate(node,choice);
-        if(!await clock.run(timing.activate,progress=>{
-          thread.style.strokeDashoffset=reduced.matches?0:(flight.reverse?-1:1)*(1-progress);
-          if(progress>.72)detail.classList.add('leaving');
-        }))return;
+      try {
+        if(!id||failedImages.has(id)){
+          const fresh=planner.seed();
+          if(!await recoverContext(token,!fresh))return;
+          if(!fresh)planner.reset();
+          id=fresh||planner.seed();
+          flight=null;
+          stops=0;
+          continue;
+        }
+        const node=map.nodes.get(id);
+        selected=id;
+        main.dataset.node=id;
+        setPhase('seleccion');
+        if(!flight)mark(id);
+        setPhase(flight?'desplazamiento':'acercamiento');
+        if(!await camera(targetFrame(node),token,flight))return;
+        if(failedImages.has(id))continue;
+        planner.visit(id,flight?.edge);
+        mark(id);
+        setPhase('observacion');
+        const choice=++stops<timing.stopsBeforeOverview?planner.next(node):null;
+        const next=choice?.id;
+        const jump=next?null:planner.seed(node);
+        const upcoming=map.nodes.get(next||jump);
+        warm(node.pages[1]);
+        warm(upcoming?.photo);
+        showDetail(node,next||jump,choice?.edge);
+        if(!await wait(readingTime(node,choice?.edge),token))return;
+        if(next&&!failedImages.has(next)){
+          setPhase('activacion');
+          flight=activate(node,choice);
+          if(!await clock.run(timing.activate,progress=>{
+            thread.style.strokeDashoffset=reduced.matches?0:(flight.reverse?-1:1)*(1-progress);
+            if(progress>.72)detail.classList.add('leaving');
+          }))return;
+          detail.hidden=true;
+          detail.classList.remove('leaving');
+          id=next;
+          continue;
+        }
+        const seed=jump&&!failedImages.has(jump)?jump:planner.seed(node);
+        flight=null;
+        if(!await recoverContext(token,!seed))return;
+        if(!seed)planner.reset();
+        id=seed||planner.seed(node);
+        stops=0;
+      } catch(error) {
+        if(token!==generation)return;
+        console.warn('Lugar entre · recuperando el recorrido',error);
+        mark(null);
         detail.hidden=true;
-        detail.classList.remove('leaving');
-        id=next;
-        continue;
+        setView(view);
+        setPhase('contexto');
+        if(!await wait(timing.overview,token))return;
+        if(id)planner.visit(id);
+        id=planner.seed(map.nodes.get(id));
+        flight=null;
+        stops=0;
       }
-      setPhase('contexto');
-      detail.classList.add('leaving');
-      if(!await wait(timing.fade,token))return;
-      detail.hidden=true;
-      detail.classList.remove('leaving');
-      mark(null);
-      flight=null;
-      if(!await camera(view,token))return;
-      showContext(jump?'Vista general · Cambio de agrupación':'Vista general · Nuevo ciclo');
-      if(!await wait(jump?timing.regroup:timing.overview,token))return;
-      contextNote.hidden=true;
-      if(!jump)planner.reset();
-      id=jump||planner.seed(node);
-      if(!id)return;
     }
+  }
+  async function recoverContext(token,endOfCycle){
+    setPhase('contexto');
+    detail.classList.add('leaving');
+    if(!await wait(timing.fade,token))return false;
+    detail.hidden=true;
+    detail.classList.remove('leaving');
+    mark(null);
+    if(moving.some((value,index)=>Math.abs(value-view[index])>.01)&&!await camera(view,token))return false;
+    delete main.dataset.node;
+    setPhase(endOfCycle?'reinicio':'panorama');
+    showContext(endOfCycle?'Vista general · Nuevo ciclo':'Vista general · Cambio de agrupación');
+    if(!await wait(timing.overview,token))return false;
+    contextNote.hidden=true;
+    return true;
   }
   function stop(){
     const token=interrupt();
     selected=null;
+    delete main.dataset.node;
     inspect(null);
     mark(null);
     detail.hidden=true;
@@ -506,7 +545,7 @@
   function scheduleInstallation(){
     clearTimeout(idleTimer);
     if(installation&&(state==='overview'||state==='free')){
-      idleTimer=setTimeout(()=>begin(planner.seed()||map.nodes.keys().next().value),state==='free'?timing.idle:timing.overview);
+      idleTimer=setTimeout(()=>begin(planner.seed(),true),state==='free'?timing.idle:timing.overview);
     }
   }
   async function toggleFullscreen(){
@@ -545,6 +584,7 @@
     }else stop();
   };
   $('#fullscreen').onclick=toggleFullscreen;
+  controls.addEventListener('focusin',showControls);
   document.addEventListener('fullscreenchange',()=>$('#fullscreen').setAttribute('aria-pressed',String(Boolean(document.fullscreenElement))));
   document.addEventListener('pointermove',()=>{showControls();if(installation&&state==='free')scheduleInstallation();},{passive:true});
   document.addEventListener('keydown',event=>{
@@ -596,6 +636,8 @@
   if(new URLSearchParams(location.search).get('instalacion')==='1'){
     installation=true;
     $('#install').setAttribute('aria-pressed','true');
+    hideControls();
     scheduleInstallation();
   }
 })();
+
