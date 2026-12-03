@@ -54,6 +54,7 @@
   label('entre',400,188,'mast mast-between');
   rule(360,160,389,160,'mast-gap');
   label('Del hormigón al neón',78,230,'subtitle');
+  label('HAZ CLIC EN UNA PIEZA · EL RECORRIDO SIGUE SUS VÍNCULOS',78,282,'plate accent');
   label('Museo de la Solidaridad',1510,96,'institution');
   label('Instituto Torcuato Di Tella',4180,96,'institution');
   const incidence=node=>node.zone==='proyecto'?null:node.date?.match(/\b\d{4}\b/)?.[0]||null;
@@ -137,15 +138,13 @@
     group.addEventListener('click',()=>{
       if(dragMoved)return;
       inspect(null);
-      if(state==='free')focusFree(node.id);
-      else begin(node.id);
+      begin(node.id);
     });
     group.addEventListener('keydown',event=>{
-      if(event.key!=='Enter'&&(event.key!==' '||state==='auto'||state==='paused'))return;
+      if(event.key!=='Enter'&&event.key!==' ')return;
       event.preventDefault();
       inspect(null);
-      if(state==='free')focusFree(node.id);
-      else begin(node.id);
+      begin(node.id);
     });
     pieces.append(group);
     elements.set(node.id,group);
@@ -186,7 +185,9 @@
   }
   const {timing,clamp,readingTime,createPlanner,createClock}=window.recorridoLugarEntre;
   const clock=createClock(), planner=createPlanner(map,id=>!failedImages.has(id));
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const systemReduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let motionRequested=false;
+  const reduced={get matches(){return systemReduceMotion.matches&&!motionRequested;}};
   let state='overview', installation=false, selected=null, generation=0, idleTimer=0, controlsTimer=0;
   let contextTimer=0;
   let moving=[...view], drag=null, dragMoved=false;
@@ -344,7 +345,7 @@
       for(const id of node.neighbors){
         const item=html('li');
         const edges=map.bundles.get(map.pair(node.id,id));
-        item.append(button(map.nodes.get(id).name,()=>state==='free'?focusFree(id):begin(id)));
+        item.append(button(map.nodes.get(id).name,()=>begin(id)));
         const reasons=new Map();
         for(const edge of edges){
           const key=JSON.stringify([edge.kind,edge.note?.trim()]);
@@ -406,6 +407,7 @@
     detail.scrollTop=0;
   }
   function begin(id,automatic=false){
+    motionRequested=true;
     const token=interrupt();
     planner.reset();
     inspect(null);
@@ -459,14 +461,18 @@
         warm(node.pages[1]);
         warm(upcoming?.photo);
         showDetail(node,next||jump,choice?.edge);
-        if(!await wait(readingTime(node,choice?.edge),token))return;
         if(next&&!failedImages.has(next)){
           setPhase('activacion');
           flight=activate(node,choice);
           if(!await clock.run(timing.activate,progress=>{
             thread.style.strokeDashoffset=reduced.matches?0:(flight.reverse?-1:1)*(1-progress);
-            if(progress>.72)detail.classList.add('leaving');
           }))return;
+        }
+        setPhase('observacion');
+        if(!await wait(readingTime(node,choice?.edge),token))return;
+        if(next&&!failedImages.has(next)){
+          detail.classList.add('leaving');
+          if(!await wait(timing.fade,token))return;
           detail.hidden=true;
           detail.classList.remove('leaving');
           id=next;
@@ -577,6 +583,7 @@
   };
   $('#install').onclick=()=>{
     installation=!installation;
+    if(installation)motionRequested=true;
     $('#install').setAttribute('aria-pressed',String(installation));
     if(installation){
       stop();
@@ -634,6 +641,7 @@
   setPhase('general');
   showControls();
   if(new URLSearchParams(location.search).get('instalacion')==='1'){
+    motionRequested=true;
     installation=true;
     $('#install').setAttribute('aria-pressed','true');
     hideControls();

@@ -96,7 +96,7 @@ body{background:var(--paper);background-image:radial-gradient(#38312b16 .65px,tr
 .node rect.hit-area{fill:transparent;stroke:none}
 .node .photo-shadow{fill:#27211d38;stroke:none}
 .node .photo-mat{fill:#fff;stroke:#2b2521;stroke-width:1.4}
-.node .archive-image{filter:grayscale(1) contrast(1.14) brightness(1.04)}
+.node .archive-image{filter:none}
 .node .year{font:600 20px 'Courier New',monospace;fill:#26221f}
 .node .code{font:700 19px 'Courier New',monospace;fill:#282321}
 .node:hover .photo-mat,.node:focus .photo-mat,.node.active .photo-mat{stroke:var(--red);stroke-width:4}
