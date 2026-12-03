@@ -148,3 +148,8 @@ html:fullscreen main,html:fullscreen #surface{position:fixed;inset:0;width:100vw
   .route-list{grid-template-columns:1fr;width:min(calc(100vw - 1.2rem),28rem);max-height:55vh;overflow:auto}
   #detail{background:#f6f1e8f5}
 }
+
+/* Oculta la barra inferior durante la proyección a pantalla completa */
+html:fullscreen #controls,
+html:-webkit-full-screen #controls { display:none !important; }
+

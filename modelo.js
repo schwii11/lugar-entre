@@ -76,8 +76,11 @@ window.proyeccion = {
       "moment": "Resistencia y continuidad",
       "description": "Continuidad institucional del museo bajo su nombre actual.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Sala de exposición, Museo de la Solidaridad Salvador Allende",
+        "url": "https://www.mssa.cl/exposicion/las-ideas-felices-son-asi/"
+      },
+      "photo": "imagenes/mssa-sala-coleccion.jpg",
       "pages": [],
       "records": [
         {
@@ -126,8 +129,11 @@ window.proyeccion = {
       "moment": "Gestación de la utopía solidaria",
       "description": "Crítico brasileño que articuló la creación del Museo de la Solidaridad.",
       "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Retrato de Mário Pedrosa",
+        "url": "https://www1.folha.uol.com.br/ilustrissima/2024/02/livro-ilumina-atuacao-de-mario-pedrosa-em-arte-e-politica.shtml"
+      },
+      "photo": "imagenes/mario-pedrosa-retrato.jpg",
       "pages": [],
       "records": [
         {
@@ -354,8 +360,11 @@ window.proyeccion = {
       "moment": "Materialización de la solidaridad",
       "description": "Sede de la primera exposición del Museo de la Solidaridad.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": "imagenes/8eab92f5b60a103f.jpg",
+      "credits": {
+        "label": "Joan Miró, pintura al óleo sin título (1972), Biblioteca Nacional de Chile",
+        "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/637/w3-article-640560.html"
+      },
+      "photo": "imagenes/obra-museo-solidaridad-miro-1972.jpg",
       "pages": [],
       "records": [
         {
@@ -479,8 +488,11 @@ window.proyeccion = {
       "moment": "Gestación de la experimentación",
       "description": "Institución argentina que desarrolló centros de creación e investigación.",
       "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": "imagenes/dc1a76dbf9afc1a5.jpg",
+      "credits": {
+        "label": "Marta Minujín, Revuélquese y viva (1964), Centro de Artes Visuales",
+        "url": "https://itdt.edu/0centro-de-artes-visuales/"
+      },
+      "photo": "imagenes/ditella-revuelquese-viva.jpg",
       "pages": [],
       "records": [
         {
@@ -504,8 +516,11 @@ window.proyeccion = {
       "moment": "Gestación de la experimentación",
       "description": "Sede porteña de los centros artísticos del Instituto Di Tella.",
       "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Experiencias 1968, archivo del Instituto Torcuato Di Tella",
+        "url": "https://itdt.edu/historia/"
+      },
+      "photo": "imagenes/ditella-experiencias-1968.jpg",
       "pages": [],
       "records": [
         {
@@ -573,8 +588,11 @@ window.proyeccion = {
       "moment": "Gestación de la experimentación",
       "description": "Centro dedicado a prácticas y lenguajes audiovisuales.",
       "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Escena del Centro de Experimentación Audiovisual, archivo ITDT",
+        "url": "https://itdt.edu/historia/"
+      },
+      "photo": "imagenes/ditella-cea-escena-archivo.jpg",
       "pages": [],
       "records": [
         {
@@ -773,8 +791,11 @@ window.proyeccion = {
       "moment": "Gestación de la experimentación",
       "description": "Instancia de promoción y exhibición de artistas contemporáneos.",
       "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Afiche del Premio Di Tella (1964), archivo ITDT",
+        "url": "https://itdt.edu/historia/"
+      },
+      "photo": "imagenes/premio-di-tella-afiche-1964.jpg",
       "pages": [],
       "records": [
         {
@@ -926,8 +947,11 @@ window.proyeccion = {
       "moment": "Experimentación sensorial",
       "description": "Experiencia en que el público recorre y activa la obra.",
       "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Contactos fotográficos de La Menesunda, archivo ITDT",
+        "url": "https://itdt.edu/0centro-de-artes-visuales/"
+      },
+      "photo": "imagenes/menesunda-contactos-archivo.jpg",
       "pages": [],
       "records": [
         {
@@ -2033,8 +2057,11 @@ window.proyeccion = {
       "moment": "Ruptura y transformación",
       "description": "La censura de una de las instalaciones desencadenó el retiro de las obras de Experiencias 1968.",
       "source": "https://www.moma.org/collection/works/187729?locale=es",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Artículo contemporáneo sobre la censura a Roberto Plate, revista Así, junio de 1968",
+        "url": "https://archivosenuso.org/viewer/2235"
+      },
+      "photo": "imagenes/ditella-censura-prensa-1968.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2048,8 +2075,11 @@ window.proyeccion = {
       "moment": "Ruptura y transformación",
       "description": "Los artistas de la exposición retiraron sus obras después de la censura de la instalación de Plate.",
       "source": "https://www.moma.org/collection/works/187729?locale=es",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Roberto Jacoby, artistas retiran y destruyen sus obras en protesta por la censura, 1968",
+        "url": "https://archivosenuso.org/viewer/995"
+      },
+      "photo": "imagenes/ditella-retiro-obras-1968.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2064,9 +2094,12 @@ window.proyeccion = {
       "moment": "Resistencia y continuidad",
       "description": "En 1964 participó en el Premio Internacional Di Tella y el Instituto adquirió Inestabilidad. Donó una obra al Museo de la Solidaridad en 1972. Más tarde volvió a donar al MIRSA y, tras el contacto de Miria Contreras, sugirió artistas residentes en Francia para la red de apoyo.",
       "source": "https://www.mssa.cl/wp-content/uploads/2016/11/CR-MIRSA-1975-1990-MSSA-2016-p%C3%A1g.-simple1.pdf",
-      "credits": null,
+      "credits": {
+        "label": "Julio Le Parc en el Instituto Di Tella",
+        "url": "https://julio-le-parc.com/es/biografia-1960-1969.html"
+      },
       "alternateSource": "https://repositorio.utdt.edu/server/api/core/bitstreams/91a40ff0-92b2-4d16-8f81-28e431b06f2f/content",
-      "photo": null,
+      "photo": "imagenes/julio-le-parc-di-tella.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2081,9 +2114,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Participó en el Premio Internacional Di Tella de 1964. Esto no tiene nombre II (1976) integra la colección del MSSA.",
       "source": "https://carnegieart.org/wp-content/uploads/2022/09/23_LabelTexts_CI58.pdf",
-      "credits": null,
+      "credits": {
+        "label": "Retrato de Luis Felipe Noé, Fundación Noé",
+        "url": "https://fundacion.noe.org.ar/acerca-del-equipo/"
+      },
       "alternateSource": "https://repositorio.utdt.edu/server/api/core/bitstreams/91a40ff0-92b2-4d16-8f81-28e431b06f2f/content",
-      "photo": null,
+      "photo": "imagenes/luis-felipe-noe-retrato.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2098,9 +2134,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Expuso en el Di Tella y tiene obra registrada en la colección del MSSA.",
       "source": "https://www.mssa.cl/wp-content/uploads/2018/09/catalogo_debut_bilingue_descarga.pdf",
-      "credits": null,
+      "credits": {
+        "label": "Retrato de Antonio Berni, Argentina.gob.ar",
+        "url": "https://www.argentina.gob.ar/noticias/antonio-berni-el-artista-de-criticas-sociopoliticas-molestas-que-descollo-por-su-talento"
+      },
       "alternateSource": "https://www.utdt.edu/ver_contenido.php?id_contenido=1608&id_item_menu=3365",
-      "photo": null,
+      "photo": "imagenes/antonio-berni-retrato.png",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2115,9 +2154,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Presentó una muestra postal en Experiencias 69 I. El MSSA conserva fotograbados de la carpeta Wrinkle, fechados en 1968.",
       "source": "https://www.mssa.cl/wp-content/uploads/2018/09/catalogo_debut_bilingue_descarga.pdf",
-      "credits": null,
+      "credits": {
+        "label": "Liliana Porter en conversación en Dia Bridgehampton",
+        "url": "https://www.arttable.org/event/bridgehampton-ny-artist-talk-liliana-porter-in-conversation-with-humberto-moro-at-dia-bridgehampton/"
+      },
       "alternateSource": "https://icaa.mfah.org/s/es/item/773755",
-      "photo": null,
+      "photo": "imagenes/liliana-porter-retrato.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2132,9 +2174,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Participó en el Premio Nacional Di Tella de 1966. Modelo para armar, fechado en 1971, figura en la colección del MSSA.",
       "source": "https://www.mssa.cl/wp-content/uploads/2018/09/catalogo_debut_bilingue_descarga.pdf",
-      "credits": null,
+      "credits": {
+        "label": "César Paternosto en su taller",
+        "url": "https://cesarpaternosto.com/"
+      },
       "alternateSource": "https://media.bellasartes.gob.ar/h/Publicaciones/paternosto.pdf",
-      "photo": null,
+      "photo": "imagenes/cesar-paternosto-taller.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2149,9 +2194,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Fue invitado al primer Premio Di Tella en 1960. Donó al Museo de la Solidaridad un acrílico de gran formato, Sin título.",
       "source": "https://www.mssa.cl/wp-content/uploads/2016/05/Folio-046-A-los-artistas-del-mundo.pdf",
-      "credits": null,
+      "credits": {
+        "label": "Kazuya Sakai, Pintura No. 26-IV (1963)",
+        "url": "https://www.mutualart.com/Artwork/Pintura-No--26---IV/AF5724A788E046F4"
+      },
       "alternateSource": "https://icaa.mfah.org/s/en/item/755026",
-      "photo": null,
+      "photo": "imagenes/kazuya-sakai-pintura.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2166,9 +2214,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Expuso en el Di Tella en 1967. Una carta de 1973 registra su gestión para que Agnes Denes contribuyera al Museo de la Solidaridad.",
       "source": "https://revistas.usp.br/ars/pt_BR/article/download/176140/167589/461529",
-      "credits": null,
+      "credits": {
+        "label": "Retrato de Manuel Espinosa, fotografía de vanvasten, CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Manuel_espinosa_perfil.jpg"
+      },
       "alternateSource": "https://repositorio.utdt.edu/server/api/core/bitstreams/03881d66-8653-426f-b0a9-450e9da0866d/content",
-      "photo": null,
+      "photo": "imagenes/manuel-espinosa-retrato.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2183,9 +2234,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Fue invitado al primer Premio Di Tella en 1960. Una obra suya fechada en 1972 figura entre las piezas cuya incorporación al MSSA documenta el Consejo de Monumentos.",
       "source": "https://www.monumentos.gob.cl/sites/default/files/articles-74868_documento_01.pdf",
-      "credits": null,
+      "credits": {
+        "label": "Miguel Ocampo en la Sala Ocampo",
+        "url": "https://www.lavoz.com.ar/ciudad-equis/miguel-ocampo-colores-verdaderos/"
+      },
       "alternateSource": "https://icaa.mfah.org/s/en/item/755026",
-      "photo": null,
+      "photo": "imagenes/miguel-ocampo-galeria.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -2200,9 +2254,12 @@ window.proyeccion = {
       "moment": "Trayectorias de artistas",
       "description": "Drawing (dibujando), de 1972, figura entre las obras inventariadas para el MSSA.",
       "source": "https://www.monumentos.gob.cl/sites/default/files/articles-74868_documento_01.pdf",
-      "credits": null,
+      "credits": {
+        "label": "Marcelo Bonevardi, obra de 1968, Museo Nacional de Bellas Artes",
+        "url": "https://www.bellasartes.gob.ar/coleccion/obra/560/"
+      },
       "alternateSource": "",
-      "photo": null,
+      "photo": "imagenes/marcelo-bonevardi-obra.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
