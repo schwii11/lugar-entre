@@ -128,6 +128,10 @@ const sharedArtists = [
   ['OCAMPO','Miguel Ocampo','1960–1972','Fue invitado al primer Premio Di Tella en 1960. Una obra suya fechada en 1972 figura entre las piezas cuya incorporación al MSSA documenta el Consejo de Monumentos.','https://icaa.mfah.org/s/en/item/755026','https://www.monumentos.gob.cl/sites/default/files/articles-74868_documento_01.pdf','E30'],
   ['BONEVARDI','Marcelo Bonevardi','1972','Drawing (dibujando), de 1972, figura entre las obras inventariadas para el MSSA.','', 'https://www.monumentos.gob.cl/sites/default/files/articles-74868_documento_01.pdf','']
 ];
+const visibleRecordIds = new Set(records.keys());
+for (let index=links.length-1; index>=0; index--) {
+  if (!visibleRecordIds.has(links[index][0]) || !visibleRecordIds.has(links[index][1])) links.splice(index,1);
+}
 const artistSources = new Map();
 for (const [id,name,dates,description,diTellaSource,museumSource] of sharedArtists) {
   const row = [];

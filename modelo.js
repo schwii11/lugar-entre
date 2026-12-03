@@ -9,7 +9,7 @@ window.proyeccion = {
       "date": "1971",
       "moment": "Gestación de la utopía solidaria",
       "description": "Museo colectivo creado mediante donaciones artísticas internacionales.",
-      "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
+      "source": "https://www.bibliotecanacionaldigital.gob.cl/bnd/629/w3-article-640560.html",
       "credits": null,
       "photo": "imagenes/47291412df352035.jpg",
       "pages": [],
@@ -34,34 +34,9 @@ window.proyeccion = {
           "date": "1973",
           "state": "Interrumpido",
           "moment": "Interrupción de la utopía",
-          "description": "Actividad interrumpida tras el golpe de Estado.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E02",
-      "name": "MIRSA",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Espacio",
-      "date": "1975",
-      "moment": "Resistencia y continuidad",
-      "description": "Museo reorganizado en el exilio como resistencia cultural.",
-      "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": "imagenes/05ea3139a56b62be.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1975",
-          "state": "Reorganizado",
-          "moment": "Resistencia y continuidad",
-          "description": "Museo reorganizado en el exilio como resistencia cultural.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": "imagenes/05ea3139a56b62be.jpg"
+          "description": "Tras el golpe de Estado las obras de la primera etapa quedaron en el Museo de Arte Contemporáneo. La imagen registra una obra de la colección fotografiada en 1973; no es una fotografía del golpe.",
+          "source": "https://www.bibliotecanacionaldigital.gob.cl/bnd/629/w3-article-640560.html",
+          "image": "imagenes/mssa-ruptura-1973-repeticiones-marti-bnd.jpg"
         }
       ],
       "isCatalog": true
@@ -77,10 +52,10 @@ window.proyeccion = {
       "description": "Continuidad institucional del museo bajo su nombre actual.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
       "credits": {
-        "label": "Sala de exposición, Museo de la Solidaridad Salvador Allende",
-        "url": "https://www.mssa.cl/exposicion/las-ideas-felices-son-asi/"
+        "label": "Recorte de la fotografía de inauguración del MSSA en 1991, con crédito Archivo MSSA CD0012; la página completa queda enlazada como fuente.",
+        "url": "https://www.e-revistes.uji.es/index.php/diferents/article/download/6162/6746"
       },
-      "photo": "imagenes/mssa-sala-coleccion.jpg",
+      "photo": "imagenes/mssa-reapertura-1991-foto-archivo.jpg",
       "pages": [],
       "records": [
         {
@@ -88,33 +63,8 @@ window.proyeccion = {
           "state": "Reconvertido",
           "moment": "Resistencia y continuidad",
           "description": "Continuidad institucional del museo bajo su nombre actual.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E04",
-      "name": "Salvador Allende",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Persona",
-      "date": "1972",
-      "moment": "Gestación de la utopía solidaria",
-      "description": "Presidente chileno asociado a la fundación del museo solidario.",
-      "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-      "credits": null,
-      "photo": "imagenes/8f434f88b857d41d.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1972",
-          "state": "Participante",
-          "moment": "Gestación de la utopía solidaria",
-          "description": "Presidente chileno asociado a la fundación del museo solidario.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-          "image": "imagenes/8f434f88b857d41d.jpg"
+          "source": "https://www.e-revistes.uji.es/index.php/diferents/article/download/6162/6746",
+          "image": "imagenes/mssa-reapertura-1991-foto-archivo.jpg"
         }
       ],
       "isCatalog": true
@@ -148,56 +98,6 @@ window.proyeccion = {
       "isCatalog": true
     },
     {
-      "id": "E06",
-      "name": "José María Moreno Galván",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Persona",
-      "date": "1971",
-      "moment": "Gestación de la utopía solidaria",
-      "description": "Crítico español que impulsó la iniciativa de donaciones.",
-      "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-      "credits": null,
-      "photo": "imagenes/52e27ef5997ea4c5.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1971",
-          "state": "Promotor",
-          "moment": "Gestación de la utopía solidaria",
-          "description": "Crítico español que impulsó la iniciativa de donaciones.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-          "image": "imagenes/52e27ef5997ea4c5.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E07",
-      "name": "Carlo Levi",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Persona",
-      "date": "1971",
-      "moment": "Gestación de la utopía solidaria",
-      "description": "Intelectual italiano vinculado al impulso inicial del museo.",
-      "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-      "credits": null,
-      "photo": "imagenes/15b429fc1e030023.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1971",
-          "state": "Promotor",
-          "moment": "Gestación de la utopía solidaria",
-          "description": "Intelectual italiano vinculado al impulso inicial del museo.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-          "image": "imagenes/15b429fc1e030023.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
       "id": "E08",
       "name": "Comité de Solidaridad Artística",
       "zone": "museo",
@@ -207,8 +107,11 @@ window.proyeccion = {
       "moment": "Gestación de la utopía solidaria",
       "description": "Organización de apoyo y coordinación de donaciones al museo.",
       "source": "https://documentosartechile.uahurtado.cl/tema/conformacion-del-museo-de-la-solidaridad/",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "CISAC, Declaración Necesaria, noviembre de 1971, primera hoja; escaneo del documento original.",
+        "url": "https://documentosartechile.uahurtado.cl/wp-content/files_mf/15754159205DeclaracionNecesariadelCISACCISACSantiagonoviembrede1971.pdf"
+      },
+      "photo": "imagenes/cisac-declaracion-necesaria-1971-p1.jpg",
       "pages": [],
       "records": [
         {
@@ -216,8 +119,8 @@ window.proyeccion = {
           "state": "Activo",
           "moment": "Gestación de la utopía solidaria",
           "description": "Organización de apoyo y coordinación de donaciones al museo.",
-          "source": "https://documentosartechile.uahurtado.cl/tema/conformacion-del-museo-de-la-solidaridad/",
-          "image": null
+          "source": "https://documentosartechile.uahurtado.cl/wp-content/files_mf/15754159205DeclaracionNecesariadelCISACCISACSantiagonoviembrede1971.pdf",
+          "image": "imagenes/cisac-declaracion-necesaria-1971-p1.jpg"
         }
       ],
       "isCatalog": true
@@ -232,8 +135,11 @@ window.proyeccion = {
       "moment": "Gestación de la utopía solidaria",
       "description": "Encuentro de intelectuales que impulsó la idea del museo.",
       "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "La Nación, 23 de abril de 1971, página 5; contiene la nota “Intelectuales de Operación Verdad con la Primera Dama”. Página completa.",
+        "url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0478.pdf#page=5"
+      },
+      "photo": "imagenes/operacion-verdad-la-nacion-1971-p5.jpg",
       "pages": [],
       "records": [
         {
@@ -241,8 +147,8 @@ window.proyeccion = {
           "state": "Ocurrido",
           "moment": "Gestación de la utopía solidaria",
           "description": "Encuentro de intelectuales que impulsó la idea del museo.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-          "image": null
+          "source": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0478.pdf#page=5",
+          "image": "imagenes/operacion-verdad-la-nacion-1971-p5.jpg"
         }
       ],
       "isCatalog": true
@@ -253,21 +159,24 @@ window.proyeccion = {
       "zone": "museo",
       "institution": "MSSA",
       "type": "Hecho",
-      "date": "1971",
+      "date": "1971–1972",
       "moment": "Gestación de la utopía solidaria",
-      "description": "Llamado internacional a artistas para aportar obras al pueblo chileno.",
+      "description": "La convocatoria a donar se gestó desde 1971. La imagen muestra la carta de Salvador Allende de 1972 que da forma pública a ese llamado.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Salvador Allende, “A los artistas del mundo”, catálogo de la primera exposición, 1972. El llamado se había gestado desde 1971; esta carta es su formulación pública.",
+        "url": "https://documentosartechile.uahurtado.cl/wp-content/files_mf/15754270178CatalogodelaprimeraexposiciondelMuseodelaSolidaridad1972MuseodelaSolidaridadSantiago1972.pdf"
+      },
+      "photo": "imagenes/allende-a-los-artistas-del-mundo-1972-p1.jpg",
       "pages": [],
       "records": [
         {
-          "date": "1971",
+          "date": "1971–1972",
           "state": "Iniciado",
           "moment": "Gestación de la utopía solidaria",
-          "description": "Llamado internacional a artistas para aportar obras al pueblo chileno.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": null
+          "description": "La convocatoria a donar se gestó desde 1971. La imagen muestra la carta de Salvador Allende de 1972 que da forma pública a ese llamado.",
+          "source": "https://documentosartechile.uahurtado.cl/wp-content/files_mf/15754270178CatalogodelaprimeraexposiciondelMuseodelaSolidaridad1972MuseodelaSolidaridadSantiago1972.pdf",
+          "image": "imagenes/allende-a-los-artistas-del-mundo-1972-p1.jpg"
         }
       ],
       "isCatalog": true
@@ -282,17 +191,23 @@ window.proyeccion = {
       "moment": "Gestación de la utopía solidaria",
       "description": "Aporte voluntario de obras para formar un patrimonio público.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": null,
-      "pages": [],
+      "credits": {
+        "label": "Mário Pedrosa a Salvador Allende, 26 de abril de 1972. Se conservan las dos hojas completas de la carta; documento de entrega de obras.",
+        "url": "https://archivo.mssa.cl/Detail/objects/3282"
+      },
+      "photo": "imagenes/65d6d3b5b07c2e23.jpg",
+      "pages": [
+        "imagenes/65d6d3b5b07c2e23.jpg",
+        "imagenes/7a3e77ba28a86bd0.jpg"
+      ],
       "records": [
         {
           "date": "1971",
           "state": "Activa",
           "moment": "Gestación de la utopía solidaria",
           "description": "Aporte voluntario de obras para formar un patrimonio público.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": null
+          "source": "https://archivo.mssa.cl/Detail/objects/3282",
+          "image": "imagenes/65d6d3b5b07c2e23.jpg"
         }
       ],
       "isCatalog": true
@@ -307,8 +222,11 @@ window.proyeccion = {
       "moment": "Materialización de la solidaridad",
       "description": "Colección concebida para el acceso y beneficio del pueblo chileno.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Portada del catálogo original de la primera exposición, 1972, con una obra de Joan Miró; ancla visual del patrimonio reunido.",
+        "url": "https://documentosartechile.uahurtado.cl/wp-content/files_mf/15754270178CatalogodelaprimeraexposiciondelMuseodelaSolidaridad1972MuseodelaSolidaridadSantiago1972.pdf"
+      },
+      "photo": "imagenes/catalogo-mssa-1972-portada-miro.jpg",
       "pages": [],
       "records": [
         {
@@ -316,8 +234,8 @@ window.proyeccion = {
           "state": "Promovido",
           "moment": "Materialización de la solidaridad",
           "description": "Colección concebida para el acceso y beneficio del pueblo chileno.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": null
+          "source": "https://documentosartechile.uahurtado.cl/wp-content/files_mf/15754270178CatalogodelaprimeraexposiciondelMuseodelaSolidaridad1972MuseodelaSolidaridadSantiago1972.pdf",
+          "image": "imagenes/catalogo-mssa-1972-portada-miro.jpg"
         }
       ],
       "isCatalog": true
@@ -333,8 +251,8 @@ window.proyeccion = {
       "description": "Apertura de la colección al público en mayo de 1972.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
       "credits": {
-        "label": "Salvador Allende y Mário Pedrosa en la inauguración, 17 de mayo de 1972. La Nación, 19 de mayo de 1972 · Archivo MSSA.",
-        "url": "https://periodicos.ufmg.br/index.php/caligrama/article/download/53887/44730/199140"
+        "label": "La Nación, 18 de mayo de 1972, página completa de la cobertura de la inauguración y de la colección abierta al público.",
+        "url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0869.pdf#page=1"
       },
       "photo": "imagenes/507866d0d0bd81ae.jpg",
       "pages": [],
@@ -344,36 +262,8 @@ window.proyeccion = {
           "state": "Ocurrido",
           "moment": "Materialización de la solidaridad",
           "description": "Apertura de la colección al público en mayo de 1972.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E14",
-      "name": "Museo de Arte Contemporáneo",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Espacio",
-      "date": "1972",
-      "moment": "Materialización de la solidaridad",
-      "description": "Sede de la primera exposición del Museo de la Solidaridad.",
-      "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": {
-        "label": "Joan Miró, pintura al óleo sin título (1972), Biblioteca Nacional de Chile",
-        "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/637/w3-article-640560.html"
-      },
-      "photo": "imagenes/obra-museo-solidaridad-miro-1972.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1972",
-          "state": "Sede temporal",
-          "moment": "Materialización de la solidaridad",
-          "description": "Sede de la primera exposición del Museo de la Solidaridad.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": "imagenes/8eab92f5b60a103f.jpg"
+          "source": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0869.pdf#page=1",
+          "image": "imagenes/inauguracion-mssa-la-nacion-1972-p1.jpg"
         }
       ],
       "isCatalog": true
@@ -388,8 +278,11 @@ window.proyeccion = {
       "moment": "Materialización de la solidaridad",
       "description": "Piezas reunidas mediante redes internacionales de solidaridad.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Obra de Kazuya Sakai registrada en la colección MSSA. Se usa como ejemplo material de una donación y de un artista vinculado al Di Tella.",
+        "url": "https://www.mssa.cl/wp-content/uploads/2016/05/Folio-046-A-los-artistas-del-mundo.pdf"
+      },
+      "photo": "imagenes/kazuya-sakai-pintura.jpg",
       "pages": [],
       "records": [
         {
@@ -397,8 +290,8 @@ window.proyeccion = {
           "state": "Reunidas",
           "moment": "Materialización de la solidaridad",
           "description": "Piezas reunidas mediante redes internacionales de solidaridad.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": null
+          "source": "https://www.mssa.cl/wp-content/uploads/2016/05/Folio-046-A-los-artistas-del-mundo.pdf",
+          "image": "imagenes/kazuya-sakai-pintura.jpg"
         }
       ],
       "isCatalog": true
@@ -413,42 +306,25 @@ window.proyeccion = {
       "moment": "Gestación de la utopía solidaria",
       "description": "Cartas para articular artistas, donaciones y apoyos al museo.",
       "source": "https://archivodigital.gam.cl/index.php/fondo-museo-de-la-solidaridad-salvador-allende",
-      "credits": null,
-      "photo": null,
-      "pages": [],
+      "credits": {
+        "label": "Mário Pedrosa a Dore Ashton, 9 de enero de 1972. La ficha abre el conjunto de correspondencia; se conservan sus cuatro páginas completas.",
+        "url": "https://archivo.mssa.cl/Detail/objects/12360"
+      },
+      "photo": "imagenes/1415ad30b0fcded9.jpg",
+      "pages": [
+        "imagenes/1415ad30b0fcded9.jpg",
+        "imagenes/3cbe28c352e63da9.jpg",
+        "imagenes/bfeaf7379b309edc.jpg",
+        "imagenes/afbcbafc5d8f144f.jpg"
+      ],
       "records": [
         {
           "date": "1971–1973",
           "state": "Producida",
           "moment": "Gestación de la utopía solidaria",
           "description": "Cartas para articular artistas, donaciones y apoyos al museo.",
-          "source": "https://archivodigital.gam.cl/index.php/fondo-museo-de-la-solidaridad-salvador-allende",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E17",
-      "name": "Golpe de Estado en Chile",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Hecho",
-      "date": "1973",
-      "moment": "Interrupción de la utopía",
-      "description": "Ruptura política que interrumpió la primera etapa del museo.",
-      "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-      "credits": null,
-      "photo": "imagenes/186631788aa75ffb.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1973",
-          "state": "Ocurrido",
-          "moment": "Interrupción de la utopía",
-          "description": "Ruptura política que interrumpió la primera etapa del museo.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": "imagenes/186631788aa75ffb.jpg"
+          "source": "https://archivo.mssa.cl/Detail/objects/12360",
+          "image": "imagenes/1415ad30b0fcded9.jpg"
         }
       ],
       "isCatalog": true
@@ -463,8 +339,11 @@ window.proyeccion = {
       "moment": "Gestación de la utopía solidaria",
       "description": "Propósito de acercar el arte más allá de los públicos de élite.",
       "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-      "credits": null,
-      "photo": null,
+      "credits": {
+        "label": "Vista contemporánea de una sala de colección del MSSA. Se propone para hablar de acceso público; no es una fotografía histórica de 1971.",
+        "url": "https://www.mssa.cl/exposicion/"
+      },
+      "photo": "imagenes/mssa-sala-coleccion.jpg",
       "pages": [],
       "records": [
         {
@@ -472,8 +351,8 @@ window.proyeccion = {
           "state": "Promovido",
           "moment": "Gestación de la utopía solidaria",
           "description": "Propósito de acercar el arte más allá de los públicos de élite.",
-          "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
-          "image": null
+          "source": "https://www.mssa.cl/exposicion/",
+          "image": "imagenes/mssa-sala-coleccion.jpg"
         }
       ],
       "isCatalog": true
@@ -512,15 +391,15 @@ window.proyeccion = {
       "zone": "ditella",
       "institution": "Di Tella",
       "type": "Espacio",
-      "date": "1963",
+      "date": "1963–1970",
       "moment": "Gestación de la experimentación",
-      "description": "Sede porteña de los centros artísticos del Instituto Di Tella.",
+      "description": "La sede Florida alojó los centros artísticos del Instituto entre 1963 y 1970; la fotografía propuesta registra una actividad desarrollada dentro de ese programa.",
       "source": "https://itdt.edu/historia/",
       "credits": {
-        "label": "Experiencias 1968, archivo del Instituto Torcuato Di Tella",
-        "url": "https://itdt.edu/historia/"
+        "label": "Escena del CEA del archivo del ITDT, actividad alojada en la sede Florida. Es una huella del uso del espacio, no una foto de la fachada ni de la apertura de 1963.",
+        "url": "https://itdt.edu/0centro-de-experimentacion-audiovisual/"
       },
-      "photo": "imagenes/ditella-experiencias-1968.jpg",
+      "photo": "imagenes/ditella-florida-cea-performers.jpg",
       "pages": [],
       "records": [
         {
@@ -528,8 +407,8 @@ window.proyeccion = {
           "state": "Inaugurada",
           "moment": "Gestación de la experimentación",
           "description": "Sede porteña de los centros artísticos del Instituto Di Tella.",
-          "source": "https://itdt.edu/historia/",
-          "image": null
+          "source": "https://itdt.edu/0centro-de-experimentacion-audiovisual/",
+          "image": "imagenes/ditella-florida-cea-performers.jpg"
         },
         {
           "date": "1970",
@@ -548,15 +427,15 @@ window.proyeccion = {
       "zone": "ditella",
       "institution": "Di Tella",
       "type": "Espacio",
-      "date": "1963",
+      "date": "1963–1970",
       "moment": "Gestación de la experimentación",
-      "description": "Centro del Di Tella dedicado a la vanguardia artística.",
-      "source": "https://itdt.edu/historia/",
+      "description": "Centro de Artes Visuales del ITDT. Su programa abarcó premios, prácticas experimentales y obras pop; el cierre de 1970 queda como dato de contexto, sin una escena fotográfica separada.",
+      "source": "https://itdt.edu/0centro-de-artes-visuales/",
       "credits": {
-        "label": "Marta Minujín, Revuélquese y viva. Premio Nacional 1964 · Archivo del Instituto Torcuato Di Tella.",
+        "label": "Marta Minujín, Revuélquese y viva, 1964, obra del CAV. El eje pop de la ficha E35 se integra aquí; no queda como escena aparte.",
         "url": "https://itdt.edu/0centro-de-artes-visuales/"
       },
-      "photo": "imagenes/bdef738008af8d85.jpg",
+      "photo": "imagenes/ditella-cav-revuelquese-y-viva.jpg",
       "pages": [],
       "records": [
         {
@@ -564,8 +443,8 @@ window.proyeccion = {
           "state": "Inaugurado",
           "moment": "Gestación de la experimentación",
           "description": "Centro del Di Tella dedicado a la vanguardia artística.",
-          "source": "https://itdt.edu/historia/",
-          "image": null
+          "source": "https://itdt.edu/0centro-de-artes-visuales/",
+          "image": "imagenes/ditella-cav-revuelquese-y-viva.jpg"
         },
         {
           "date": "1970",
@@ -589,10 +468,10 @@ window.proyeccion = {
       "description": "Centro dedicado a prácticas y lenguajes audiovisuales.",
       "source": "https://itdt.edu/historia/",
       "credits": {
-        "label": "Escena del Centro de Experimentación Audiovisual, archivo ITDT",
-        "url": "https://itdt.edu/historia/"
+        "label": "Registro de una escena del Centro de Experimentación Audiovisual, archivo fotográfico del ITDT.",
+        "url": "https://itdt.edu/0centro-de-experimentacion-audiovisual/"
       },
-      "photo": "imagenes/ditella-cea-escena-archivo.jpg",
+      "photo": "imagenes/ditella-cea-archivo-escena-1960s.jpg",
       "pages": [],
       "records": [
         {
@@ -600,211 +479,8 @@ window.proyeccion = {
           "state": "Activo",
           "moment": "Gestación de la experimentación",
           "description": "Centro dedicado a prácticas y lenguajes audiovisuales.",
-          "source": "https://itdt.edu/historia/",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E23",
-      "name": "Jorge Romero Brest",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Persona",
-      "date": "1963",
-      "moment": "Gestación de la experimentación",
-      "description": "Director del Centro de Artes Visuales del Di Tella.",
-      "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": "imagenes/78e939821f264b0d.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1963",
-          "state": "Director",
-          "moment": "Gestación de la experimentación",
-          "description": "Director del Centro de Artes Visuales del Di Tella.",
-          "source": "https://itdt.edu/historia/",
-          "image": "imagenes/78e939821f264b0d.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E24",
-      "name": "Roberto Villanueva",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Persona",
-      "date": "1963",
-      "moment": "Gestación de la experimentación",
-      "description": "Director del Centro de Experimentación Audiovisual.",
-      "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": null,
-      "pages": [],
-      "records": [
-        {
-          "date": "1963",
-          "state": "Director",
-          "moment": "Gestación de la experimentación",
-          "description": "Director del Centro de Experimentación Audiovisual.",
-          "source": "https://itdt.edu/historia/",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E25",
-      "name": "Marta Minujín",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Persona",
-      "date": "1965",
-      "moment": "Experimentación sensorial",
-      "description": "Artista clave de la experimentación inmersiva del Di Tella.",
-      "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-      "credits": null,
-      "photo": "imagenes/564f051fca73cc74.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1965",
-          "state": "Artista participante",
-          "moment": "Experimentación sensorial",
-          "description": "Artista clave de la experimentación inmersiva del Di Tella.",
-          "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-          "image": "imagenes/564f051fca73cc74.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E26",
-      "name": "Rubén Santantonín",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Persona",
-      "date": "1965",
-      "moment": "Experimentación sensorial",
-      "description": "Coautor de la instalación inmersiva La Menesunda.",
-      "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-      "credits": null,
-      "photo": "imagenes/2d8f4548f7e3b01d.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1965",
-          "state": "Artista participante",
-          "moment": "Experimentación sensorial",
-          "description": "Coautor de la instalación inmersiva La Menesunda.",
-          "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-          "image": "imagenes/2d8f4548f7e3b01d.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E27",
-      "name": "La Menesunda",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Cosa",
-      "date": "1965",
-      "moment": "Experimentación sensorial",
-      "description": "Instalación de ambientes sensoriales creada por Minujín y Santantonín.",
-      "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-      "credits": null,
-      "photo": "imagenes/76a5126159428a63.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1965",
-          "state": "Exhibida",
-          "moment": "Experimentación sensorial",
-          "description": "Instalación de ambientes sensoriales creada por Minujín y Santantonín.",
-          "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-          "image": "imagenes/76a5126159428a63.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E28",
-      "name": "Ambientes de La Menesunda",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Espacio",
-      "date": "1965",
-      "moment": "Experimentación sensorial",
-      "description": "Recorrido multisensorial compuesto por once situaciones.",
-      "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-      "credits": null,
-      "photo": "imagenes/ef3497a5f142f769.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1965",
-          "state": "Exhibidos",
-          "moment": "Experimentación sensorial",
-          "description": "Recorrido multisensorial compuesto por once situaciones.",
-          "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-          "image": "imagenes/ef3497a5f142f769.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E29",
-      "name": "Reconstrucción de La Menesunda",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Hecho",
-      "date": "2015",
-      "moment": "Reactivación de la memoria",
-      "description": "Recreación museográfica de la instalación de 1965.",
-      "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-      "credits": null,
-      "photo": "imagenes/23487c472d0ca4b3.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "2015",
-          "state": "Reconstruida",
-          "moment": "Reactivación de la memoria",
-          "description": "Recreación museográfica de la instalación de 1965.",
-          "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-          "image": "imagenes/23487c472d0ca4b3.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E30",
-      "name": "Premios Di Tella",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Hecho",
-      "date": "1963",
-      "moment": "Gestación de la experimentación",
-      "description": "Instancia de promoción y exhibición de artistas contemporáneos.",
-      "source": "https://itdt.edu/historia/",
-      "credits": {
-        "label": "Afiche del Premio Di Tella (1964), archivo ITDT",
-        "url": "https://itdt.edu/historia/"
-      },
-      "photo": "imagenes/premio-di-tella-afiche-1964.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1963",
-          "state": "Activos",
-          "moment": "Gestación de la experimentación",
-          "description": "Instancia de promoción y exhibición de artistas contemporáneos.",
-          "source": "https://itdt.edu/historia/",
-          "image": null
+          "source": "https://itdt.edu/0centro-de-experimentacion-audiovisual/",
+          "image": "imagenes/ditella-cea-archivo-escena-1960s.jpg"
         }
       ],
       "isCatalog": true
@@ -835,56 +511,6 @@ window.proyeccion = {
       "isCatalog": true
     },
     {
-      "id": "E32",
-      "name": "León Ferrari",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Persona",
-      "date": "1960–1970",
-      "moment": "Ruptura y transformación",
-      "description": "Artista participante del entorno experimental del Di Tella.",
-      "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": "imagenes/ea687c7cc4434aff.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1960–1970",
-          "state": "Participante",
-          "moment": "Ruptura y transformación",
-          "description": "Artista participante del entorno experimental del Di Tella.",
-          "source": "https://itdt.edu/historia/",
-          "image": "imagenes/ea687c7cc4434aff.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E33",
-      "name": "Oscar Bony",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Persona",
-      "date": "1968",
-      "moment": "Ruptura y transformación",
-      "description": "Artista que presentó La familia obrera en Experiencias 1968.",
-      "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": "imagenes/70f35bac72419cd8.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1968",
-          "state": "Expositor",
-          "moment": "Ruptura y transformación",
-          "description": "Artista que presentó La familia obrera en Experiencias 1968.",
-          "source": "https://itdt.edu/historia/",
-          "image": "imagenes/70f35bac72419cd8.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
       "id": "E34",
       "name": "La familia obrera",
       "zone": "ditella",
@@ -895,7 +521,7 @@ window.proyeccion = {
       "description": "Obra de Oscar Bony presentada en Experiencias 1968.",
       "source": "https://itdt.edu/historia/",
       "credits": {
-        "label": "Oscar Bony, La familia obrera, 1968. Copia en gelatina de plata · Colección MoMA. © Oscar Bony, cortesía de Carola Bony.",
+        "label": "Oscar Bony, La familia obrera, 1968. Fotografía de la instalación, colección MoMA; obra presentada en Experiencias 1968.",
         "url": "https://www.moma.org/collection/works/187729?locale=es"
       },
       "photo": "imagenes/dce36c9bacdb4915.jpg",
@@ -906,33 +532,8 @@ window.proyeccion = {
           "state": "Exhibida",
           "moment": "Ruptura y transformación",
           "description": "Obra de Oscar Bony presentada en Experiencias 1968.",
-          "source": "https://itdt.edu/historia/",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E35",
-      "name": "Cultura pop",
-      "zone": "ditella",
-      "institution": "Di Tella",
-      "type": "Idea",
-      "date": "1960–1970",
-      "moment": "Experimentación sensorial",
-      "description": "Lenguaje visual asociado a nuevas experiencias artísticas.",
-      "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": null,
-      "pages": [],
-      "records": [
-        {
-          "date": "1960–1970",
-          "state": "Explorada",
-          "moment": "Experimentación sensorial",
-          "description": "Lenguaje visual asociado a nuevas experiencias artísticas.",
-          "source": "https://itdt.edu/historia/",
-          "image": null
+          "source": "https://www.moma.org/collection/works/187729?locale=es",
+          "image": "imagenes/dce36c9bacdb4915.jpg"
         }
       ],
       "isCatalog": true
@@ -948,10 +549,10 @@ window.proyeccion = {
       "description": "Experiencia en que el público recorre y activa la obra.",
       "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
       "credits": {
-        "label": "Contactos fotográficos de La Menesunda, archivo ITDT",
-        "url": "https://itdt.edu/0centro-de-artes-visuales/"
+        "label": "Contactos de archivo de La Menesunda (1965), secuencia que permite leer el recorrido corporal y la participación del público.",
+        "url": "https://itdt.edu/wp-content/uploads/2019/02/CAV_F_0303025A-Contactos-La-Menesunda.jpg"
       },
-      "photo": "imagenes/menesunda-contactos-archivo.jpg",
+      "photo": "imagenes/ditella-menesunda-contactos.jpg",
       "pages": [],
       "records": [
         {
@@ -959,8 +560,8 @@ window.proyeccion = {
           "state": "Explorada",
           "moment": "Experimentación sensorial",
           "description": "Experiencia en que el público recorre y activa la obra.",
-          "source": "https://museomoderno.org/exposiciones/la-menesunda-segun-marta-minujin/",
-          "image": null
+          "source": "https://itdt.edu/wp-content/uploads/2019/02/CAV_F_0303025A-Contactos-La-Menesunda.jpg",
+          "image": "imagenes/ditella-menesunda-contactos.jpg"
         }
       ],
       "isCatalog": true
@@ -991,56 +592,6 @@ window.proyeccion = {
       "isCatalog": true
     },
     {
-      "id": "E38",
-      "name": "Retícula de hormigón",
-      "zone": "proyecto",
-      "institution": "Utopía",
-      "type": "Cosa",
-      "date": "2026",
-      "moment": "Encuentro de ambas utopías",
-      "description": "Estructura conservada como marco para el encuentro de proyectos.",
-      "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
-      "photo": "imagenes/ac634c18631cfad0.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "2026",
-          "state": "Conservada en propuesta",
-          "moment": "Encuentro de ambas utopías",
-          "description": "Estructura conservada como marco para el encuentro de proyectos.",
-          "source": "Fuente interna: propuesta del grupo",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E39",
-      "name": "Corredor de encuentro",
-      "zone": "proyecto",
-      "institution": "Utopía",
-      "type": "Espacio",
-      "date": "2026",
-      "moment": "Encuentro de ambas utopías",
-      "description": "Umbral que conecta conservación patrimonial y experimentación.",
-      "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
-      "photo": "imagenes/5d04a1b2b9a01ba6.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "2026",
-          "state": "Proyectado",
-          "moment": "Encuentro de ambas utopías",
-          "description": "Umbral que conecta conservación patrimonial y experimentación.",
-          "source": "Fuente interna: propuesta del grupo",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
       "id": "E40",
       "name": "Sala patrimonial MSSA",
       "zone": "proyecto",
@@ -1050,7 +601,10 @@ window.proyeccion = {
       "moment": "Encuentro de ambas utopías",
       "description": "Área propuesta para resguardar y exhibir la colección solidaria.",
       "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
+      "credits": {
+        "label": "Visualización del proyecto realizada por el grupo para la propuesta hipotética Lugar entre, 2026.",
+        "url": null
+      },
       "photo": "imagenes/fba28a54ab9e3f35.jpg",
       "pages": [],
       "records": [
@@ -1060,32 +614,7 @@ window.proyeccion = {
           "moment": "Encuentro de ambas utopías",
           "description": "Área propuesta para resguardar y exhibir la colección solidaria.",
           "source": "Fuente interna: propuesta del grupo",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E41",
-      "name": "Sala experimental Di Tella",
-      "zone": "proyecto",
-      "institution": "Utopía",
-      "type": "Espacio",
-      "date": "2026",
-      "moment": "Encuentro de ambas utopías",
-      "description": "Área inmersiva de luz, imágenes y recursos gráficos.",
-      "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
-      "photo": "imagenes/c1d4983e5f1c6e40.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "2026",
-          "state": "Proyectada",
-          "moment": "Encuentro de ambas utopías",
-          "description": "Área inmersiva de luz, imágenes y recursos gráficos.",
-          "source": "Fuente interna: propuesta del grupo",
-          "image": null
+          "image": "imagenes/fba28a54ab9e3f35.jpg"
         }
       ],
       "isCatalog": true
@@ -1100,7 +629,10 @@ window.proyeccion = {
       "moment": "Encuentro de ambas utopías",
       "description": "Divisiones que separan zonas sin bloquear la visión.",
       "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
+      "credits": {
+        "label": "Visualización del proyecto realizada por el grupo para la propuesta hipotética Lugar entre, 2026.",
+        "url": null
+      },
       "photo": "imagenes/c4b19e7d23d69509.jpg",
       "pages": [],
       "records": [
@@ -1110,7 +642,7 @@ window.proyeccion = {
           "moment": "Encuentro de ambas utopías",
           "description": "Divisiones que separan zonas sin bloquear la visión.",
           "source": "Fuente interna: propuesta del grupo",
-          "image": null
+          "image": "imagenes/c4b19e7d23d69509.jpg"
         }
       ],
       "isCatalog": true
@@ -1150,7 +682,10 @@ window.proyeccion = {
       "moment": "Encuentro de ambas utopías",
       "description": "Soportes de imágenes en el sector experimental.",
       "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
+      "credits": {
+        "label": "Visualización del proyecto realizada por el grupo para la propuesta hipotética Lugar entre, 2026.",
+        "url": null
+      },
       "photo": "imagenes/24c58fc85b95d909.jpg",
       "pages": [],
       "records": [
@@ -1160,32 +695,7 @@ window.proyeccion = {
           "moment": "Encuentro de ambas utopías",
           "description": "Soportes de imágenes en el sector experimental.",
           "source": "Fuente interna: propuesta del grupo",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E45",
-      "name": "Parque exterior",
-      "zone": "proyecto",
-      "institution": "Utopía",
-      "type": "Espacio",
-      "date": "2026",
-      "moment": "Encuentro de ambas utopías",
-      "description": "Área vegetal desde la que se observa el edificio iluminado.",
-      "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
-      "photo": "imagenes/3223438baf71b5cb.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "2026",
-          "state": "Representado en maqueta",
-          "moment": "Encuentro de ambas utopías",
-          "description": "Área vegetal desde la que se observa el edificio iluminado.",
-          "source": "Fuente interna: propuesta del grupo",
-          "image": null
+          "image": "imagenes/24c58fc85b95d909.jpg"
         }
       ],
       "isCatalog": true
@@ -1200,7 +710,10 @@ window.proyeccion = {
       "moment": "Encuentro de ambas utopías",
       "description": "Convivencia hipotética entre solidaridad y experimentación.",
       "source": "Fuente interna: propuesta del grupo",
-      "credits": null,
+      "credits": {
+        "label": "Visualización del proyecto realizada por el grupo para la propuesta hipotética Lugar entre, 2026.",
+        "url": null
+      },
       "photo": "imagenes/efac45c9305bb986.jpg",
       "pages": [],
       "records": [
@@ -1210,32 +723,7 @@ window.proyeccion = {
           "moment": "Encuentro de ambas utopías",
           "description": "Convivencia hipotética entre solidaridad y experimentación.",
           "source": "Fuente interna: propuesta del grupo",
-          "image": null
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E47",
-      "name": "Miria Contreras",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Persona",
-      "date": "1975 - 1990",
-      "moment": "Resistencia y continuidad",
-      "description": "Secretaria de Salvador Allende,hizo posible la segunda etapa del Museo en \nresistencia (MIRSA)",
-      "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/",
-      "credits": null,
-      "photo": "imagenes/2c7aae0af36c869f.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1975 - 1990",
-          "state": "Secretaria",
-          "moment": "Resistencia y continuidad",
-          "description": "Secretaria de Salvador Allende,hizo posible la segunda etapa del Museo en \nresistencia (MIRSA)",
-          "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/",
-          "image": "imagenes/2c7aae0af36c869f.jpg"
+          "image": "imagenes/efac45c9305bb986.jpg"
         }
       ],
       "isCatalog": true
@@ -1266,81 +754,6 @@ window.proyeccion = {
       "isCatalog": true
     },
     {
-      "id": "E49",
-      "name": "Maria Eugenia Zamudio",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Persona",
-      "date": "1971 - 2005",
-      "moment": "Gestación de la utopía solidaria",
-      "description": "Secretaria ejecutiva del IAL, jugó un importante rol administrativo en la gestión \ndel proyecto original del Museo de la Solidaridad. Fue clave en la labor de \napoyo de su Comité Ejecutivo.",
-      "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/",
-      "credits": null,
-      "photo": "imagenes/a6c1e1da3d204675.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1971 - 2005",
-          "state": "Secretaria y gestora",
-          "moment": "Gestación de la utopía solidaria",
-          "description": "Secretaria ejecutiva del IAL, jugó un importante rol administrativo en la gestión \ndel proyecto original del Museo de la Solidaridad. Fue clave en la labor de \napoyo de su Comité Ejecutivo.",
-          "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/",
-          "image": "imagenes/a6c1e1da3d204675.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E50",
-      "name": "Maria Virginia Vidal",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Persona",
-      "date": "1971 - 1973",
-      "moment": "Gestación de la utopía solidaria",
-      "description": "Periodista, se encargo de documentar avances del MSSA y fue encargada de \nprensa del IAL",
-      "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/ ",
-      "credits": null,
-      "photo": "imagenes/5b63743a768656bb.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1971 - 1973",
-          "state": "Periodista y escritora",
-          "moment": "Gestación de la utopía solidaria",
-          "description": "Periodista, se encargo de documentar avances del MSSA y fue encargada de \nprensa del IAL",
-          "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/ ",
-          "image": "imagenes/5b63743a768656bb.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E51",
-      "name": "Dore Ashton",
-      "zone": "museo",
-      "institution": "MSSA",
-      "type": "Persona",
-      "date": "1971 - 1973",
-      "moment": "Gestación de la utopía solidaria",
-      "description": "Historiadora de arte, curadora y escritora estadounidense, fue parte del Comité \nInternacional de Solidaridad Artística con Chile",
-      "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/",
-      "credits": null,
-      "photo": "imagenes/ad72f0776c28fd64.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1971 - 1973",
-          "state": "Historiadora de arte, curadora y escritora",
-          "moment": "Gestación de la utopía solidaria",
-          "description": "Historiadora de arte, curadora y escritora estadounidense, fue parte del Comité \nInternacional de Solidaridad Artística con Chile",
-          "source": "https://www.mssa.cl/cinco-mujeres-fundamentales-en-la-historia-del-mssa/",
-          "image": "imagenes/ad72f0776c28fd64.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
       "id": "E52",
       "name": "Instituto de Arte Latinoamericano (IAL)",
       "zone": "museo",
@@ -1361,81 +774,6 @@ window.proyeccion = {
           "description": "Considerado una de las creaciones insignes del periodo del gobierno de la \nUnidad Popular, el IAL dependiente de la Facultad de Artes de la Universidad de\nChile, fue la institución que cobijó y administró en sus inicios al Museo de la Solidaridad.",
           "source": "https://www.mssa.cl/hito/creacion-del-instituto-de-arte-latinoamericano/",
           "image": "imagenes/ed7724713e5f57ec.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E53",
-      "name": "SIAM",
-      "zone": "ditella",
-      "institution": "Di tella",
-      "type": "Espacio",
-      "date": "1910 - 1958",
-      "moment": "Gestación de la experimentación",
-      "description": "Sociedad Italiana de Amasadoras Mecánicas, SIAM Di Tella",
-      "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": "imagenes/843eb777246169e8.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1910 - 1958",
-          "state": "Fundado",
-          "moment": "Gestación de la experimentación",
-          "description": "Sociedad Italiana de Amasadoras Mecánicas, SIAM Di Tella",
-          "source": "https://itdt.edu/historia/",
-          "image": "imagenes/843eb777246169e8.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E54",
-      "name": "Torcuato Di Tella",
-      "zone": "ditella",
-      "institution": "Di tella",
-      "type": "Persona",
-      "date": "1910 - 1948",
-      "moment": "Gestación de la experimentación",
-      "description": "Ingeniero industrial y filántropo argentino. Fundó el SIAM",
-      "source": "https://itdt.edu/historia/",
-      "credits": null,
-      "photo": "imagenes/e793e53f265f3fda.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1910 - 1948",
-          "state": "Fundador de SIAM Di Tella",
-          "moment": "Gestación de la experimentación",
-          "description": "Ingeniero industrial y filántropo argentino. Fundó el SIAM",
-          "source": "https://itdt.edu/historia/",
-          "image": "imagenes/e793e53f265f3fda.jpg"
-        }
-      ],
-      "isCatalog": true
-    },
-    {
-      "id": "E55",
-      "name": "UTDT",
-      "zone": "ditella",
-      "institution": "Di tella",
-      "type": "Espacio",
-      "date": "1991",
-      "moment": "Reactivación de la memoria",
-      "description": "Universidad Torcuato Di Tella",
-      "source": "https://itdt.edu/itdt-ftdt-y-utdt/",
-      "credits": null,
-      "photo": "imagenes/5db4797118ca842c.jpg",
-      "pages": [],
-      "records": [
-        {
-          "date": "1991",
-          "state": "Fundado",
-          "moment": "Reactivación de la memoria",
-          "description": "Universidad Torcuato Di Tella",
-          "source": "https://itdt.edu/itdt-ftdt-y-utdt/",
-          "image": "imagenes/5db4797118ca842c.jpg"
         }
       ],
       "isCatalog": true
@@ -2309,12 +1647,6 @@ window.proyeccion = {
       "note": "La correspondencia integra la red documental del museo."
     },
     {
-      "a": "E01",
-      "b": "E02",
-      "kind": "curatorial",
-      "note": "La reorganización en el exilio da continuidad al museo."
-    },
-    {
       "a": "E13",
       "b": "E01",
       "kind": "documental",
@@ -2345,12 +1677,6 @@ window.proyeccion = {
       "note": "El Centro de Artes Visuales permite rastrear el programa en el que se inscribe la muestra."
     },
     {
-      "a": "E21",
-      "b": "E23",
-      "kind": "documental",
-      "note": "Jorge Romero Brest dirigió el Centro de Artes Visuales."
-    },
-    {
       "a": "E31",
       "b": "E34",
       "kind": "documental",
@@ -2363,58 +1689,10 @@ window.proyeccion = {
       "note": "Puertas adentro cruza dos preguntas: quién puede acceder al arte y qué posición ocupa una vez frente a la obra."
     },
     {
-      "a": "E34",
-      "b": "E33",
-      "kind": "documental",
-      "note": "La obra permite seguir la participación de Oscar Bony en la muestra."
-    },
-    {
-      "a": "E31",
-      "b": "E27",
-      "kind": "curatorial",
-      "note": "Dos experiencias del Di Tella para comparar cómo se involucraba al público."
-    },
-    {
       "a": "E01",
       "b": "E40",
       "kind": "proyecto",
       "note": "La sala patrimonial retoma la pregunta por el acceso colectivo al arte."
-    },
-    {
-      "a": "E40",
-      "b": "E39",
-      "kind": "proyecto",
-      "note": "La sala patrimonial se conecta con el corredor."
-    },
-    {
-      "a": "E39",
-      "b": "E41",
-      "kind": "proyecto",
-      "note": "El corredor conduce a la sala experimental."
-    },
-    {
-      "a": "E27",
-      "b": "E29",
-      "kind": "curatorial",
-      "note": "La reconstrucción reactiva la memoria de la instalación."
-    },
-    {
-      "a": "E27",
-      "b": "E41",
-      "kind": "proyecto",
-      "note": "La instalación orienta la participación del visitante en la sala imaginada."
-    },
-    {
-      "a": "E39",
-      "b": "E37",
-      "kind": "proyecto",
-      "note": "La maqueta sitúa el corredor en la intervención."
-    },
-    {
-      "a": "E41",
-      "b": "E37",
-      "kind": "proyecto",
-      "note": "La maqueta permite ubicar la sala experimental dentro del edificio."
     },
     {
       "a": "E56",
@@ -2433,12 +1711,6 @@ window.proyeccion = {
       "b": "E10",
       "kind": "documental",
       "note": "El comité articula la convocatoria dirigida a artistas."
-    },
-    {
-      "a": "E08",
-      "b": "E51",
-      "kind": "documental",
-      "note": "Dore Ashton formó parte del Comité Internacional de Solidaridad Artística con Chile."
     },
     {
       "a": "E05",
@@ -2484,12 +1756,6 @@ window.proyeccion = {
     },
     {
       "a": "E13",
-      "b": "E14",
-      "kind": "documental",
-      "note": "El Museo de Arte Contemporáneo fue la sede de la primera exposición."
-    },
-    {
-      "a": "E13",
       "b": "E18",
       "kind": "curatorial",
       "note": "La primera exposición permite preguntar cómo se materializó el acceso público a la colección."
@@ -2505,18 +1771,6 @@ window.proyeccion = {
       "b": "E52",
       "kind": "documental",
       "note": "Carmen Waugh se encargó de relaciones en el Instituto de Arte Latinoamericano."
-    },
-    {
-      "a": "E17",
-      "b": "E02",
-      "kind": "curatorial",
-      "note": "La interrupción de la primera etapa y la reorganización en el exilio permiten seguir un cambio institucional."
-    },
-    {
-      "a": "E02",
-      "b": "E47",
-      "kind": "documental",
-      "note": "El catálogo vincula a Miria Contreras con la etapa del Museo en resistencia."
     },
     {
       "a": "E19",
@@ -2537,54 +1791,6 @@ window.proyeccion = {
       "note": "La sede de Florida también alojó el Centro de Experimentación Audiovisual."
     },
     {
-      "a": "E22",
-      "b": "E24",
-      "kind": "documental",
-      "note": "Roberto Villanueva dirigió el Centro de Experimentación Audiovisual."
-    },
-    {
-      "a": "E21",
-      "b": "E30",
-      "kind": "documental",
-      "note": "Los premios formaron parte del programa de promoción y exhibición del centro."
-    },
-    {
-      "a": "E21",
-      "b": "E27",
-      "kind": "documental",
-      "note": "La instalación permite explorar otra actividad del Centro de Artes Visuales."
-    },
-    {
-      "a": "E27",
-      "b": "E25",
-      "kind": "documental",
-      "note": "Marta Minujín fue coautora de La Menesunda."
-    },
-    {
-      "a": "E27",
-      "b": "E26",
-      "kind": "documental",
-      "note": "Rubén Santantonín fue coautor de La Menesunda."
-    },
-    {
-      "a": "E27",
-      "b": "E28",
-      "kind": "documental",
-      "note": "Los ambientes formaban el recorrido de la instalación."
-    },
-    {
-      "a": "E28",
-      "b": "E36",
-      "kind": "curatorial",
-      "note": "Recorrer los ambientes permite examinar cómo el visitante activa la obra."
-    },
-    {
-      "a": "E31",
-      "b": "E33",
-      "kind": "documental",
-      "note": "Oscar Bony participó con La familia obrera."
-    },
-    {
       "a": "E34",
       "b": "E36",
       "kind": "curatorial",
@@ -2595,12 +1801,6 @@ window.proyeccion = {
       "b": "E21",
       "kind": "curatorial",
       "note": "Comparación del grupo: qué organización, personas y recursos sostenían cada iniciativa artística."
-    },
-    {
-      "a": "E14",
-      "b": "E20",
-      "kind": "curatorial",
-      "note": "Comparación del grupo: qué papel tuvo el espacio de exhibición en la relación de cada proyecto con su público."
     },
     {
       "a": "E18",
@@ -2615,58 +1815,16 @@ window.proyeccion = {
       "note": "La sala patrimonial retoma la pregunta por el cuidado y el acceso a una colección colectiva."
     },
     {
-      "a": "E36",
-      "b": "E41",
-      "kind": "proyecto",
-      "note": "La sala experimental traslada la pregunta por la participación al espacio de la intervención."
-    },
-    {
       "a": "E22",
       "b": "E44",
       "kind": "proyecto",
       "note": "La actividad audiovisual del Di Tella sirve como contrapunto para estudiar las pantallas propuestas."
     },
     {
-      "a": "E28",
-      "b": "E43",
-      "kind": "proyecto",
-      "note": "El contraste entre atmósferas de la instalación orienta la exploración de la luz roja."
-    },
-    {
       "a": "E43",
       "b": "E44",
       "kind": "proyecto",
       "note": "Luz roja y pantallas se proponen como recursos para modificar el ambiente percibido."
-    },
-    {
-      "a": "E39",
-      "b": "E42",
-      "kind": "proyecto",
-      "note": "Los cerramientos permiten observar la relación entre espacios desde el corredor."
-    },
-    {
-      "a": "E39",
-      "b": "E43",
-      "kind": "proyecto",
-      "note": "El corredor permite experimentar el cambio de atmósfera producido por la iluminación."
-    },
-    {
-      "a": "E41",
-      "b": "E44",
-      "kind": "proyecto",
-      "note": "Las pantallas se incorporan al sector experimental."
-    },
-    {
-      "a": "E37",
-      "b": "E38",
-      "kind": "proyecto",
-      "note": "La retícula conservada da soporte a la intervención imaginada."
-    },
-    {
-      "a": "E43",
-      "b": "E45",
-      "kind": "proyecto",
-      "note": "El parque permite observar el edificio iluminado desde el exterior."
     },
     {
       "a": "E37",
@@ -2747,14 +1905,6 @@ window.proyeccion = {
       "note": "California / Roma / Nueva York / Japón / Suiza / Santiago / Brasil / Nueva York / Inglaterra / Japón / Alemania / Milán / Turín / Santiago"
     },
     {
-      "a": "E56",
-      "b": "E70",
-      "kind": "curatorial",
-      "color": "#ff9a5a",
-      "label": "Referencias políticas",
-      "note": "Che Guevara / Rockefeller"
-    },
-    {
       "a": "E70",
       "b": "E69",
       "kind": "curatorial",
@@ -2811,14 +1961,6 @@ window.proyeccion = {
       "note": "Salvador Allende / Salvador Allende"
     },
     {
-      "a": "E56",
-      "b": "E70",
-      "kind": "curatorial",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Museo de la Solidaridad / Dore Ashton / Pedrosa / CISAC"
-    },
-    {
       "a": "E70",
       "b": "E58",
       "kind": "curatorial",
@@ -2841,14 +1983,6 @@ window.proyeccion = {
       "color": "#ff666e",
       "label": "Mediaciones e instituciones",
       "note": "Danilo Trelles / Pedrosa / CISAC"
-    },
-    {
-      "a": "E61",
-      "b": "E60",
-      "kind": "curatorial",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Pedrosa / CISAC / Xavier Flores / CISAC"
     },
     {
       "a": "E60",
@@ -2915,14 +2049,6 @@ window.proyeccion = {
       "note": "CISAC / red institucional / Szeemann / CISAC"
     },
     {
-      "a": "E63",
-      "b": "E64",
-      "kind": "documental",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Dos documentos de la correspondencia entre Pedrosa y Szeemann."
-    },
-    {
       "a": "E64",
       "b": "E65",
       "kind": "curatorial",
@@ -2961,14 +2087,6 @@ window.proyeccion = {
       "color": "#ff666e",
       "label": "Mediaciones e instituciones",
       "note": "Instituto de Arte Latinoamericano / embajadas / Dore Ashton / Pedrosa"
-    },
-    {
-      "a": "E69",
-      "b": "E71",
-      "kind": "documental",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "La correspondencia entre Oiticica, Pedrosa y Mary Houston."
     },
     {
       "a": "E71",
@@ -3011,14 +2129,6 @@ window.proyeccion = {
       "note": "Picasso / Calder / Oiticica y red de artistas / Oiticica / Haacke / artistas brasileños"
     },
     {
-      "a": "E69",
-      "b": "E71",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "La correspondencia entre Oiticica, Pedrosa y Mary Houston."
-    },
-    {
       "a": "E71",
       "b": "E70",
       "kind": "curatorial",
@@ -3033,14 +2143,6 @@ window.proyeccion = {
       "color": "#f6d76b",
       "label": "Artistas",
       "note": "Haacke / Calder"
-    },
-    {
-      "a": "E59",
-      "b": "E72",
-      "kind": "curatorial",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Calder / Goeritz"
     },
     {
       "a": "E72",
@@ -3083,14 +2185,6 @@ window.proyeccion = {
       "note": "Ducimetière / Brach / Le Parc y otros"
     },
     {
-      "a": "E77",
-      "b": "E63",
-      "kind": "curatorial",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Brach / Le Parc y otros / Red internacional de artistas"
-    },
-    {
       "a": "E63",
       "b": "E65",
       "kind": "curatorial",
@@ -3123,30 +2217,6 @@ window.proyeccion = {
       "note": "Audrey Flack / Lüscher"
     },
     {
-      "a": "E19",
-      "b": "E20",
-      "kind": "documental",
-      "color": "#6ed897",
-      "label": "Territorios",
-      "note": "La calle Florida alojó los centros artísticos del Instituto."
-    },
-    {
-      "a": "E20",
-      "b": "E21",
-      "kind": "documental",
-      "color": "#6ed897",
-      "label": "Territorios",
-      "note": "El Centro de Artes Visuales funcionó en la sede de calle Florida."
-    },
-    {
-      "a": "E20",
-      "b": "E22",
-      "kind": "documental",
-      "color": "#6ed897",
-      "label": "Territorios",
-      "note": "La sede de Florida también alojó el Centro de Experimentación Audiovisual."
-    },
-    {
       "a": "E31",
       "b": "DT-CENSURA",
       "kind": "curatorial",
@@ -3163,14 +2233,6 @@ window.proyeccion = {
       "note": "Censura de la instalación de Roberto Plate / Los artistas retiraron sus obras"
     },
     {
-      "a": "DT-RETIRO",
-      "b": "E33",
-      "kind": "curatorial",
-      "color": "#ff9a5a",
-      "label": "Referencias políticas",
-      "note": "Los artistas retiraron sus obras / Oscar Bony participó en el retiro de obras"
-    },
-    {
       "a": "E19",
       "b": "E21",
       "kind": "curatorial",
@@ -3180,99 +2242,11 @@ window.proyeccion = {
     },
     {
       "a": "E21",
-      "b": "E23",
-      "kind": "documental",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Jorge Romero Brest dirigió el Centro de Artes Visuales."
-    },
-    {
-      "a": "E21",
-      "b": "E30",
-      "kind": "documental",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Los premios formaron parte del programa de promoción y exhibición del centro."
-    },
-    {
-      "a": "E21",
       "b": "E31",
       "kind": "documental",
       "color": "#ff666e",
       "label": "Mediaciones e instituciones",
       "note": "El Centro de Artes Visuales permite rastrear el programa en el que se inscribe la muestra."
-    },
-    {
-      "a": "E22",
-      "b": "E24",
-      "kind": "documental",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Roberto Villanueva dirigió el Centro de Experimentación Audiovisual."
-    },
-    {
-      "a": "E08",
-      "b": "E21",
-      "kind": "curatorial",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Comparación del grupo: qué organización, personas y recursos sostenían cada iniciativa artística."
-    },
-    {
-      "a": "E31",
-      "b": "E33",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Oscar Bony participó con La familia obrera."
-    },
-    {
-      "a": "E33",
-      "b": "E34",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "La obra permite seguir la participación de Oscar Bony en la muestra."
-    },
-    {
-      "a": "E31",
-      "b": "E34",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Oscar Bony presentó La familia obrera en Experiencias 1968."
-    },
-    {
-      "a": "E21",
-      "b": "E27",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "La instalación permite explorar otra actividad del Centro de Artes Visuales."
-    },
-    {
-      "a": "E27",
-      "b": "E25",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Marta Minujín fue coautora de La Menesunda."
-    },
-    {
-      "a": "E27",
-      "b": "E26",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Rubén Santantonín fue coautor de La Menesunda."
-    },
-    {
-      "a": "LE-PARC",
-      "b": "E30",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Le Parc participó en el Premio Internacional Di Tella en 1964 y el Instituto adquirió Inestabilidad."
     },
     {
       "a": "LE-PARC",
@@ -3289,30 +2263,6 @@ window.proyeccion = {
       "color": "#f6d76b",
       "label": "Artistas",
       "note": "El catálogo del MSSA registra una donación de Le Parc en 1972."
-    },
-    {
-      "a": "LE-PARC",
-      "b": "E02",
-      "kind": "documental",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Le Parc volvió a donar obras al MIRSA y colaboró en la red francesa."
-    },
-    {
-      "a": "LE-PARC",
-      "b": "E47",
-      "kind": "documental",
-      "color": "#ff666e",
-      "label": "Mediaciones e instituciones",
-      "note": "Tras el contacto de Miria Contreras, Le Parc sugirió nombres de artistas residentes en Francia."
-    },
-    {
-      "a": "NOE",
-      "b": "E30",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Participó en el Premio Internacional Di Tella de 1964."
     },
     {
       "a": "NOE",
@@ -3356,27 +2306,11 @@ window.proyeccion = {
     },
     {
       "a": "PATERNOSTO",
-      "b": "E30",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Participó en el Premio Nacional Di Tella de 1966."
-    },
-    {
-      "a": "PATERNOSTO",
       "b": "E01",
       "kind": "documental",
       "color": "#f6d76b",
       "label": "Artistas",
       "note": "La ficha de la pieza enlaza al registro de su obra en la colección."
-    },
-    {
-      "a": "SAKAI",
-      "b": "E30",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Fue invitado al primer Premio Di Tella en 1960."
     },
     {
       "a": "SAKAI",
@@ -3404,14 +2338,6 @@ window.proyeccion = {
     },
     {
       "a": "OCAMPO",
-      "b": "E30",
-      "kind": "documental",
-      "color": "#f6d76b",
-      "label": "Artistas",
-      "note": "Fue invitado al primer Premio Di Tella en 1960."
-    },
-    {
-      "a": "OCAMPO",
       "b": "E01",
       "kind": "documental",
       "color": "#f6d76b",
@@ -3425,6 +2351,24 @@ window.proyeccion = {
       "color": "#f6d76b",
       "label": "Artistas",
       "note": "La ficha de la pieza enlaza al registro de su obra en la colección."
+    },
+    {
+      "a": "E03",
+      "b": "E01",
+      "kind": "curatorial",
+      "note": "La reapertura del MSSA en 1991 permite rastrear la continuidad institucional después de la interrupción de 1973."
+    },
+    {
+      "a": "E42",
+      "b": "E40",
+      "kind": "proyecto",
+      "note": "El grupo propone cerramientos transparentes para articular la sala del MSSA."
+    },
+    {
+      "a": "E42",
+      "b": "E46",
+      "kind": "proyecto",
+      "note": "Los cerramientos transparentes forman parte del encuentro espacial hipotético entre el MSSA y el Di Tella."
     }
   ]
 };
