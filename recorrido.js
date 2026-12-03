@@ -1,8 +1,8 @@
 (() => {
   const timing = {
-    activate: 1100, travelMin: 1300, travelMax: 2300,
-    photo: [5500, 8500], history: [7500, 11000], document: [10000, 16000],
-    overview: 10000, idle: 25000, fade: 320, stopsBeforeOverview: 10
+    activate: 900, travelMin: 850, travelMax: 1600,
+    photo: [1900, 3100], history: [2500, 3900], document: [3200, 5200],
+    overview: 3500, idle: 25000, fade: 260, stopsBeforeOverview: 10
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const year = node => Number(node.date?.match(/\d{4}/)?.[0] || 0);
@@ -13,7 +13,7 @@
     const count = words(node.description) + words(relation?.note);
     const document = node.pages.length || /documento|carta/i.test(node.type);
     const limits = document ? timing.document : (count > 15 || /evento|momento|hecho/i.test(node.type) ? timing.history : timing.photo);
-    return clamp(limits[0] + count * 210 + Math.max(0, node.pages.length - 1) * 3300, ...limits);
+    return clamp(limits[0] + count * 70 + Math.max(0, node.pages.length - 1) * 750, ...limits);
   }
 
   function createPlanner(map, available=()=>true) {

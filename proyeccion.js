@@ -213,8 +213,8 @@
     if(reduced.matches){setView(target);return wait(1,token);}
     const from=[...moving];
     const distance=Math.hypot(target[0]+target[2]/2-from[0]-from[2]/2,target[1]+target[3]/2-from[1]-from[3]/2);
-    const duration=clamp(timing.travelMin+distance*.52,timing.travelMin,timing.travelMax);
-    const pullback=flight?Math.min(1320,distance*(flight.edge.kind==='proyecto'?.39:.29)):0;
+    const duration=clamp(timing.travelMin+distance*.45,timing.travelMin,timing.travelMax);
+    const pullback=flight?Math.min(1800,distance*(flight.edge.kind==='proyecto'?.72:.54)):0;
     return clock.run(duration,progress=>{
       const ease=progress*progress*progress*(10+progress*(-15+6*progress));
       const width=from[2]+(target[2]-from[2])*ease+pullback*Math.sin(Math.PI*ease)**2;
