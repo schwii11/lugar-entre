@@ -107,4 +107,10 @@ body{background:var(--paper);background-image:radial-gradient(#38312b16 .65px,tr
 .node.pending .year{fill:var(--red)}
 #detail{background:#fff;border-left:3px solid var(--red);box-shadow:5px 8px 22px #1b14111e}
 #controls{background:#faf9f6ed;border-color:#322b27}
+.edge{stroke:#827d78;opacity:.66;stroke-width:3.5}
+.edge.curatorial{opacity:.66;stroke-width:3.2}
+.edge.proyecto{opacity:.78;stroke-width:3.8}
+.category-name{font-size:23px;font-weight:700;letter-spacing:.5px}
+.category-definition{font-size:17px;fill:#45413d}
+.category-tags{font-weight:700;color:var(--red);letter-spacing:.02em}
 @media(max-width:700px){.mast{font-size:78px}.institution{font-size:34px}.moment{font-size:22px}}

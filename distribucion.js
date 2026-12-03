@@ -19,18 +19,6 @@
     'Reactivación de la memoria':[5200,1620],
     'Encuentro de ambas utopías':[3160,1080]
   };
-  const labels = [
-    {name:'Gestación de la utopía solidaria',x:480,y:510},
-    {name:'Articulación de las redes de solidaridad',x:2100,y:430},
-    {name:'Materialización de la solidaridad',x:410,y:1450},
-    {name:'Interrupción de la utopía',x:1270,y:1740},
-    {name:'Resistencia y continuidad',x:250,y:1840},
-    {name:'Gestación de la experimentación',x:4550,y:455},
-    {name:'Experimentación sensorial',x:4770,y:1360},
-    {name:'Ruptura y transformación',x:4060,y:1710},
-    {name:'Reactivación de la memoria',x:5110,y:1820},
-    {name:'Encuentro de ambas utopías',x:2860,y:390}
-  ];
   const typography = [[65,35,1330,260],[2110,35,3910,300],[4480,35,5890,300]];
   const pair = (a,b)=>a<b ? a+'|'+b : b+'|'+a;
   function mix(number,base) {
@@ -42,6 +30,7 @@
     return value;
   }
   function arrange(model,ratios) {
+    window.relacionesLugarEntre.assignCategories(model);
     const byId = new Map(model.nodes.map(node=>[node.id,{...node,neighbors:new Set()}]));
     const bundles = new Map();
     for (const edge of model.edges) {
@@ -53,9 +42,7 @@
     }
     const counts = [...byId.values()].map(node=>node.neighbors.size);
     const minimum = Math.min(...counts), maximum = Math.max(...counts);
-    const occupied=typography.concat(labels.map(label=>[
-      label.x-12,label.y-36,label.x+label.name.length*17,label.y+14
-    ]));
+    const occupied=typography.slice();
     const order=[...byId.values()].sort((a,b)=>
       b.neighbors.size-a.neighbors.size||a.id.localeCompare(b.id));
     function available(box) {
@@ -104,7 +91,7 @@
       if(best){Object.assign(node,{x:best.x,y:best.y});occupied.push(best.box);}
       else throw Error('Sin espacio para '+node.id);
     });
-    return {width,height,labels,nodes:byId,bundles,pair};
+    return {width,height,nodes:byId,bundles,pair};
   }
   window.arrangeProjection=arrange;
 })();

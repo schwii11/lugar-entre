@@ -1,12 +1,14 @@
 (() => {
   const map = window.arrangeProjection(window.proyeccion,window.proporciones);
   const imageReview=new Map([
-    ['E28',{title:'Ambientes',label:'Imagen en revisión',note:'El archivo asociado requiere confirmar su correspondencia con los ambientes de La Menesunda.'}],
-    ['E31',{title:'Experiencias 1968',label:'Montaje en la ficha',note:'El montaje original incluye La familia obrera, visible en E34. Las demás imágenes del montaje se conservan juntas para su consulta.'}],
-    ['E33',{title:'Oscar Bony',label:'Véase E34',note:'La familia obrera se muestra en E34, cuya fotografía tiene crédito de colección.'}]
+    ['E28',{title:'Ambientes',note:'El archivo asociado requiere confirmar su correspondencia con los ambientes de La Menesunda.'}],
+    ['E31',{title:'Experiencias 1968',note:'El montaje original incluye La familia obrera, visible en E34. Las demás imágenes del montaje se conservan juntas para su consulta.'}],
+    ['E33',{title:'Oscar Bony',note:'La familia obrera se muestra en E34, cuya fotografía tiene crédito de colección.'}]
   ]);
   const {categories, route} = window.relacionesLugarEntre;
   const categoryById = new Map(categories.map(category => [category.id, category]));
+  const categoryIds = edge => edge?.categoryIds?.length ? edge.categoryIds : (edge?.categoryId ? [edge.categoryId] : []);
+  const categoryNames = edge => categoryIds(edge).map(id=>categoryById.get(id)?.name).filter(Boolean);
   const failedImages=new Set();
   const $ = selector=>document.querySelector(selector);
   const ns='http://www.w3.org/2000/svg';
@@ -64,21 +66,13 @@
   }
   label('Encuentro hipotético',2920,195,'institution project-label');
   label('Edificio Defensa de la Raza',2922,237,'plate accent');
-  label('Trayectorias entre instituciones',2380,1845,'moment');
-  map.labels.forEach(({name,x,y})=>label(name,x,y,'moment'));
-  rule(77,1922,5923,1922);
-  label('Área de imagen · nodos relacionados',78,1960,'plate');
-  label('Fecha · momento de incidencia',78,1990,'plate');
-  label('Continua · vínculo documentado    Punteada · lectura del grupo    Guiones · propuesta',1540,1960,'plate');
-  label('Encuentro central · propuesta hipotética',4720,1960,'plate');
-  const namedCategories=categories.filter(category=>category.name);
-  if(!namedCategories.length)label('Categorías de relación · pendientes de definición',1540,1990,'plate');
-  namedCategories.forEach((category,index)=>{
-    const x=1540+index*990;
-    const sample=svgEl('line',{x1:x,x2:x+65,y1:1983,y2:1983,stroke:category.color||'#a6192e','stroke-width':5});
-    if(category.dash)sample.setAttribute('stroke-dasharray',category.dash);
+  rule(77,1887,5923,1887);
+  categories.forEach((category,index)=>{
+    const x=78+index*1950;
+    const sample=svgEl('line',{x1:x,x2:x+86,y1:1920,y2:1920,stroke:category.color,'stroke-width':8,'stroke-linecap':'round'});
     legend.append(sample);
-    label(category.name,x+85,1990,'plate');
+    label(category.name.toUpperCase(),x+112,1928,'plate category-name');
+    label(category.definition,x,1965,'plate category-definition');
   });
   const activeEdges=new Map(), elements=new Map();
   const types={documental:'Vínculo documentado',curatorial:'Lectura del grupo',proyecto:'Vínculo con la propuesta'};
@@ -89,14 +83,16 @@
     const group=svgEl('g',{class:'relation-bundle'});
     const styles=new Map();
     for(const edge of edges){
-      const category=categoryById.get(edge.categoryId);
-      if(category?.name)styles.set(category.id,{category,kind:edge.kind});
+      for(const id of categoryIds(edge)){
+        const category=categoryById.get(id);
+        if(category?.name)styles.set(category.id,{category,kind:edge.kind});
+      }
     }
-    if(!styles.size)styles.set('',{kind});
-    [...styles.values()].forEach(({category,kind},index)=>{
-      const line=svgEl('path',{d:path,class:'edge '+kind,transform:`translate(0 ${index*4})`});
+    if(!styles.size)styles.set('',{kind,color:'#8c8580'});
+    [...styles.values()].forEach(({category,kind,color},index)=>{
+      const line=svgEl('path',{d:path,class:'edge '+kind,transform:`translate(0 ${index*7})`});
       if(category?.color)line.style.stroke=category.color;
-      if(category?.dash)line.style.strokeDasharray=category.dash;
+      else line.style.stroke=color;
       group.append(line);
     });
     wires.append(group);
@@ -112,7 +108,7 @@
     group.append(svgEl('rect',{...box,class:'hit-area'}));
     if(review){
       group.append(svgEl('text',{x:-node.w/2,y:0,class:'reviewed-name'},review.title));
-      group.append(svgEl('text',{x:-node.w/2,y:27,class:'year'},review.label));
+      group.append(svgEl('text',{x:0,y:28,class:'code-date'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
     }else if(node.photo){
       group.append(svgEl('rect',{x:box.x-6,y:box.y-6,width:box.width+18,height:box.height+18,class:'photo-shadow','aria-hidden':'true'}));
       group.append(svgEl('rect',{x:box.x-9,y:box.y-9,width:box.width+18,height:box.height+18,class:'photo-mat','aria-hidden':'true'}));
@@ -176,8 +172,7 @@
       const related=Boolean(node&&key.split('|').includes(id));
       element.classList.toggle('related',related);
       if(related)for(const edge of map.bundles.get(key)){
-        const name=categoryById.get(edge.categoryId)?.name;
-        if(name)names.add(name);
+        for(const name of categoryNames(edge))names.add(name);
       }
     }
     preview.hidden=!node;
@@ -280,7 +275,7 @@
     const length=path.getTotalLength();
     const start=path.getPointAtLength(reverse?length:0);
     const end=path.getPointAtLength(reverse?0:length);
-    const category=categoryById.get(choice.edge.categoryId);
+    const category=categoryById.get(categoryIds(choice.edge)[0]);
     thread.style.stroke=category?.color||choice.edge.color||'var(--red)';
     thread.style.strokeDashoffset=reduced.matches?0:(reverse?-1:1);
     thread.setAttribute('d',path.getAttribute('d'));
@@ -332,11 +327,11 @@
       const cue=html('div',null,'relation');
       cue.append(html('p',(chosenLink?types[chosenLink.kind]:'Cambio de agrupación')+' · '+next.name,'eyebrow'));
       if(chosenLink){
-        const category=categoryById.get(chosenLink.categoryId);
         const from=year(node),to=year(next);
         if(from&&to&&from!==to)cue.append(html('p',from+' → '+to,'transition-period'));
-        if(category?.name)cue.append(html('p',category.name,'muted'));
-        cue.append(html('p',chosenLink.note||'Justificación pendiente de registro.','relation-reason'));
+        const names=categoryNames(chosenLink);
+        if(names.length)cue.append(html('p',names.join(' · '),'category-tags'));
+        if(chosenLink.note?.trim())cue.append(html('p',chosenLink.note.trim(),'relation-reason'));
       }
       detail.append(cue);
     }
@@ -351,12 +346,11 @@
           const key=JSON.stringify([edge.kind,edge.note?.trim()]);
           if(!reasons.has(key))reasons.set(key,{edge,labels:new Set(),sources:new Set()});
           const reason=reasons.get(key);
-          const label=categoryById.get(edge.categoryId)?.name||edge.label;
-          if(label)reason.labels.add(label);
+          for(const name of categoryNames(edge))reason.labels.add(name);
           if(edge.source)reason.sources.add(edge.source);
         }
         for(const {edge,labels,sources} of reasons.values()){
-          const entry=html('p',[types[edge.kind],[...labels].join(' / '),edge.note].filter(Boolean).join(' · '),'muted');
+          const entry=html('p',[types[edge.kind],[...labels].join(' / '),edge.note?.trim()].filter(Boolean).join(' · '),'muted');
           for(const url of sources){
             const source=external('Fuente del vínculo',url);
             if(source)entry.append(document.createTextNode(' '),source);

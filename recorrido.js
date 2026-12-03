@@ -7,6 +7,7 @@
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const year = node => Number(node.date?.match(/\d{4}/)?.[0] || 0);
   const words = text => text?.trim().split(/\s+/).filter(Boolean).length || 0;
+  const categoryIds = edge => edge?.categoryIds?.length ? edge.categoryIds : (edge?.categoryId ? [edge.categoryId] : []);
 
   function readingTime(node, relation) {
     const count = words(node.description) + words(relation?.note);
@@ -30,7 +31,7 @@
     function visit(id, link) {
       visited.add(id);
       memory.set(id, (memory.get(id) || 0) + 1);
-      if(link?.categoryId)categories.set(link.categoryId,(categories.get(link.categoryId)||0)+1);
+      for(const id of categoryIds(link))categories.set(id,(categories.get(id)||0)+1);
     }
     function next(node) {
       const date = year(node);
@@ -43,7 +44,7 @@
         for (const edge of map.bundles.get(map.pair(node.id,id))) {
           const history = edge.kind === 'documental';
           const temporal = delta === null ? 1.1 : Math.min(35,Math.abs(delta)) * .045 + (delta < 0 ? .75 : 0);
-          const category = edge.categoryId ? (categories.get(edge.categoryId) || 0) * .35 : 0;
+          const category = categoryIds(edge).reduce((sum,id)=>sum+(categories.get(id)||0),0)*.35;
           const cross = other.zone !== node.zone && (history || edge.kind === 'proyecto') ? -.44 : 0;
           const score = (memory.get(id) || 0)*2.6 + temporal + category + cross
             + (history ? -.5 : 0) + (edge.note ? 0 : 2) + (other.photo ? 0 : .18);
