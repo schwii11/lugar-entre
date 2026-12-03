@@ -11,7 +11,7 @@ window.proyeccion = {
       "description": "Museo colectivo creado mediante donaciones artísticas internacionales.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
       "credits": null,
-      "photo": "imagenes/bdc40cf405859070.jpg",
+      "photo": "imagenes/47291412df352035.jpg",
       "pages": [],
       "records": [
         {
@@ -20,7 +20,7 @@ window.proyeccion = {
           "moment": "Gestación de la utopía solidaria",
           "description": "Museo colectivo creado mediante donaciones artísticas internacionales.",
           "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
-          "image": "imagenes/bdc40cf405859070.jpg"
+          "image": null
         },
         {
           "date": "1972",
