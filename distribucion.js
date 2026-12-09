@@ -19,9 +19,15 @@
     'Reactivación de la memoria':[5200,1620],
     'Encuentro de ambas utopías':[3160,1080]
   };
-  const typography = [[65,35,1330,260],[2110,35,3910,300],[4480,35,5890,300]];
-  const focalPieces = new Set(['E01','E13','E21','E22','E34','LE-PARC','E46']);
-  const frameRatio = 1.5;
+  const typography = [[65,35,1330,350],[2110,35,3910,300],[4480,35,5890,300]];
+  function imageArea(connections) {
+    if (connections >= 14) return 118000;
+    if (connections >= 9) return 74000;
+    if (connections >= 7) return 58000;
+    if (connections >= 5) return 44000;
+    if (connections >= 3) return 33000;
+    return 22000;
+  }
   const pair = (a,b)=>a<b ? a+'|'+b : b+'|'+a;
   function mix(number,base) {
     let value=0;
@@ -42,8 +48,6 @@
       byId.get(edge.a).neighbors.add(edge.b);
       byId.get(edge.b).neighbors.add(edge.a);
     }
-    const counts = [...byId.values()].map(node=>node.neighbors.size);
-    const minimum = Math.min(...counts), maximum = Math.max(...counts);
     const occupied=typography.slice();
     const order=[...byId.values()].sort((a,b)=>
       b.neighbors.size-a.neighbors.size||a.id.localeCompare(b.id));
@@ -52,12 +56,12 @@
         box[0]<other[2]&&box[2]>other[0]&&box[1]<other[3]&&box[3]>other[1]);
     }
     order.forEach((node,index)=>{
-      const centrality=(node.neighbors.size-minimum)/(maximum-minimum||1);
-      // Todas las fotos comparten un marco horizontal; la centralidad y los
-      // anclajes editoriales hacen más grandes las piezas principales.
-      node.area=node.photo?52000+540000*Math.pow(centrality,.75)+(focalPieces.has(node.id)?105000:0):3900;
-      node.w=Math.sqrt(node.area*frameRatio);
-      node.h=node.w/frameRatio;
+      // El área expresa las conexiones reales; la proporción viene del archivo
+      // de imagen para conservar su orientación y encuadre originales.
+      node.area=node.photo?imageArea(node.neighbors.size):3900;
+      const ratio=node.photo?(ratios[node.photo]||1):1;
+      node.w=Math.sqrt(node.area*ratio);
+      node.h=node.area/node.w;
       const seed=[...node.id].reduce((value,char)=>value*31+char.charCodeAt(0),17);
       node.angle=0;
       const zone=zones[node.zone]||zones.museo;

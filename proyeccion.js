@@ -64,6 +64,7 @@
   rule(360,160,389,160,'mast-gap');
   label('Del hormigón al neón',78,230,'subtitle');
   label('HAZ CLIC EN UNA PIEZA · EL RECORRIDO SIGUE SUS VÍNCULOS',78,282,'plate accent');
+  label('MÁS GRANDE = MÁS CONEXIONES',78,316,'plate accent');
   label('Museo de la Solidaridad',1510,96,'institution');
   label('Instituto Torcuato Di Tella',4180,96,'institution');
   const incidence=node=>node.zone==='proyecto'?null:node.date?.match(/\b\d{4}\b/)?.[0]||null;

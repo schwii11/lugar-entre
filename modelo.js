@@ -187,27 +187,24 @@ window.proyeccion = {
       "zone": "museo",
       "institution": "MSSA",
       "type": "Idea",
-      "date": "1971",
+      "date": "1971–1973",
       "moment": "Gestación de la utopía solidaria",
       "description": "Aporte voluntario de obras para formar un patrimonio público.",
       "source": "https://www.mssa.cl/wp-content/uploads/2021/06/politica_coleccion_mssa.pdf",
       "credits": {
-        "label": "Mário Pedrosa a Salvador Allende, 26 de abril de 1972. Se conservan las dos hojas completas de la carta; documento de entrega de obras.",
-        "url": "https://archivo.mssa.cl/Detail/objects/3282"
+        "label": "Joan Miró, S/T (1972), óleo sobre tela; fotografía de Armindo Cardoso para el Archivo Fotográfico de la Biblioteca Nacional. La obra está en la colección del MSSA; la imagen no representa el acto de donación.",
+        "url": "https://www.bibliotecanacionaldigital.gob.cl/bnd/621/aux-article-640560.html"
       },
-      "photo": "imagenes/65d6d3b5b07c2e23.jpg",
-      "pages": [
-        "imagenes/65d6d3b5b07c2e23.jpg",
-        "imagenes/7a3e77ba28a86bd0.jpg"
-      ],
+      "photo": "imagenes/obra-museo-solidaridad-miro-1972.jpg",
+      "pages": [],
       "records": [
         {
-          "date": "1971",
+          "date": "1971–1973",
           "state": "Activa",
           "moment": "Gestación de la utopía solidaria",
-          "description": "Aporte voluntario de obras para formar un patrimonio público.",
-          "source": "https://archivo.mssa.cl/Detail/objects/3282",
-          "image": "imagenes/65d6d3b5b07c2e23.jpg"
+          "description": "La red de donaciones reúne obras para formar un patrimonio público. Esta imagen registra una obra de Joan Miró en el Museo de la Solidaridad en 1973.",
+          "source": "https://www.bibliotecanacionaldigital.gob.cl/bnd/621/aux-article-640560.html",
+          "image": "imagenes/obra-museo-solidaridad-miro-1972.jpg"
         }
       ],
       "isCatalog": true
@@ -307,16 +304,11 @@ window.proyeccion = {
       "description": "Cartas para articular artistas, donaciones y apoyos al museo.",
       "source": "https://archivodigital.gam.cl/index.php/fondo-museo-de-la-solidaridad-salvador-allende",
       "credits": {
-        "label": "Mário Pedrosa a Dore Ashton, 9 de enero de 1972. La ficha abre el conjunto de correspondencia; se conservan sus cuatro páginas completas.",
+        "label": "Mário Pedrosa a Dore Ashton, 9 de enero de 1972, segunda página del original C02. La secuencia completa de cuatro páginas se conserva en la ficha de la carta E58.",
         "url": "https://archivo.mssa.cl/Detail/objects/12360"
       },
-      "photo": "imagenes/1415ad30b0fcded9.jpg",
-      "pages": [
-        "imagenes/1415ad30b0fcded9.jpg",
-        "imagenes/3cbe28c352e63da9.jpg",
-        "imagenes/bfeaf7379b309edc.jpg",
-        "imagenes/afbcbafc5d8f144f.jpg"
-      ],
+      "photo": "imagenes/3cbe28c352e63da9.jpg",
+      "pages": [],
       "records": [
         {
           "date": "1971–1973",
@@ -324,7 +316,7 @@ window.proyeccion = {
           "moment": "Gestación de la utopía solidaria",
           "description": "Cartas para articular artistas, donaciones y apoyos al museo.",
           "source": "https://archivo.mssa.cl/Detail/objects/12360",
-          "image": "imagenes/1415ad30b0fcded9.jpg"
+          "image": "imagenes/3cbe28c352e63da9.jpg"
         }
       ],
       "isCatalog": true
@@ -363,24 +355,24 @@ window.proyeccion = {
       "zone": "ditella",
       "institution": "Di Tella",
       "type": "Espacio",
-      "date": "1963",
+      "date": "1963–1970",
       "moment": "Gestación de la experimentación",
       "description": "Institución argentina que desarrolló centros de creación e investigación.",
       "source": "https://itdt.edu/historia/",
       "credits": {
-        "label": "Marta Minujín, Revuélquese y viva (1964), Centro de Artes Visuales",
+        "label": "Escena de Experiencias 1968, registro fotográfico asociado al archivo del Instituto. Muestra el programa experimental desde una actividad interior, no la fachada.",
         "url": "https://itdt.edu/0centro-de-artes-visuales/"
       },
-      "photo": "imagenes/ditella-revuelquese-viva.jpg",
+      "photo": "imagenes/ditella-experiencias-1968.jpg",
       "pages": [],
       "records": [
         {
-          "date": "1963",
-          "state": "Activo",
-          "moment": "Gestación de la experimentación",
-          "description": "Institución argentina que desarrolló centros de creación e investigación.",
-          "source": "https://itdt.edu/historia/",
-          "image": "imagenes/dc1a76dbf9afc1a5.jpg"
+          "date": "1968",
+          "state": "Experiencias",
+          "moment": "Ruptura y transformación",
+          "description": "Escena de Experiencias 1968, parte del programa artístico del Instituto.",
+          "source": "https://itdt.edu/0centro-de-artes-visuales/",
+          "image": "imagenes/ditella-experiencias-1968.jpg"
         }
       ],
       "isCatalog": true
@@ -1533,11 +1525,11 @@ window.proyeccion = {
       "description": "Fue invitado al primer Premio Di Tella en 1960. Donó al Museo de la Solidaridad un acrílico de gran formato, Sin título.",
       "source": "https://www.mssa.cl/wp-content/uploads/2016/05/Folio-046-A-los-artistas-del-mundo.pdf",
       "credits": {
-        "label": "Kazuya Sakai, Pintura No. 26-IV (1963)",
-        "url": "https://www.mutualart.com/Artwork/Pintura-No--26---IV/AF5724A788E046F4"
+        "label": "Kazuya Sakai, óleo sobre tela, 45,5 × 55 cm, 1960. Imagen de la ficha de artista del Museo de Arte Moderno de Buenos Aires.",
+        "url": "https://mapadelarte.museomoderno.org/artistas/kazuya-sakai/"
       },
-      "alternateSource": "https://icaa.mfah.org/s/en/item/755026",
-      "photo": "imagenes/kazuya-sakai-pintura.jpg",
+      "alternateSource": "https://mapadelarte.museomoderno.org/artistas/kazuya-sakai/",
+      "photo": "imagenes/kazuya-sakai-oleo-1960-museo-moderno.jpg",
       "pages": [],
       "records": [],
       "isCatalog": false
