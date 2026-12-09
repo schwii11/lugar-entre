@@ -20,6 +20,8 @@
     'Encuentro de ambas utopías':[3160,1080]
   };
   const typography = [[65,35,1330,260],[2110,35,3910,300],[4480,35,5890,300]];
+  const focalPieces = new Set(['E01','E13','E21','E22','E34','LE-PARC','E46']);
+  const frameRatio = 1.5;
   const pair = (a,b)=>a<b ? a+'|'+b : b+'|'+a;
   function mix(number,base) {
     let value=0;
@@ -51,13 +53,13 @@
     }
     order.forEach((node,index)=>{
       const centrality=(node.neighbors.size-minimum)/(maximum-minimum||1);
-      // Unos pocos documentos dominan; las demás piezas conservan lectura.
-      node.area=node.photo?20500+172000*Math.pow(centrality,.9):3900;
-      const ratio=ratios[node.photo]||1.3;
-      node.w=Math.sqrt(node.area*ratio);
-      node.h=node.area/node.w;
+      // Todas las fotos comparten un marco horizontal; la centralidad y los
+      // anclajes editoriales hacen más grandes las piezas principales.
+      node.area=node.photo?52000+540000*Math.pow(centrality,.75)+(focalPieces.has(node.id)?105000:0):3900;
+      node.w=Math.sqrt(node.area*frameRatio);
+      node.h=node.w/frameRatio;
       const seed=[...node.id].reduce((value,char)=>value*31+char.charCodeAt(0),17);
-      node.angle=((seed%19)-9)*.34;
+      node.angle=0;
       const zone=zones[node.zone]||zones.museo;
       const moment=moments[node.moment]||zone;
       const local={x:moment[0]*.64+zone[0]*.36,y:moment[1]*.64+zone[1]*.36};
