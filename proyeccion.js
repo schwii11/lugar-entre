@@ -77,7 +77,7 @@
   rule(77,1887,5923,1887);
   categories.forEach((category,index)=>{
     const x=78+index*1950;
-    const sample=svgEl('line',{x1:x,x2:x+86,y1:1920,y2:1920,stroke:category.color,'stroke-width':8,'stroke-linecap':'round'});
+    const sample=svgEl('line',{x1:x,x2:x+86,y1:1920,y2:1920,class:'category-sample','data-category':category.id,'stroke-width':3,'stroke-linecap':'round'});
     legend.append(sample);
     label(category.name.toUpperCase(),x+112,1928,'plate category-name');
     label(category.definition,x,1965,'plate category-definition');
@@ -111,7 +111,7 @@
   let inspected=null;
   for(const node of [...map.nodes.values()].sort((a,b)=>(a.area||0)-(b.area||0))){
     const review=imageReview.get(node.id);
-    const group=svgEl('g',{class:'node'+(node.photo&&!review?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones'});
+    const group=svgEl('g',{class:'node'+(node.photo&&!review?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones','data-type':node.type});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
     group.append(svgEl('rect',{...box,class:'hit-area'}));
     if(review){
@@ -142,13 +142,13 @@
     group.addEventListener('click',()=>{
       if(dragMoved)return;
       inspect(null);
-      begin(node.id);
+      if(state==='free')void focusFree(node.id); else begin(node.id);
     });
     group.addEventListener('keydown',event=>{
       if(event.key!=='Enter'&&event.key!==' ')return;
       event.preventDefault();
       inspect(null);
-      begin(node.id);
+      if(state==='free')void focusFree(node.id); else begin(node.id);
     });
     pieces.append(group);
     elements.set(node.id,group);
@@ -292,7 +292,7 @@
     const start=path.getPointAtLength(reverse?length:0);
     const end=path.getPointAtLength(reverse?0:length);
     const category=categoryById.get(categoryIds(choice.edge)[0]);
-    thread.style.stroke=category?.color||choice.edge.color||'var(--red)';
+    thread.style.stroke='var(--red)';
     thread.style.strokeDashoffset=reduced.matches?0:(reverse?-1:1);
     thread.setAttribute('d',path.getAttribute('d'));
     thread.setAttribute('data-kind',choice.edge.kind);
@@ -663,4 +663,8 @@
     scheduleInstallation();
   }
 })();
+
+
+
+
 

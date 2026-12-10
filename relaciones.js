@@ -1,19 +1,19 @@
 (() => {
   const categories = [
-    {id:'entre-manos',name:'Entre manos',definition:'Personas, cartas, territorios y mediaciones que sostienen los vínculos.',color:'#247047'},
-    {id:'puertas-adentro',name:'Puertas adentro',definition:'Obras, eventos, espacios y formas de encuentro con el público.',color:'#966600'},
-    {id:'despues-del-corte',name:'Después del corte',definition:'Poder, interrupciones, exilios y memorias que mantienen vivo cada proyecto.',color:'#b94e20'}
+    {id:'entre-manos',name:'Entre manos',definition:'Personas, cartas, territorios y mediaciones que sostienen los vínculos.',color:'#385b7d'},
+    {id:'a-la-vista',name:'A la vista',definition:'Preparación y presentación pública de exposiciones, obras y experiencias.',color:'#234d7a'},
+    {id:'puertas-adentro',name:'Puertas adentro',definition:'Acceso a los espacios y posición del público frente a las obras.',color:'#6b829c'}
   ];
 
   const legacy = {
     'Territorios':'entre-manos',
     'Mediaciones e instituciones':'entre-manos',
-    'Referencias políticas':'despues-del-corte',
-    'Artistas':'puertas-adentro'
+    'Referencias políticas':'a-la-vista',
+    'Artistas':'entre-manos'
   };
-  const after=/despu[eé]s del corte|punto de quiebre|censur|golpe de estado|interrupci[oó]n|exilio|resistencia|ruptura|reconstrucci[oó]n|reactivaci[oó]n|continuidad|memoria|cierre institucional/i;
-  const inside=/puertas adentro|a la vista|p[uú]blico|espectador|participaci[oó]n|exhibici[oó]n|exposici[oó]n|experiencia|instalaci[oó]n|muestra|obra donada|la familia obrera|la menesunda|recorrido del visitante|sala experimental|sala patrimonial/i;
-  const network=/entre manos|correspondencia|cartas?|red(es)?|donaci[oó]n|gesti[oó]n|mediaci[oó]n|embajada|env[ií]o|circulaci[oó]n|territorio|articulaci[oó]n|instituci[oó]n/i;
+  const visible=/a la vista|p[uú]blico|exhibici[oó]n|exposici[oó]n|presentaci[oó]n|presentaci[oó]n p[uú]blica|evento|experiencia|muestra|censur|golpe de estado|interrupci[oó]n|resistencia|ruptura|retiro de las obras|reactivaci[oó]n|continuidad|memoria/i;
+  const inside=/puertas adentro|acceso|acceder|entrar|visitante|participaci[oó]n|espectador|posici[oó]n del p[uú]blico|sala|espacio|instalaci[oó]n/i;
+  const network=/entre manos|correspondencia|cartas?|red(es)?|donaci[oó]n|gesti[oó]n|mediaci[oó]n|embajada|env[ií]o|circulaci[oó]n|territorio|articulaci[oó]n|instituci[oó]n|artistas?/i;
 
   function assignCategories(model) {
     const nodes=new Map(model.nodes.map(node=>[node.id,node]));
@@ -21,14 +21,15 @@
       const ids=new Set();
       const note=edge.note||'';
       if(legacy[edge.label])ids.add(legacy[edge.label]);
-      if(after.test(note))ids.add('despues-del-corte');
-      if(inside.test(note))ids.add('puertas-adentro');
       if(network.test(note))ids.add('entre-manos');
+      if(visible.test(note))ids.add('a-la-vista');
+      if(inside.test(note))ids.add('puertas-adentro');
       if(!ids.size){
         const a=nodes.get(edge.a),b=nodes.get(edge.b);
         const moment=[a?.moment,b?.moment].join(' ');
-        if(/ruptura|interrupci[oó]n|resistencia|continuidad|reactivaci[oó]n|memoria/i.test(moment))ids.add('despues-del-corte');
-        else if(/evento|hecho/i.test([a?.type,b?.type].join(' ')))ids.add('puertas-adentro');
+        const types=[a?.type,b?.type].join(' ');
+        if(/ruptura|interrupci[oó]n|resistencia|continuidad|reactivaci[oó]n|memoria|evento|exposici[oó]n|experiencia/i.test(moment+' '+types))ids.add('a-la-vista');
+        else if(/espacio|sala|instalaci[oó]n|acceso/i.test(types+' '+moment))ids.add('puertas-adentro');
         else ids.add('entre-manos');
       }
       edge.categoryIds=[...ids];
@@ -67,3 +68,4 @@
 
   window.relacionesLugarEntre = {categories, route, assignCategories};
 })();
+
