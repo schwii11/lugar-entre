@@ -223,7 +223,7 @@
     const from=[...moving];
     const distance=Math.hypot(target[0]+target[2]/2-from[0]-from[2]/2,target[1]+target[3]/2-from[1]-from[3]/2);
     const duration=clamp(timing.travelMin+distance*.45,timing.travelMin,timing.travelMax);
-    const pullback=flight?Math.min(1800,distance*(flight.edge.kind==='proyecto'?.72:.54)):0;
+    const pullback=flight?Math.min(760,distance*(flight.edge.kind==='proyecto'?.3:.24)):0;
     return clock.run(duration,progress=>{
       const ease=progress*progress*progress*(10+progress*(-15+6*progress));
       const width=from[2]+(target[2]-from[2])*ease+pullback*Math.sin(Math.PI*ease)**2;
@@ -321,6 +321,7 @@
   }
   function showDetail(node,nextId,chosenLink){
     detail.classList.remove('leaving');
+    detail.classList.add('entering');
     detail.replaceChildren(
       html('p',node.zone==='proyecto'?'Propuesta del grupo · Encuentro hipotético':node.moment,'eyebrow'),
       html('h1',node.name),
@@ -419,6 +420,7 @@
       detail.append(actions);
     }
     detail.hidden=false;
+    requestAnimationFrame(()=>detail.classList.remove('entering'));
     detail.scrollTop=0;
   }
   function begin(id,automatic=false){
@@ -462,7 +464,7 @@
         selected=id;
         main.dataset.node=id;
         setPhase('seleccion');
-        if(!flight)mark(id);
+
         setPhase(flight?'desplazamiento':'acercamiento');
         if(!await camera(targetFrame(node),token,flight))return;
         if(failedImages.has(id))continue;

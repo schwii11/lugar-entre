@@ -1,6 +1,6 @@
 (() => {
   const timing = {
-    activate: 700, travelMin: 650, travelMax: 1250,
+    activate: 700, travelMin: 900, travelMax: 1700,
     photo: [1550, 2500], history: [2000, 3150], document: [2600, 4200],
     overview: 2850, idle: 25000, fade: 230, stopsBeforeOverview: 10
   };
