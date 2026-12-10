@@ -108,6 +108,7 @@
     activeEdges.set(key,group);
   }
   const letterCode=id=>/^E(5[6-9]|6[0-9]|7[0-7])$/.test(id)?'C'+String(Number(id.slice(1))-56).padStart(2,'0'):id;
+  const incidence=node=>node.zone==='proyecto'?null:node.date?.match(/\b\d{4}\b/)?.[0]||null;
   const year=node=>node.zone==='proyecto'?'Propuesta':incidence(node)||'';
   let inspected=null;
   for(const node of [...map.nodes.values()].sort((a,b)=>(a.area||0)-(b.area||0))){
