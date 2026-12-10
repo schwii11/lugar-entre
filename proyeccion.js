@@ -431,13 +431,19 @@
     else showControls();
     void loop(id,token);
   }
-  const warmed=new Set();
+  const warmed=new Map();
   function warm(src){
-    if(!src||warmed.has(src))return;
-    warmed.add(src);
+    if(!src)return Promise.resolve(true);
+    if(warmed.has(src))return warmed.get(src);
     const image=new Image();
     image.decoding='async';
+    const ready=new Promise(resolve=>{
+      image.onload=async()=>{try{await image.decode();}catch{} resolve(true);};
+      image.onerror=()=>resolve(false);
+    });
+    warmed.set(src,ready);
     image.src=src;
+    return ready;
   }
   function showContext(message){
     contextNote.textContent=message;
@@ -462,6 +468,8 @@
         setPhase('seleccion');
 
         setPhase(flight?'desplazamiento':'acercamiento');
+        if(node.photo&&!await warm(node.photo)){failedImages.add(id);continue;}
+        if(token!==generation)return;
         if(!await camera(targetFrame(node),token,flight))return;
         if(failedImages.has(id))continue;
         planner.visit(id,flight?.edge);
