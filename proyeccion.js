@@ -587,12 +587,13 @@
     showControls();
     scheduleInstallation();
   };
-  function startInstallation(){
+  async function startInstallation(){
     installation=true;
     motionRequested=true;
     if(!document.fullscreenElement){
-      try{document.documentElement.requestFullscreen()?.catch(()=>{});}catch{}
+      try{await document.documentElement.requestFullscreen();}catch{}
     }
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     begin(selected||planner.seed(),true);
   };
   $('#install').onclick=startInstallation;
