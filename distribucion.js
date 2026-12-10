@@ -19,7 +19,7 @@
     'Reactivación de la memoria':[5200,1620],
     'Encuentro de ambas utopías':[3160,1080]
   };
-  const typography = [[65,35,2200,535]];
+  const typography = [[65,35,2350,575]];
   function imageArea(connections) {
     if (connections >= 14) return 118000;
     if (connections >= 9) return 74000;
