@@ -200,7 +200,8 @@
   }
   function setView(values){
     moving=values;
-    svg.setAttribute('viewBox',values.join(' '));
+    const scale=map.width/values[2];
+    world.style.transform=`matrix(${scale},0,0,${scale},${-values[0]*scale},${-values[1]*scale})`;
   }
   function camera(target,token,flight){
     if(token!==generation)return Promise.resolve(false);
