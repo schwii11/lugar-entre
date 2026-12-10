@@ -210,7 +210,6 @@
     clearTimeout(contextTimer);
     clock.cancel();
     contextNote.hidden=true;
-    detail.classList.remove('leaving');
     return generation;
   }
   function setView(values){
@@ -320,8 +319,6 @@
     return el;
   }
   function showDetail(node,nextId,chosenLink){
-    detail.classList.remove('leaving');
-    detail.classList.add('entering');
     detail.replaceChildren(
       html('p',node.zone==='proyecto'?'Propuesta del grupo · Encuentro hipotético':node.moment,'eyebrow'),
       html('h1',node.name),
@@ -420,7 +417,6 @@
       detail.append(actions);
     }
     detail.hidden=false;
-    requestAnimationFrame(()=>detail.classList.remove('entering'));
     detail.scrollTop=0;
   }
   function begin(id,automatic=false){
@@ -488,10 +484,7 @@
         setPhase('observacion');
         if(!await wait(readingTime(node,choice?.edge),token))return;
         if(next&&!failedImages.has(next)){
-          detail.classList.add('leaving');
-          if(!await wait(timing.fade,token))return;
           detail.hidden=true;
-          detail.classList.remove('leaving');
           id=next;
           continue;
         }
@@ -518,10 +511,7 @@
   }
   async function recoverContext(token,endOfCycle){
     setPhase('contexto');
-    detail.classList.add('leaving');
-    if(!await wait(timing.fade,token))return false;
     detail.hidden=true;
-    detail.classList.remove('leaving');
     mark(null);
     if(moving.some((value,index)=>Math.abs(value-view[index])>.01)&&!await camera(view,token))return false;
     delete main.dataset.node;
