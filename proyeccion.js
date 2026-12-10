@@ -61,12 +61,8 @@
     id:node.id,x:node.x-Math.max(node.w/2,node.photo?0:node.id.length*6.5),y:node.y-node.h/2,
     width:Math.max(node.w,node.photo?0:node.id.length*13),height:node.h
   }));
-  const mask=svgEl('mask',{id:'espacio-entre-piezas',maskUnits:'userSpaceOnUse',x:0,y:0,width:map.width,height:map.height});
-  mask.append(svgEl('rect',{width:map.width,height:map.height,fill:'white'}));
-  wires.setAttribute('mask','url(#espacio-entre-piezas)');
-  threadLayer.setAttribute('mask','url(#espacio-entre-piezas)');
   world.append(wires,threadLayer,legend,pieces);
-  svg.append(mask,world);
+  svg.append(world);
   main.append(svg);
   const preview=html('output',null,'connection-preview');
   preview.hidden=true;
@@ -155,19 +151,6 @@
     pieces.append(group);
     elements.set(node.id,group);
   }
-  for(const box of obstacles){
-    const node=map.nodes.get(box.id);
-    const {x,y,width,height}=box;
-    mask.append(svgEl('rect',{x,y,width,height,fill:'black'}));
-    for(const text of elements.get(node.id).querySelectorAll('text')){
-      const bounds=text.getBBox();
-      mask.append(svgEl('rect',{x:node.x+bounds.x-3,y:node.y+bounds.y-2,width:bounds.width+6,height:bounds.height+4,fill:'black'}));
-    }
-  }
-  for(const text of legend.querySelectorAll('text')){
-    const {x,y,width,height}=text.getBBox();
-    mask.append(svgEl('rect',{x:x-3,y,width:width+6,height,fill:'black'}));
-  }
   function inspect(id){
     inspected=id;
     const node=map.nodes.get(id);
@@ -195,7 +178,6 @@
   const reduced={get matches(){return systemReduceMotion.matches&&!motionRequested;}};
   let state='overview', installation=false, selected=null, generation=0, idleTimer=0, controlsTimer=0;
   let contextTimer=0;
-  let cameraAnimation=null,cameraSequence=0;
   let moving=[...view], drag=null, dragMoved=false;
   const contextNote=html('p',null,'context-note');
   contextNote.hidden=true;
@@ -210,61 +192,28 @@
     generation++;
     clearTimeout(idleTimer);
     clearTimeout(contextTimer);
-    cancelCamera();
     clock.cancel();
     contextNote.hidden=true;
     return generation;
   }
   function setView(values){
     moving=values;
-    const scale=map.width/values[2];
-    world.style.transform=`matrix(${scale},0,0,${scale},${-values[0]*scale},${-values[1]*scale})`;
+    svg.setAttribute('viewBox',values.join(' '));
   }
-  function cancelCamera(){
-    cameraSequence++;
-    if(!cameraAnimation)return;
-    const transform=getComputedStyle(world).transform;
-    if(transform&&transform!=='none'){
-      const matrix=new DOMMatrix(transform);
-      const scale=matrix.a;
-      if(Number.isFinite(scale)&&scale>0){
-        moving=[-matrix.e/scale,-matrix.f/scale,map.width/scale,map.height/scale];
-        world.style.transform=transform;
-      }
-    }
-    cameraAnimation.cancel();
-    cameraAnimation=null;
-  }
-  async function camera(target,token){
+  function camera(target,token){
     if(token!==generation)return Promise.resolve(false);
     if(reduced.matches){setView(target);return wait(1,token);}
     const from=[...moving];
     const distance=Math.hypot(target[0]+target[2]/2-from[0]-from[2]/2,target[1]+target[3]/2-from[1]-from[3]/2);
     const duration=clamp(1150+distance*.55,1150,2400);
-    const frames=[];
-    for(let step=0;step<=24;step++){
-      const progress=step/24;
+    return clock.run(duration,progress=>{
       const ease=progress*progress*progress*(10+progress*(-15+6*progress));
       const width=from[2]+(target[2]-from[2])*ease;
       const height=width/aspect;
       const cx=from[0]+from[2]/2+(target[0]+target[2]/2-from[0]-from[2]/2)*ease;
       const cy=from[1]+from[3]/2+(target[1]+target[3]/2-from[1]-from[3]/2)*ease;
-      const x=cx-width/2,y=cy-height/2,scale=map.width/width;
-      frames.push({transform:`matrix(${scale},0,0,${scale},${-x*scale},${-y*scale})`,offset:progress,easing:'linear'});
-    }
-    const sequence=++cameraSequence;
-    const animation=world.animate(frames,{duration,fill:'forwards'});
-    cameraAnimation=animation;
-    try{
-      await animation.finished;
-      if(token!==generation||sequence!==cameraSequence)return false;
-      setView(target);
-      animation.cancel();
-      cameraAnimation=null;
-      return true;
-    }catch{
-      return false;
-    }
+      setView([cx-width/2,cy-height/2,width,height]);
+    });
   }
   function targetFrame(node){
     const narrow=innerWidth<700;
@@ -568,14 +517,12 @@
   function pause(){
     if(state!=='auto')return;
     clock.pause();
-    cameraAnimation?.pause();
     setState('paused');
     showControls();
   }
   function resume(){
     setState('auto');
     clock.resume();
-    cameraAnimation?.play();
     showControls();
   }
   async function focusFree(id){
