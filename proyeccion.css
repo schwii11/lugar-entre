@@ -154,3 +154,11 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
 .edge[data-category="a-la-vista"] { stroke-dasharray: 10 5; }
 .category-sample[data-category="a-la-vista"] { stroke-dasharray: 10 5; }
 
+
+/* Paleta de archivo: duotono azul para las imágenes y tinta fría para la red. */
+:root { --paper:#fbfaf6; --ink:#142033; --muted:#526174; --blue:#173f73; --blue-light:#d9e5f2; --red:#c3263a; --rule:#b4bdc7; }
+.edge { stroke:#566a82 !important; stroke-width:2.35; opacity:.72; }
+.node .archive-image { filter:url(#azul-archivo); }
+.node[data-type="Documento"] .archive-image { filter:url(#azul-documento); }
+.node[data-type="Cosa"] .archive-image { filter:url(#azul-objeto); }
+
