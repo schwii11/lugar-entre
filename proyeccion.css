@@ -210,6 +210,10 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
 }
 .route-card { padding:.65rem .8rem; border:0; border-top:3px solid var(--route-color,var(--rule)); }
 .route-card h2 { display:flex; align-items:center; gap:.5rem; margin:0 0 .4rem; color:var(--route-color,var(--red)); font:700 .95rem/1.2 var(--site-font); }
+.route-card h2 { justify-content:space-between; }
+.route-count { color:var(--route-color,var(--red)); font-size:.7rem; font-weight:500; white-space:nowrap; }
+.route-total { grid-column:1 / -1; margin:0; padding:0 0 .45rem; border-bottom:1px solid var(--rule); font-size:.9rem; font-weight:700; }
+.route-note { grid-column:1 / -1; margin:0; color:var(--muted); font-size:.72rem; }
 .route-card h2::before { content:""; width:.58rem; height:.58rem; flex:0 0 auto; border-radius:50%; background:var(--route-color,var(--red)); }
 .route-card p { color:var(--muted); font:400 .83rem/1.45 var(--site-font); }
 #secondary-controls[open] > .options-panel { left:auto; right:0; transform:none; gap:.1rem; min-width:13rem; padding:.45rem; border-radius:8px; box-shadow:0 10px 30px #292a261c; }

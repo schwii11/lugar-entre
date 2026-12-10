@@ -25,10 +25,25 @@
     return el;
   };
   const routeList=$('#route-list');
+  const connectionCounts=new Map(categories.map(category=>[category.id,0]));
+  let connectionTotal=0;
+  for(const edges of map.bundles.values()){
+    connectionTotal++;
+    const linkedCategories=new Set(edges.flatMap(categoryIds));
+    for(const id of linkedCategories){
+      if(connectionCounts.has(id))connectionCounts.set(id,connectionCounts.get(id)+1);
+    }
+  }
+  routeList.append(
+    html('p',`${connectionTotal} conexiones únicas en total`,'route-total'),
+    html('p','Los vínculos compartidos pueden aparecer en más de un camino; el total los cuenta una sola vez.','route-note')
+  );
   for(const category of categories){
     const card=html('article',null,'route-card');
     card.style.setProperty('--route-color',category.color);
-    card.append(html('h2',category.name),html('p',category.definition));
+    const heading=html('h2',category.name);
+    heading.append(html('span',`${connectionCounts.get(category.id)||0} conexiones`,'route-count'));
+    card.append(heading,html('p',category.definition));
     routeList.append(card);
   }
   const main=$('#surface'), detail=$('#detail'), controls=$('#controls');
