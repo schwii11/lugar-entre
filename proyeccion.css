@@ -236,3 +236,6 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
 /* Una sola familia tipográfica y panel opaco durante los cambios de pieza. */
 svg text, button, input, textarea, select, summary { font-family:Arial,sans-serif; }
 #detail { background:#f4f0e7; transition:opacity .22s ease; }
+
+:root { --site-font:"Futura Medium",Futura,Arial,sans-serif; }
+* { font-family:var(--site-font) !important; font-weight:500 !important; font-style:normal !important; }
