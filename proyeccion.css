@@ -44,7 +44,7 @@ svg text { fill: var(--ink); }
 .world.focused .node:not(.active):not(.adjacent) { opacity: .64; }
 .node rect.hit-area { fill: transparent; stroke: none; }
 .node .photo-shadow, .node .photo-mat { display: none; }
-.node .archive-image { filter: grayscale(1) contrast(1.12) sepia(.72) hue-rotate(165deg) saturate(1.3); }
+.node .archive-image { filter: none; }
 .node .year { fill: var(--muted); font: 500 18px var(--site-font); }
 .node .code { fill: var(--ink); font: 700 18px var(--site-font); text-anchor: middle; }
 .node .code-date { fill: var(--muted); font: 500 17px var(--site-font); text-anchor: middle; }
@@ -142,10 +142,7 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Ajustes de tinta y archivo */
-.node .archive-image { filter: grayscale(1) contrast(1.25) sepia(.7) hue-rotate(178deg) saturate(1.65) brightness(.88); }
-.node[data-type="Documento"] .archive-image { filter: grayscale(1) contrast(1.07) sepia(.34) hue-rotate(176deg) saturate(.8) brightness(1.02); }
-.node[data-type="Cosa"] .archive-image { filter: grayscale(.84) contrast(1.1) sepia(.3) hue-rotate(178deg) saturate(.72); }
+/* Las imágenes se mantienen sin filtros para evitar repintados durante el recorrido. */
 .category-sample { stroke: var(--ink) !important; stroke-width: 2.5 !important; }
 .category-sample[data-category="entre-manos"] { stroke-dasharray: none; }
 .category-sample[data-category="puertas-adentro"] { stroke-dasharray: 3 5; }
@@ -154,12 +151,9 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
 .category-sample[data-category="a-la-vista"] { stroke-dasharray: 10 5; }
 
 
-/* Paleta de archivo: duotono azul para las imágenes y tinta fría para la red. */
+/* Paleta de archivo y red. */
 :root { --paper:#fbfaf6; --ink:#142033; --muted:#526174; --blue:#173f73; --blue-light:#d9e5f2; --red:#c3263a; --rule:#b4bdc7; }
 .edge { stroke:#566a82 !important; stroke-width:2.35; opacity:.72; }
-.node .archive-image { filter:url(#azul-archivo); }
-.node[data-type="Documento"] .archive-image { filter:url(#azul-documento); }
-.node[data-type="Cosa"] .archive-image { filter:url(#azul-objeto); }
 
 
 /* Caminos cromaticamente independientes y cabecera editorial unificada. */

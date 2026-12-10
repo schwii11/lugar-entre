@@ -35,20 +35,6 @@
   const view=[0,0,map.width,map.height];
   const aspect=map.width/map.height;
   const svg=svgEl('svg',{viewBox:view.join(' '),preserveAspectRatio:'xMidYMid meet',role:'group','aria-label':'Cartografía de Lugar entre'});
-  const defs=svgEl('defs');
-  function duotone(id,dark,light){
-    const filter=svgEl('filter',{id,'color-interpolation-filters':'sRGB'});
-    filter.append(svgEl('feColorMatrix',{type:'saturate',values:0,result:'gray'}));
-    const transfer=svgEl('feComponentTransfer',{in:'gray'});
-    ['R','G','B'].forEach((channel,index)=>transfer.append(
-      svgEl('feFunc'+channel,{type:'table',tableValues:dark[index]+' '+light[index]})
-    ));
-    filter.append(transfer);
-    defs.append(filter);
-  }
-  duotone('azul-archivo',['0.12','0.11','0.09'],['0.91','0.88','0.81']);
-  duotone('azul-documento',['0.22','0.20','0.16'],['0.97','0.95','0.90']);
-  duotone('azul-objeto',['0.13','0.17','0.13'],['0.86','0.85','0.75']);
   const world=svgEl('g',{class:'world'});
   const wires=svgEl('g',{'aria-hidden':true});
   const thread=svgEl('path',{class:'thread',pathLength:1});
@@ -65,7 +51,7 @@
   wires.setAttribute('mask','url(#espacio-entre-piezas)');
   threadLayer.setAttribute('mask','url(#espacio-entre-piezas)');
   world.append(wires,threadLayer,legend,pieces);
-  svg.append(defs,mask,world);
+  svg.append(mask,world);
   main.append(svg);
   const preview=html('output',null,'connection-preview');
   preview.hidden=true;
