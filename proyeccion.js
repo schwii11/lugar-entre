@@ -203,24 +203,18 @@
     const scale=map.width/values[2];
     world.style.transform=`matrix(${scale},0,0,${scale},${-values[0]*scale},${-values[1]*scale})`;
   }
-  function camera(target,token,flight){
+  function camera(target,token){
     if(token!==generation)return Promise.resolve(false);
     if(reduced.matches){setView(target);return wait(1,token);}
     const from=[...moving];
     const distance=Math.hypot(target[0]+target[2]/2-from[0]-from[2]/2,target[1]+target[3]/2-from[1]-from[3]/2);
-    const duration=clamp(timing.travelMin+distance*.45,timing.travelMin,timing.travelMax);
-    const pullback=flight?Math.min(760,distance*(flight.edge.kind==='proyecto'?.3:.24)):0;
+    const duration=clamp(1150+distance*.55,1150,2400);
     return clock.run(duration,progress=>{
       const ease=progress*progress*progress*(10+progress*(-15+6*progress));
-      const width=from[2]+(target[2]-from[2])*ease+pullback*Math.sin(Math.PI*ease)**2;
+      const width=from[2]+(target[2]-from[2])*ease;
       const height=width/aspect;
-      let cx=from[0]+from[2]/2+(target[0]+target[2]/2-from[0]-from[2]/2)*ease;
-      let cy=from[1]+from[3]/2+(target[1]+target[3]/2-from[1]-from[3]/2)*ease;
-      if(flight){
-        const point=flight.path.getPointAtLength(flight.length*(flight.reverse?1-ease:ease));
-        cx+=point.x-(flight.start.x+(flight.end.x-flight.start.x)*ease);
-        cy+=point.y-(flight.start.y+(flight.end.y-flight.start.y)*ease);
-      }
+      const cx=from[0]+from[2]/2+(target[0]+target[2]/2-from[0]-from[2]/2)*ease;
+      const cy=from[1]+from[3]/2+(target[1]+target[3]/2-from[1]-from[3]/2)*ease;
       setView([cx-width/2,cy-height/2,width,height]);
     });
   }
@@ -457,7 +451,7 @@
         setPhase(flight?'desplazamiento':'acercamiento');
         if(node.photo&&!await warm(node.photo)){failedImages.add(id);continue;}
         if(token!==generation)return;
-        if(!await camera(targetFrame(node),token,flight))return;
+        if(!await camera(targetFrame(node),token))return;
         if(failedImages.has(id))continue;
         planner.visit(id,flight?.edge);
         mark(id);
