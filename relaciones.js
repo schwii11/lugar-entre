@@ -1,8 +1,8 @@
 (() => {
   const categories = [
-    {id:'entre-manos',name:'Entre manos',definition:'Personas, cartas, territorios y mediaciones que sostienen los vínculos.',color:'#385b7d'},
-    {id:'a-la-vista',name:'A la vista',definition:'Preparación y presentación pública de exposiciones, obras y experiencias.',color:'#234d7a'},
-    {id:'puertas-adentro',name:'Puertas adentro',definition:'Acceso a los espacios y posición del público frente a las obras.',color:'#6b829c'}
+    {id:'entre-manos',name:'Entre manos',definition:'Personas, cartas, territorios y mediaciones que sostienen los vínculos.',color:'#28577a'},
+    {id:'a-la-vista',name:'A la vista',definition:'Preparación y presentación pública de exposiciones, obras y experiencias.',color:'#b7463d'},
+    {id:'puertas-adentro',name:'Puertas adentro',definition:'Acceso a los espacios y posición del público frente a las obras.',color:'#547762'}
   ];
 
   const legacy = {

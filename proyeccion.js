@@ -72,28 +72,22 @@
   main.append(preview);
   const label=(text,x,y,cls)=>legend.append(svgEl('text',{x,y,class:cls},text));
   const rule=(x1,y1,x2,y2,cls='map-rule')=>legend.append(svgEl('line',{x1,y1,x2,y2,class:cls}));
-  label('LATITUD SUR 2026  /  ARCHIVO EN TRÁNSITO',78,71,'plate accent');
-  label('Lugar',69,188,'mast');
-  label('entre',400,188,'mast mast-between');
-  rule(360,160,389,160,'mast-gap');
-  label('Del hormigón al neón',78,230,'subtitle');
-  label('HAZ CLIC EN UNA PIEZA · EL RECORRIDO SIGUE SUS VÍNCULOS',78,282,'plate accent');
-  label('MÁS GRANDE = MÁS CONEXIONES',78,316,'plate accent');
-  label('Museo de la Solidaridad',1510,188,'institution');
-  label('Instituto Torcuato Di Tella',4180,188,'institution');
-  const incidence=node=>node.zone==='proyecto'?null:node.date?.match(/\b\d{4}\b/)?.[0]||null;
-  for(const [zone,x,y] of [['museo',1510,230],['ditella',4180,230]]){
-    const years=[...map.nodes.values()].filter(node=>node.zone===zone).map(incidence).filter(Boolean).sort();
-    if(years.length)label('INCIDENCIAS  '+years[0]+'–'+years.at(-1),x,y,'period');
-  }
-  label('Encuentro hipotético',2920,188,'institution project-label');
-  label('Edificio Defensa de la Raza',2922,230,'plate accent');
+  label('LATITUD SUR 2026  /  ARCHIVO EN TRÁNSITO',82,72,'plate accent');
+  label('Lugar',76,190,'mast');
+  label('entre',472,190,'mast mast-between');
+  rule(438,153,464,153,'mast-gap');
+  label('Del hormigón al neón',86,235,'subtitle');
+  rule(82,278,5918,278,'header-rule');
+  label('MUSEO DE LA SOLIDARIDAD  ×  INSTITUTO TORCUATO DI TELLA',86,322,'plate institution-line');
+  label('ENCUENTRO HIPOTÉTICO  ·  EDIFICIO DEFENSA DE LA RAZA',86,360,'plate project-label');
+  label('ÁREA DE CADA IMAGEN = NÚMERO DE VÍNCULOS',86,398,'plate accent');
   rule(77,1887,5923,1887);
   categories.forEach((category,index)=>{
     const x=78+index*1950;
     const sample=svgEl('line',{x1:x,x2:x+86,y1:1920,y2:1920,class:'category-sample','data-category':category.id,'stroke-width':3,'stroke-linecap':'round'});
     legend.append(sample);
-    label(category.name.toUpperCase(),x+112,1928,'plate category-name');
+    const categoryLabel=label(category.name.toUpperCase(),x+112,1928,'plate category-name');
+    categoryLabel.setAttribute('data-category',category.id);
     label(category.definition,x,1965,'plate category-definition');
   });
   const activeEdges=new Map(), elements=new Map();

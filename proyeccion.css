@@ -115,7 +115,7 @@ summary { cursor: pointer; font-size: .85rem; }
   border: 1px solid var(--rule); border-top: 2px solid var(--red);
 }
 .route-card { padding: .1rem .65rem; border-left: 1px solid var(--rule); }
-.route-card h2 { margin: 0 0 .35rem; color: var(--red); font: 700 .88rem Georgia, serif; }
+.route-card h2 { margin: 0 0 .35rem; color: var(--route-color,var(--red)); font: 700 .88rem Georgia, serif; }
 .route-card p { margin: 0; color: var(--muted); font-size: .76rem; }
 #secondary-controls[open] > .options-panel {
   position: absolute; left: 50%; bottom: calc(100% + .8rem); transform: translateX(-50%);
@@ -162,3 +162,22 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
 .node[data-type="Documento"] .archive-image { filter:url(#azul-documento); }
 .node[data-type="Cosa"] .archive-image { filter:url(#azul-objeto); }
 
+
+/* Caminos cromaticamente independientes y cabecera editorial unificada. */
+:root { --route-manos:#28577a; --route-vista:#b7463d; --route-puertas:#547762; }
+.edge[data-category="entre-manos"], .category-sample[data-category="entre-manos"] { stroke:var(--route-manos) !important; }
+.edge[data-category="a-la-vista"], .category-sample[data-category="a-la-vista"] { stroke:var(--route-vista) !important; }
+.edge[data-category="puertas-adentro"], .category-sample[data-category="puertas-adentro"] { stroke:var(--route-puertas) !important; }
+.edge.on, .world.inspecting .relation-bundle.related .edge, .relation-bundle.route-crossing .edge { stroke:inherit !important; stroke-width:3.4; opacity:1; }
+.edge[data-category="entre-manos"].on, .world.inspecting .relation-bundle.related .edge[data-category="entre-manos"], .relation-bundle.route-crossing .edge[data-category="entre-manos"] { stroke:var(--route-manos) !important; }
+.edge[data-category="a-la-vista"].on, .world.inspecting .relation-bundle.related .edge[data-category="a-la-vista"], .relation-bundle.route-crossing .edge[data-category="a-la-vista"] { stroke:var(--route-vista) !important; }
+.edge[data-category="puertas-adentro"].on, .world.inspecting .relation-bundle.related .edge[data-category="puertas-adentro"], .relation-bundle.route-crossing .edge[data-category="puertas-adentro"] { stroke:var(--route-puertas) !important; }
+.category-name[data-category="entre-manos"] { fill:var(--route-manos); }
+.category-name[data-category="a-la-vista"] { fill:var(--route-vista); }
+.category-name[data-category="puertas-adentro"] { fill:var(--route-puertas); }
+.mast { font-size:152px; letter-spacing:-10px; }
+.mast-between { fill:var(--blue); }
+.institution { font-size:43px; letter-spacing:-.8px; }
+.project-label { fill:var(--route-vista); }
+.header-rule { stroke:var(--rule); stroke-width:1.5; }
+@media (max-width:700px) { .mast { font-size:78px; letter-spacing:-5px; } .institution { font-size:33px; } }
