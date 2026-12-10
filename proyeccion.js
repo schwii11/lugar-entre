@@ -72,18 +72,16 @@
   main.append(preview);
   const label=(text,x,y,cls)=>{const element=svgEl('text',{x,y,class:cls},text);legend.append(element);return element;};
   const rule=(x1,y1,x2,y2,cls='map-rule')=>legend.append(svgEl('line',{x1,y1,x2,y2,class:cls}));
-  label('LATITUD SUR 2026  /  ARCHIVO EN TRÁNSITO',86,72,'plate accent');
   const titleLugar=label('Lugar',76,190,'mast');
   const titleEntre=label('entre',0,190,'mast mast-between');
   titleEntre.setAttribute('x',String(76+titleLugar.getComputedTextLength()+38));
-  rule(438,153,464,153,'mast-gap');
-  label('Del hormigón al neón',86,252,'subtitle');
-  rule(82,291,2100,291,'header-rule');
-  label('Museo de la Solidaridad',86,340,'institution');
-  label('Instituto Torcuato Di Tella',86,405,'institution');
-  label('ENCUENTRO HIPOTÉTICO',86,465,'plate project-label');
-  label('EDIFICIO DEFENSA DE LA RAZA',86,500,'plate accent');
-  label('ÁREA DE CADA IMAGEN = NÚMERO DE VÍNCULOS',86,540,'plate accent');
+  label('Del hormigón al neón',86,285,'subtitle');
+  rule(82,322,2100,322,'header-rule');
+  label('Museo de la Solidaridad',86,390,'institution');
+  label('Instituto Torcuato Di Tella',86,460,'institution');
+  label('ENCUENTRO HIPOTÉTICO',86,520,'plate project-label');
+  label('EDIFICIO DEFENSA DE LA RAZA',86,555,'plate accent');
+  label('ÁREA DE CADA IMAGEN = NÚMERO DE VÍNCULOS',86,600,'plate accent');
   const activeEdges=new Map(), elements=new Map();
   const types={documental:'Vínculo documentado',curatorial:'Lectura del grupo',proyecto:'Vínculo con la propuesta'};
   for(const [key,edges] of map.bundles){
@@ -114,10 +112,10 @@
   let inspected=null;
   for(const node of [...map.nodes.values()].sort((a,b)=>(a.area||0)-(b.area||0))){
     const review=imageReview.get(node.id);
-    const group=svgEl('g',{class:'node'+(node.photo&&!review?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones','data-type':node.type});
+    const group=svgEl('g',{class:'node'+(node.photo&&(!review||node.id==='E31')?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones','data-type':node.type});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
     group.append(svgEl('rect',{...box,class:'hit-area'}));
-    if(review){
+    if(review&&node.id!=='E31'){
       group.append(svgEl('text',{x:-node.w/2,y:0,class:'reviewed-name'},review.title));
       group.append(svgEl('text',{x:0,y:28,class:'code-date'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
     }else if(node.photo){
