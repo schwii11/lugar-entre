@@ -23,7 +23,7 @@ svg text { fill: var(--ink); }
 .mast { font: 700 113px/.88 Georgia, serif; letter-spacing: -8px; }
 .mast-between { font-style: italic; }
 .subtitle { font: italic 32px Georgia, serif; letter-spacing: -.8px; }
-.institution { font: 700 40px/.98 Arial, sans-serif; letter-spacing: -1.2px; }
+.institution { font: 700 52px/.98 Arial, sans-serif; letter-spacing: -1.2px; }
 .period { fill: var(--muted); font: 600 19px 'Courier New', monospace; letter-spacing: .3px; }
 .moment { fill: var(--muted); font-size: 23px; }
 .project-label, .accent, .category-tags { fill: var(--red); color: var(--red); }
@@ -153,3 +153,4 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
 .category-sample[data-category="despues-del-corte"] { stroke-dasharray: 10 5; }
 .edge[data-category="a-la-vista"] { stroke-dasharray: 10 5; }
 .category-sample[data-category="a-la-vista"] { stroke-dasharray: 10 5; }
+

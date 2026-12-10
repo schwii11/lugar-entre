@@ -19,7 +19,7 @@
     'Reactivación de la memoria':[5200,1620],
     'Encuentro de ambas utopías':[3160,1080]
   };
-  const typography = [[65,35,1330,350],[2110,35,3910,300],[4480,35,5890,300]];
+  const typography = [[65,35,1330,350],[1450,145,2650,260],[2820,145,3970,260],[4120,145,5900,260]];
   function imageArea(connections) {
     if (connections >= 14) return 118000;
     if (connections >= 9) return 74000;
@@ -101,3 +101,4 @@
   }
   window.arrangeProjection=arrange;
 })();
+

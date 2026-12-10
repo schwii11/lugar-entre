@@ -65,15 +65,15 @@
   label('Del hormigón al neón',78,230,'subtitle');
   label('HAZ CLIC EN UNA PIEZA · EL RECORRIDO SIGUE SUS VÍNCULOS',78,282,'plate accent');
   label('MÁS GRANDE = MÁS CONEXIONES',78,316,'plate accent');
-  label('Museo de la Solidaridad',1510,96,'institution');
-  label('Instituto Torcuato Di Tella',4180,96,'institution');
+  label('Museo de la Solidaridad',1510,188,'institution');
+  label('Instituto Torcuato Di Tella',4180,188,'institution');
   const incidence=node=>node.zone==='proyecto'?null:node.date?.match(/\b\d{4}\b/)?.[0]||null;
-  for(const [zone,x,y] of [['museo',1510,143],['ditella',4180,143]]){
+  for(const [zone,x,y] of [['museo',1510,230],['ditella',4180,230]]){
     const years=[...map.nodes.values()].filter(node=>node.zone===zone).map(incidence).filter(Boolean).sort();
     if(years.length)label('INCIDENCIAS  '+years[0]+'–'+years.at(-1),x,y,'period');
   }
-  label('Encuentro hipotético',2920,195,'institution project-label');
-  label('Edificio Defensa de la Raza',2922,237,'plate accent');
+  label('Encuentro hipotético',2920,188,'institution project-label');
+  label('Edificio Defensa de la Raza',2922,230,'plate accent');
   rule(77,1887,5923,1887);
   categories.forEach((category,index)=>{
     const x=78+index*1950;
@@ -663,6 +663,7 @@
     scheduleInstallation();
   }
 })();
+
 
 
 
