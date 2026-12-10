@@ -181,3 +181,55 @@ html:fullscreen #controls, html:-webkit-full-screen #controls { display: none !i
 .project-label { fill:var(--route-vista); }
 .header-rule { stroke:var(--rule); stroke-width:1.5; }
 @media (max-width:700px) { .mast { font-size:78px; letter-spacing:-5px; } .institution { font-size:33px; } }
+/* Tinta de archivo y caminos en una paleta cálida. */
+:root { --paper:#f4f0e7; --ink:#292a26; --muted:#68675e; --blue:#4a554b; --blue-light:#e5decf; --red:#bd543e; --rule:#c8bdab; --route-manos:#68765e; --route-vista:#bd543e; --route-puertas:#af8a50; }
+.project-label, .accent { color:var(--red); fill:var(--red); }
+.mast-between { fill:#68765e; }
+#detail { background:#f4f0e7f2; }
+#controls { background:#f4f0e7ed; }
+@media (max-width:700px) { .institution-line { font-size:32px; } }
+/* Barra de control y tipografía de interfaz */
+:root { font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+.institution { font: 600 46px/1 Georgia, "Times New Roman", serif; letter-spacing:-1.1px; }
+.plate { font: 600 17px/1.25 "Segoe UI", system-ui, sans-serif; letter-spacing:.075em; }
+#controls {
+  position:fixed; z-index:3; left:50%; bottom:1rem; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:center; flex-wrap:nowrap; gap:.25rem;
+  width:max-content; max-width:calc(100vw - 2rem); padding:.38rem;
+  color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:8px;
+  box-shadow:0 8px 28px #292a261c; font-family:"Segoe UI",system-ui,sans-serif;
+  transition:opacity .24s;
+}
+#controls button, #controls summary {
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  min-height:42px; padding:.62rem .88rem; border:0; border-radius:5px;
+  color:inherit; background:transparent; font:600 .86rem/1.1 "Segoe UI",system-ui,sans-serif;
+  white-space:nowrap; list-style:none; cursor:pointer;
+}
+#controls summary::-webkit-details-marker { display:none; }
+#controls summary::after { content:"⌄"; color:var(--muted); font-size:.9em; }
+#controls button:hover, #controls summary:hover { background:#e8e2d6; }
+#controls .primary { padding-inline:1.05rem; color:var(--paper); background:#4a554b; font-weight:700; }
+#controls .primary:hover { background:#353d36; }
+#controls button[aria-pressed="true"] { color:#4d644e; background:#e5e8df; text-decoration:none; }
+#controls .exports, #route-guide, #secondary-controls { margin:0; padding:0; }
+.route-list {
+  bottom:calc(100% + .7rem); width:min(72vw,900px); padding:1rem;
+  background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--route-vista);
+  border-radius:8px; box-shadow:0 10px 30px #292a261c;
+}
+.route-card { padding:.65rem .8rem; border:0; border-top:3px solid var(--route-color,var(--rule)); }
+.route-card h2 { display:flex; align-items:center; gap:.5rem; margin:0 0 .4rem; color:var(--route-color,var(--red)); font:700 .95rem/1.2 Georgia,"Times New Roman",serif; }
+.route-card h2::before { content:""; width:.58rem; height:.58rem; flex:0 0 auto; border-radius:50%; background:var(--route-color,var(--red)); }
+.route-card p { color:var(--muted); font:400 .83rem/1.45 Georgia,"Times New Roman",serif; }
+#secondary-controls[open] > .options-panel { left:auto; right:0; transform:none; gap:.1rem; min-width:13rem; padding:.45rem; border-radius:8px; box-shadow:0 10px 30px #292a261c; }
+#controls .exports[open] { background:#eee9de; border-radius:5px; }
+#controls .exports a { padding:.5rem .7rem; font-size:.82rem; text-decoration:none; }
+#controls .exports a:hover { background:#e8e2d6; }
+@media (max-width:700px) {
+  #controls { left:.55rem; right:.55rem; bottom:.45rem; transform:none; width:auto; max-width:none; justify-content:flex-start; overflow-x:auto; gap:.12rem; padding:.3rem; }
+  #controls button, #controls summary { min-height:40px; padding:.55rem .65rem; font-size:.76rem; }
+  .route-list { left:0; transform:none; width:min(calc(100vw - 1.1rem),28rem); max-height:55vh; overflow:auto; grid-template-columns:1fr; gap:.55rem; }
+  #secondary-controls[open] > .options-panel { right:0; left:auto; max-width:calc(100vw - 1rem); }
+  .institution { font-size:33px; }
+}

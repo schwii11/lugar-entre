@@ -46,9 +46,9 @@
     filter.append(transfer);
     defs.append(filter);
   }
-  duotone('azul-archivo',['0.005','0.035','0.12'],['0.74','0.84','0.97']);
-  duotone('azul-documento',['0.13','0.19','0.30'],['0.93','0.96','0.99']);
-  duotone('azul-objeto',['0.04','0.11','0.24'],['0.82','0.88','0.96']);
+  duotone('azul-archivo',['0.12','0.11','0.09'],['0.91','0.88','0.81']);
+  duotone('azul-documento',['0.22','0.20','0.16'],['0.97','0.95','0.90']);
+  duotone('azul-objeto',['0.13','0.17','0.13'],['0.86','0.85','0.75']);
   const world=svgEl('g',{class:'world'});
   const wires=svgEl('g',{'aria-hidden':true});
   const thread=svgEl('path',{class:'thread',pathLength:1});
@@ -72,24 +72,17 @@
   main.append(preview);
   const label=(text,x,y,cls)=>legend.append(svgEl('text',{x,y,class:cls},text));
   const rule=(x1,y1,x2,y2,cls='map-rule')=>legend.append(svgEl('line',{x1,y1,x2,y2,class:cls}));
-  label('LATITUD SUR 2026  /  ARCHIVO EN TRÁNSITO',82,72,'plate accent');
+  label('LATITUD SUR 2026  /  ARCHIVO EN TRÁNSITO',86,72,'plate accent');
   label('Lugar',76,190,'mast');
   label('entre',472,190,'mast mast-between');
   rule(438,153,464,153,'mast-gap');
   label('Del hormigón al neón',86,235,'subtitle');
-  rule(82,278,5918,278,'header-rule');
-  label('MUSEO DE LA SOLIDARIDAD  ×  INSTITUTO TORCUATO DI TELLA',86,322,'plate institution-line');
-  label('ENCUENTRO HIPOTÉTICO  ·  EDIFICIO DEFENSA DE LA RAZA',86,360,'plate project-label');
-  label('ÁREA DE CADA IMAGEN = NÚMERO DE VÍNCULOS',86,398,'plate accent');
-  rule(77,1887,5923,1887);
-  categories.forEach((category,index)=>{
-    const x=78+index*1950;
-    const sample=svgEl('line',{x1:x,x2:x+86,y1:1920,y2:1920,class:'category-sample','data-category':category.id,'stroke-width':3,'stroke-linecap':'round'});
-    legend.append(sample);
-    const categoryLabel=label(category.name.toUpperCase(),x+112,1928,'plate category-name');
-    categoryLabel.setAttribute('data-category',category.id);
-    label(category.definition,x,1965,'plate category-definition');
-  });
+  rule(82,278,2100,278,'header-rule');
+  label('Museo de la Solidaridad',86,326,'institution');
+  label('Instituto Torcuato Di Tella',86,376,'institution');
+  label('ENCUENTRO HIPOTÉTICO',86,426,'plate project-label');
+  label('EDIFICIO DEFENSA DE LA RAZA',86,461,'plate accent');
+  label('ÁREA DE CADA IMAGEN = NÚMERO DE VÍNCULOS',86,500,'plate accent');
   const activeEdges=new Map(), elements=new Map();
   const types={documental:'Vínculo documentado',curatorial:'Lectura del grupo',proyecto:'Vínculo con la propuesta'};
   for(const [key,edges] of map.bundles){
