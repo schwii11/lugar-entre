@@ -200,7 +200,8 @@
   }
   function setView(values){
     moving=values;
-    svg.setAttribute('viewBox',values.join(' '));
+    const scale=map.width/values[2];
+    world.style.transform=`matrix(${scale},0,0,${scale},${-values[0]*scale},${-values[1]*scale})`;
   }
   function camera(target,token){
     if(token!==generation)return Promise.resolve(false);
@@ -248,15 +249,10 @@
     controls.classList.add('idle');
   }
   function mark(id,destination){
-    world.classList.toggle('focused',Boolean(id));
     const near=map.nodes.get(id)?.neighbors;
     for(const [key,el] of elements){
       el.classList.toggle('active',key===id);
       el.classList.toggle('pending',key===destination);
-      el.classList.toggle('adjacent',Boolean(near?.has(key)));
-    }
-    for(const [key,el] of activeEdges){
-      el.classList.toggle('near',Boolean(id&&key.split('|').includes(id)));
     }
     if(!destination)thread.removeAttribute('d');
   }

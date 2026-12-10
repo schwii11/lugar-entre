@@ -14,6 +14,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 body { color: var(--ink); background: var(--paper); }
 main, #surface { position: fixed; inset: 0; }
 #surface > svg { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; }
+#surface > svg .world { transform-box: view-box; transform-origin: 0 0; }
 button, a { color: inherit; }
 button { font: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
@@ -38,10 +39,8 @@ svg text { fill: var(--ink); }
 .edge[data-category="puertas-adentro"] { stroke-dasharray: 3 5; }
 .edge[data-category="despues-del-corte"] { stroke-dasharray: 10 5; }
 .edge.on { stroke: var(--red) !important; stroke-width: 3.2; opacity: .96; animation: thread .8s ease-out; }
-.edge.near { opacity: .82; }
 @keyframes thread { from { opacity: .15; stroke-width: 1; } }
-.node { cursor: pointer; outline: none; opacity: 1; transition: opacity .35s; }
-.world.focused .node:not(.active):not(.adjacent) { opacity: .64; }
+.node { cursor: pointer; outline: none; opacity: 1; }
 .node rect.hit-area { fill: transparent; stroke: none; }
 .node .photo-shadow, .node .photo-mat { display: none; }
 .node .archive-image { filter: none; }
@@ -56,8 +55,6 @@ svg text { fill: var(--ink); }
 .node[data-node="E46"] .hit-area { fill: #c5283510; stroke: var(--red); stroke-width: 9; }
 .node[data-node="E46"] .year { fill: var(--red); font-weight: 700; }
 .node.inspected .year { fill: var(--red); }
-.relation-bundle .edge { transition: opacity .22s, stroke-width .22s; }
-.relation-bundle.near .edge { opacity: .83; }
 .world.inspecting .relation-bundle:not(.related) .edge { opacity: .19; }
 .world.inspecting .relation-bundle.related .edge { stroke: var(--red) !important; stroke-width: 3.4; opacity: .98; }
 .world.inspecting .node:not(.related):not(.inspected) { opacity: .56; }
