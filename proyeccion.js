@@ -195,6 +195,7 @@
   const reduced={get matches(){return systemReduceMotion.matches&&!motionRequested;}};
   let state='overview', installation=false, selected=null, generation=0, idleTimer=0, controlsTimer=0;
   let contextTimer=0;
+  let cameraAnimation=null,cameraSequence=0;
   let moving=[...view], drag=null, dragMoved=false;
   const contextNote=html('p',null,'context-note');
   contextNote.hidden=true;
@@ -209,6 +210,7 @@
     generation++;
     clearTimeout(idleTimer);
     clearTimeout(contextTimer);
+    cancelCamera();
     clock.cancel();
     contextNote.hidden=true;
     return generation;
@@ -218,20 +220,51 @@
     const scale=map.width/values[2];
     world.style.transform=`matrix(${scale},0,0,${scale},${-values[0]*scale},${-values[1]*scale})`;
   }
-  function camera(target,token){
+  function cancelCamera(){
+    cameraSequence++;
+    if(!cameraAnimation)return;
+    const transform=getComputedStyle(world).transform;
+    if(transform&&transform!=='none'){
+      const matrix=new DOMMatrix(transform);
+      const scale=matrix.a;
+      if(Number.isFinite(scale)&&scale>0){
+        moving=[-matrix.e/scale,-matrix.f/scale,map.width/scale,map.height/scale];
+        world.style.transform=transform;
+      }
+    }
+    cameraAnimation.cancel();
+    cameraAnimation=null;
+  }
+  async function camera(target,token){
     if(token!==generation)return Promise.resolve(false);
     if(reduced.matches){setView(target);return wait(1,token);}
     const from=[...moving];
     const distance=Math.hypot(target[0]+target[2]/2-from[0]-from[2]/2,target[1]+target[3]/2-from[1]-from[3]/2);
     const duration=clamp(1150+distance*.55,1150,2400);
-    return clock.run(duration,progress=>{
+    const frames=[];
+    for(let step=0;step<=24;step++){
+      const progress=step/24;
       const ease=progress*progress*progress*(10+progress*(-15+6*progress));
       const width=from[2]+(target[2]-from[2])*ease;
       const height=width/aspect;
       const cx=from[0]+from[2]/2+(target[0]+target[2]/2-from[0]-from[2]/2)*ease;
       const cy=from[1]+from[3]/2+(target[1]+target[3]/2-from[1]-from[3]/2)*ease;
-      setView([cx-width/2,cy-height/2,width,height]);
-    });
+      const x=cx-width/2,y=cy-height/2,scale=map.width/width;
+      frames.push({transform:`matrix(${scale},0,0,${scale},${-x*scale},${-y*scale})`,offset:progress,easing:'linear'});
+    }
+    const sequence=++cameraSequence;
+    const animation=world.animate(frames,{duration,fill:'forwards'});
+    cameraAnimation=animation;
+    try{
+      await animation.finished;
+      if(token!==generation||sequence!==cameraSequence)return false;
+      setView(target);
+      animation.cancel();
+      cameraAnimation=null;
+      return true;
+    }catch{
+      return false;
+    }
   }
   function targetFrame(node){
     const narrow=innerWidth<700;
@@ -535,12 +568,14 @@
   function pause(){
     if(state!=='auto')return;
     clock.pause();
+    cameraAnimation?.pause();
     setState('paused');
     showControls();
   }
   function resume(){
     setState('auto');
     clock.resume();
+    cameraAnimation?.play();
     showControls();
   }
   async function focusFree(id){
