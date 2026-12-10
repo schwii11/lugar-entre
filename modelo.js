@@ -488,7 +488,7 @@ window.proyeccion = {
       "description": "Muestras experimentales de alta visibilidad pública.",
       "source": "https://itdt.edu/historia/",
       "credits": null,
-      "photo": "imagenes/267d07056e4ab6f9.jpg",
+      "photo": "imagenes/experiencias-1968-jardin-miseria.png",
       "pages": [],
       "records": [
         {

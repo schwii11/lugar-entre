@@ -2,7 +2,7 @@
   const map = window.arrangeProjection(window.proyeccion,window.proporciones);
   const imageReview=new Map([
     ['E28',{title:'Ambientes',note:'El archivo asociado requiere confirmar su correspondencia con los ambientes de La Menesunda.'}],
-    ['E31',{title:'Experiencias 1968',note:'El montaje original incluye La familia obrera, visible en E34. Las demás imágenes del montaje se conservan juntas para su consulta.'}],
+    ['E31',{title:'Experiencias 1968',note:'Vista de instalación de Experiencias 1968. El montaje de imágenes del registro queda disponible para consulta; La familia obrera se identifica también en E34.'}],
     ['E33',{title:'Oscar Bony',note:'La familia obrera se muestra en E34, cuya fotografía tiene crédito de colección.'}]
   ]);
   const {categories, route} = window.relacionesLugarEntre;
@@ -664,4 +664,3 @@
     scheduleInstallation();
   }
 })();
-
