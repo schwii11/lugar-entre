@@ -77,8 +77,9 @@ window.proyeccion = {
       "type": "Persona",
       "date": "1971",
       "moment": "Gestación de la utopía solidaria",
-      "description": "Crítico brasileño que articuló la creación del Museo de la Solidaridad.",
+      "description": "Crítico brasileño que articuló la creación del Museo de la Solidaridad. En su casa también se reunían artistas concretos durante los años cincuenta.",
       "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
+      "alternateSource": "https://periodicos.sbu.unicamp.br/ojs/index.php/mod/article/download/8664006/25946#page=3",
       "credits": {
         "label": "Retrato de Mário Pedrosa",
         "url": "https://www1.folha.uol.com.br/ilustrissima/2024/02/livro-ilumina-atuacao-de-mario-pedrosa-em-arte-e-politica.shtml"

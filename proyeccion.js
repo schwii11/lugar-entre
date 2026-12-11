@@ -133,6 +133,15 @@
       if(year(node))group.append(svgEl('text',{x:0,y:28,class:'code-date'},year(node)));
     }
     if(node.photo)group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
+    if(node.photo){
+      const info=svgEl('g',{class:'info-trigger',role:'button',tabindex:0,'aria-label':'Abrir ficha: '+node.name});
+      const ix=node.w/2-10, iy=-node.h/2+10;
+      info.append(svgEl('circle',{cx:ix,cy:iy,r:18}),svgEl('text',{x:ix,y:iy+7},'+'));
+      const open=event=>{event.stopPropagation();event.preventDefault();if(state==='auto')pause();showDetail(node);};
+      info.addEventListener('click',open);
+      info.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){open(event);}});
+      group.append(info);
+    }
     group.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch'&&state!=='auto')inspect(node.id);});
     group.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch'&&inspected===node.id)inspect(null);});
     group.addEventListener('focus',()=>{inspect(node.id);});
@@ -292,7 +301,11 @@
     return el;
   }
   function showDetail(node,nextId,chosenLink){
+    const close=button('×',()=>{detail.hidden=true;});
+    close.className='detail-close';
+    close.setAttribute('aria-label','Cerrar ficha');
     detail.replaceChildren(
+      close,
       html('p',node.zone==='proyecto'?'Propuesta del grupo · Encuentro hipotético':node.moment,'eyebrow'),
       html('h1',node.name),
       html('p',[letterCode(node.id),node.date,node.institution,node.neighbors.size+' conexiones'].filter(Boolean).join(' · '),'muted')
@@ -454,7 +467,11 @@
         const upcoming=map.nodes.get(next||jump);
         warm(node.pages[1]);
         warm(upcoming?.photo);
-        showDetail(node,next||jump,choice?.edge);
+        if(next&&choice?.edge){
+          const categoriesInLink=categoryNames(choice.edge).join(' × ');
+          const reason=choice.edge.note?.trim();
+          showContext([categoriesInLink,reason].filter(Boolean).join(' · ')||'La red continúa hacia '+map.nodes.get(next).name);
+        }else showContext('La red se abre · Museo de la Solidaridad ↔ Di Tella ↔ encuentro hipotético');
         if(next&&!failedImages.has(next)){
           setPhase('activacion');
           flight=activate(node,choice);
@@ -522,6 +539,7 @@
   }
   function resume(){
     setState('auto');
+    detail.hidden=true;
     clock.resume();
     showControls();
   }
@@ -531,10 +549,7 @@
     detail.hidden=true;
     setState('free');
     mark(id);
-    if(await camera(targetFrame(map.nodes.get(id)),token)){
-      showDetail(map.nodes.get(id));
-      scheduleInstallation();
-    }
+    if(await camera(targetFrame(map.nodes.get(id)),token))scheduleInstallation();
   }
   function scheduleInstallation(){
     clearTimeout(idleTimer);
@@ -575,7 +590,7 @@
       try{await document.documentElement.requestFullscreen();}catch{}
     }
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    begin(selected||planner.seed(),true);
+    begin(selected||'E57',true);
   };
   $('#install').onclick=startInstallation;
   $('#fullscreen').onclick=toggleFullscreen;

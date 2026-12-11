@@ -233,3 +233,24 @@ svg text, button, input, textarea, select, summary { font-family:var(--site-font
 :root { --site-font:"Futura Medium",Futura,Arial,sans-serif; }
 * { font-family:var(--site-font) !important; font-weight:500 !important; font-style:normal !important; }
 svg text { font-family:var(--site-font) !important; font-variant-ligatures:none; }
+
+/* La ficha queda asociada a cada imagen y el recorrido conserva el protagonismo del mapa. */
+#detail {
+  position:fixed; z-index:5; left:50%; right:auto; top:auto; bottom:5.25rem;
+  transform:translateX(-50%); width:min(560px,calc(100vw - 2rem));
+  max-height:min(58vh,540px); overflow:auto; padding:1rem 1.25rem;
+  background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--route-vista);
+  box-shadow:0 12px 36px #292a2630;
+}
+#detail .detail-close {
+  position:sticky; top:0; float:right; width:2rem; height:2rem; margin:-.3rem -.5rem .1rem .5rem;
+  border:0; border-radius:50%; background:var(--paper); color:var(--ink); font:500 1.3rem/1 var(--site-font); cursor:pointer;
+}
+.info-trigger { cursor:pointer; }
+.info-trigger circle { fill:var(--paper); stroke:var(--route-vista); stroke-width:2.5; }
+.info-trigger text { fill:var(--route-vista); font:500 24px var(--site-font); text-anchor:middle; pointer-events:none; }
+.edge[data-category="entre-manos"], .edge[data-category="a-la-vista"], .edge[data-category="puertas-adentro"] { stroke-dasharray:none !important; }
+.thread[data-kind="curatorial"], .thread[data-kind="proyecto"] { stroke-dasharray:1; }
+@media (max-width:700px) {
+  #detail { left:.55rem; right:.55rem; bottom:4.2rem; transform:none; width:auto; max-height:45vh; padding:.8rem .9rem; }
+}
