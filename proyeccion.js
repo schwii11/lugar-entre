@@ -9,6 +9,8 @@
   const categoryById = new Map(categories.map(category => [category.id, category]));
   const categoryIds = edge => edge?.categoryIds?.length ? edge.categoryIds : (edge?.categoryId ? [edge.categoryId] : []);
   const categoryNames = edge => categoryIds(edge).map(id=>categoryById.get(id)?.name).filter(Boolean);
+  const featuredImage = node => Boolean(node.photo&&/^(documento|hecho|evento)$/i.test(node.type||''));
+  const mediaKind = node => /^documento$/i.test(node.type||'')?'CARTA':/^(hecho|evento)$/i.test(node.type||'')?'EVENTO':'CONTEXTO';
   const failedImages=new Set();
   const $ = selector=>document.querySelector(selector);
   const ns='http://www.w3.org/2000/svg';
@@ -115,7 +117,7 @@
     if(review&&node.id!=='E31'){
       group.append(svgEl('text',{x:-node.w/2,y:0,class:'reviewed-name'},review.title));
       group.append(svgEl('text',{x:0,y:28,class:'code-date'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
-    }else if(node.photo){
+    }else if(featuredImage(node)){
       group.append(svgEl('rect',{x:box.x-6,y:box.y-6,width:box.width+18,height:box.height+18,class:'photo-shadow','aria-hidden':'true'}));
       group.append(svgEl('rect',{x:box.x-9,y:box.y-9,width:box.width+18,height:box.height+18,class:'photo-mat','aria-hidden':'true'}));
       const image=svgEl('image',{...box,href:node.photo,preserveAspectRatio:'xMidYMid meet',class:'archive-image','aria-hidden':'true'});
@@ -132,8 +134,9 @@
       group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
       if(year(node))group.append(svgEl('text',{x:0,y:28,class:'code-date'},year(node)));
     }
-    if(node.photo)group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
-    if(node.photo){
+    if(featuredImage(node)){
+      group.append(svgEl('text',{x:box.x,y:box.y-17,class:'media-tag'},mediaKind(node)));
+      group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
       const info=svgEl('g',{class:'info-trigger',role:'button',tabindex:0,'aria-label':'Abrir ficha: '+node.name});
       const ix=node.w/2-10, iy=-node.h/2+10;
       info.append(svgEl('circle',{cx:ix,cy:iy,r:18}),svgEl('text',{x:ix,y:iy+7},'+'));
@@ -306,7 +309,7 @@
     close.setAttribute('aria-label','Cerrar ficha');
     detail.replaceChildren(
       close,
-      html('p',node.zone==='proyecto'?'Propuesta del grupo · Encuentro hipotético':node.moment,'eyebrow'),
+      html('p',mediaKind(node)+' · '+(node.zone==='proyecto'?'Propuesta del grupo · Encuentro hipotético':node.moment),'eyebrow'),
       html('h1',node.name),
       html('p',[letterCode(node.id),node.date,node.institution,node.neighbors.size+' conexiones'].filter(Boolean).join(' · '),'muted')
     );
@@ -549,7 +552,10 @@
     detail.hidden=true;
     setState('free');
     mark(id);
-    if(await camera(targetFrame(map.nodes.get(id)),token))scheduleInstallation();
+    if(await camera(targetFrame(map.nodes.get(id)),token)){
+      if(!featuredImage(map.nodes.get(id)))showDetail(map.nodes.get(id));
+      scheduleInstallation();
+    }
   }
   function scheduleInstallation(){
     clearTimeout(idleTimer);

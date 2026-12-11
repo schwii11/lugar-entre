@@ -249,6 +249,7 @@ svg text { font-family:var(--site-font) !important; font-variant-ligatures:none;
 .info-trigger { cursor:pointer; }
 .info-trigger circle { fill:var(--paper); stroke:var(--route-vista); stroke-width:2.5; }
 .info-trigger text { fill:var(--route-vista); font:500 24px var(--site-font); text-anchor:middle; pointer-events:none; }
+.media-tag { fill:var(--route-vista); font:500 13px var(--site-font); letter-spacing:.14em; }
 .edge[data-category="entre-manos"], .edge[data-category="a-la-vista"], .edge[data-category="puertas-adentro"] { stroke-dasharray:none !important; }
 .thread[data-kind="curatorial"], .thread[data-kind="proyecto"] { stroke-dasharray:1; }
 @media (max-width:700px) {

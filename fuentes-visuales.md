@@ -33,3 +33,5 @@ Curaduría de 60 registros: 22 cartas originales completas, 20 escenas del mapa 
 Las 22 cartas conservan sus páginas originales completas en los registros E56–E77. Las imágenes principales del tablero no se repiten. El tamaño de cada pieza sigue seis rangos según su número real de conexiones y cada imagen conserva su relación de aspecto original. Las visualizaciones del grupo se mantienen en los rangos menores para evitar ampliarlas más allá de su resolución disponible.
 
 La revisión local encontró los 60 archivos y 60 imágenes principales distintas. Las piezas con menos resolución son los renders del grupo E37, E40, E42, E43 y E44 (265–480 px) y el afiche del IAL E52 (304 × 450 px). Se mantienen pequeños en la vista general; no se interpolaron ni se sustituyeron por imágenes sin procedencia verificable.
+
+En el recorrido visual, las imágenes principales se reservan para cartas y eventos con registro directo. Retratos, obras aisladas y espacios quedan como información contextual de la red; no se muestran como si fueran cartas o eventos.
