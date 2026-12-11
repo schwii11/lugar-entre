@@ -261,7 +261,7 @@ window.proyeccion = {
           "moment": "Materialización de la solidaridad",
           "description": "Apertura de la colección al público en mayo de 1972.",
           "source": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0869.pdf#page=1",
-          "image": "imagenes/inauguracion-mssa-la-nacion-1972-p1.jpg"
+          "image": null
         }
       ],
       "isCatalog": true
@@ -333,10 +333,10 @@ window.proyeccion = {
       "description": "Propósito de acercar el arte más allá de los públicos de élite.",
       "source": "https://www.mssa.cl/wp-content/uploads/2017/07/Museo20de20la20Solidaridad20Chile201971-1973.pdf",
       "credits": {
-        "label": "Vista contemporánea de una sala de colección del MSSA. Se propone para hablar de acceso público; no es una fotografía histórica de 1971.",
-        "url": "https://www.mssa.cl/exposicion/"
+        "label": "Registro de la inauguración del Museo de la Solidaridad, 1972; imagen vinculada al acceso público",
+        "url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0869.pdf#page=1"
       },
-      "photo": "imagenes/mssa-sala-coleccion.jpg",
+      "photo": "imagenes/inauguracion-mssa-la-nacion-1972-p1.jpg",
       "pages": [],
       "records": [
         {
@@ -344,8 +344,8 @@ window.proyeccion = {
           "state": "Promovido",
           "moment": "Gestación de la utopía solidaria",
           "description": "Propósito de acercar el arte más allá de los públicos de élite.",
-          "source": "https://www.mssa.cl/exposicion/",
-          "image": "imagenes/mssa-sala-coleccion.jpg"
+          "source": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0869.pdf#page=1",
+          "image": "imagenes/inauguracion-mssa-la-nacion-1972-p1.jpg"
         }
       ],
       "isCatalog": true
@@ -595,10 +595,10 @@ window.proyeccion = {
       "description": "Área propuesta para resguardar y exhibir la colección solidaria.",
       "source": "Fuente interna: propuesta del grupo",
       "credits": {
-        "label": "Visualización del proyecto realizada por el grupo para la propuesta hipotética Lugar entre, 2026.",
-        "url": null
+        "label": "Reapertura del MSSA, 1991 · referencia de archivo para el espacio de encuentro",
+        "url": "https://www.e-revistes.uji.es/index.php/diferents/article/download/6162/6746"
       },
-      "photo": "imagenes/fba28a54ab9e3f35.jpg",
+      "photo": "imagenes/mssa-reapertura-1991-archivo-p22.jpg",
       "pages": [],
       "records": [
         {
@@ -606,8 +606,8 @@ window.proyeccion = {
           "state": "Proyectada",
           "moment": "Encuentro de ambas utopías",
           "description": "Área propuesta para resguardar y exhibir la colección solidaria.",
-          "source": "Fuente interna: propuesta del grupo",
-          "image": "imagenes/fba28a54ab9e3f35.jpg"
+          "source": "https://www.e-revistes.uji.es/index.php/diferents/article/download/6162/6746",
+          "image": "imagenes/mssa-reapertura-1991-archivo-p22.jpg"
         }
       ],
       "isCatalog": true
@@ -704,10 +704,10 @@ window.proyeccion = {
       "description": "Convivencia hipotética entre solidaridad y experimentación.",
       "source": "Fuente interna: propuesta del grupo",
       "credits": {
-        "label": "Visualización del proyecto realizada por el grupo para la propuesta hipotética Lugar entre, 2026.",
-        "url": null
+        "label": "Afiche del Premio Di Tella, 1964 · referencia del encuentro entre arte y experimentación",
+        "url": "https://itdt.edu/0centro-de-artes-visuales/"
       },
-      "photo": "imagenes/efac45c9305bb986.jpg",
+      "photo": "imagenes/premio-di-tella-afiche-1964.jpg",
       "pages": [],
       "records": [
         {
@@ -715,8 +715,8 @@ window.proyeccion = {
           "state": "Proyectado",
           "moment": "Encuentro de ambas utopías",
           "description": "Convivencia hipotética entre solidaridad y experimentación.",
-          "source": "Fuente interna: propuesta del grupo",
-          "image": "imagenes/efac45c9305bb986.jpg"
+          "source": "https://itdt.edu/0centro-de-artes-visuales/",
+          "image": "imagenes/premio-di-tella-afiche-1964.jpg"
         }
       ],
       "isCatalog": true

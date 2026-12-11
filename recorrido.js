@@ -2,7 +2,7 @@
   const timing = {
     activate: 700, travelMin: 900, travelMax: 1700,
     photo: [1550, 2500], history: [2000, 3150], document: [2600, 4200],
-    overview: 2850, idle: 25000, stopsBeforeOverview: 3
+    overview: 2850, fullNetwork: 6000, idle: 25000, stopsBeforeOverview: 3
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const year = node => Number(node.date?.match(/\d{4}/)?.[0] || 0);

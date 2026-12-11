@@ -236,12 +236,14 @@ svg text { font-family:var(--site-font) !important; font-variant-ligatures:none;
 
 /* La ficha queda asociada a cada imagen y el recorrido conserva el protagonismo del mapa. */
 #detail {
-  position:fixed; z-index:5; left:50%; right:auto; top:auto; bottom:5.25rem;
-  transform:translateX(-50%); width:min(560px,calc(100vw - 2rem));
-  max-height:min(58vh,540px); overflow:auto; padding:1rem 1.25rem;
+  position:fixed; z-index:5; left:0; right:auto; top:0; bottom:auto; transform:none;
+  width:min(420px,calc(100vw - 2rem)); max-height:min(70vh,620px); overflow:auto; padding:1rem 1.1rem;
   background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--route-vista);
   box-shadow:0 12px 36px #292a2630;
 }
+#detail[data-side="right"]::before, #detail[data-side="left"]::before { content:""; position:absolute; top:50%; width:0; height:0; border-top:10px solid transparent; border-bottom:10px solid transparent; }
+#detail[data-side="right"]::before { left:-10px; border-right:10px solid var(--paper); }
+#detail[data-side="left"]::before { right:-10px; border-left:10px solid var(--paper); }
 #detail .detail-close {
   position:sticky; top:0; float:right; width:2rem; height:2rem; margin:-.3rem -.5rem .1rem .5rem;
   border:0; border-radius:50%; background:var(--paper); color:var(--ink); font:500 1.3rem/1 var(--site-font); cursor:pointer;
@@ -253,8 +255,11 @@ svg text { font-family:var(--site-font) !important; font-variant-ligatures:none;
 .related-media .archive-image { opacity:.72; }
 .related-media .media-tag { fill:var(--muted); font-size:11px; }
 .related-media:hover .archive-image, .related-media:focus .archive-image, .related-media.related .archive-image, .related-media.inspected .archive-image { opacity:1; }
+.world.building .relation-bundle:not(.revealed) .edge { opacity:.025 !important; }
+.relation-bundle.revealed .edge { opacity:.72; transition:opacity .45s ease; }
+.world.building .relation-bundle.revealed .edge { opacity:.72 !important; }
 .edge[data-category="entre-manos"], .edge[data-category="a-la-vista"], .edge[data-category="puertas-adentro"] { stroke-dasharray:none !important; }
 .thread[data-kind="curatorial"], .thread[data-kind="proyecto"] { stroke-dasharray:1; }
 @media (max-width:700px) {
-  #detail { left:.55rem; right:.55rem; bottom:4.2rem; transform:none; width:auto; max-height:45vh; padding:.8rem .9rem; }
+  #detail { left:.55rem; right:auto; bottom:auto; transform:none; width:calc(100vw - 1.1rem); max-height:48vh; padding:.8rem .9rem; }
 }
