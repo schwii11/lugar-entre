@@ -34,4 +34,4 @@ Las 22 cartas conservan sus páginas originales completas en los registros E56�
 
 La revisión local encontró los 60 archivos y 60 imágenes principales distintas. Las piezas con menos resolución son los renders del grupo E37, E40, E42, E43 y E44 (265–480 px) y el afiche del IAL E52 (304 × 450 px). Se mantienen pequeños en la vista general; no se interpolaron ni se sustituyeron por imágenes sin procedencia verificable.
 
-En el recorrido visual, las imágenes principales se reservan para cartas y eventos con registro directo. Retratos, obras aisladas y espacios quedan como información contextual de la red; no se muestran como si fueran cartas o eventos.
+El recorrido conserva las 60 imágenes del catálogo. Cartas y eventos llevan la jerarquía visual principal; artistas, obras y espacios relacionados permanecen visibles como contexto, con una etiqueta que identifica su papel en la red.

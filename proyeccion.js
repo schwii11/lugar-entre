@@ -9,8 +9,18 @@
   const categoryById = new Map(categories.map(category => [category.id, category]));
   const categoryIds = edge => edge?.categoryIds?.length ? edge.categoryIds : (edge?.categoryId ? [edge.categoryId] : []);
   const categoryNames = edge => categoryIds(edge).map(id=>categoryById.get(id)?.name).filter(Boolean);
-  const featuredImage = node => Boolean(node.photo&&/^(documento|hecho|evento)$/i.test(node.type||''));
-  const mediaKind = node => /^documento$/i.test(node.type||'')?'CARTA':/^(hecho|evento)$/i.test(node.type||'')?'EVENTO':'CONTEXTO';
+  const featuredImage = node => /^(documento|hecho|evento)$/i.test((node.type||'').trim())||/^DT-/.test(node.id);
+  const mediaKind = node => {
+    const type=(node.type||'').trim().toLowerCase();
+    if(type==='documento'||/carta|correspondencia/i.test(node.name||''))return 'CARTA';
+    if(type==='hecho'||type==='evento'||/^DT-/.test(node.id))return 'EVENTO';
+    if(node.zone==='proyecto')return 'PROPUESTA';
+    if(type==='persona')return 'PARTICIPANTE';
+    if(type==='espacio')return 'LUGAR';
+    if(type==='cosa')return 'OBRA / APOYO';
+    if(type==='idea')return 'EJE';
+    return 'VÍNCULO';
+  };
   const failedImages=new Set();
   const $ = selector=>document.querySelector(selector);
   const ns='http://www.w3.org/2000/svg';
@@ -38,7 +48,7 @@
   }
   routeList.append(
     html('p',`${connectionTotal} conexiones únicas en total`,'route-total'),
-    html('p','Los vínculos compartidos pueden aparecer en más de un camino; el total los cuenta una sola vez.','route-note')
+    html('p','Las cartas y los eventos guían el recorrido; participantes, obras y espacios aparecen como referencias vinculadas. Cada conexión se cuenta una sola vez.','route-note')
   );
   for(const category of categories){
     const card=html('article',null,'route-card');
@@ -111,13 +121,13 @@
   let inspected=null;
   for(const node of [...map.nodes.values()].sort((a,b)=>(a.area||0)-(b.area||0))){
     const review=imageReview.get(node.id);
-    const group=svgEl('g',{class:'node'+(node.photo&&(!review||node.id==='E31')?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+node.neighbors.size+' conexiones','data-type':node.type});
+    const group=svgEl('g',{class:'node '+(featuredImage(node)?'focus-media':'related-media')+(node.photo?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+mediaKind(node)+' · '+node.neighbors.size+' conexiones','data-type':node.type});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
     group.append(svgEl('rect',{...box,class:'hit-area'}));
-    if(review&&node.id!=='E31'){
+    if(review&&node.id!=='E31'&&!node.photo){
       group.append(svgEl('text',{x:-node.w/2,y:0,class:'reviewed-name'},review.title));
       group.append(svgEl('text',{x:0,y:28,class:'code-date'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
-    }else if(featuredImage(node)){
+    }else if(node.photo){
       group.append(svgEl('rect',{x:box.x-6,y:box.y-6,width:box.width+18,height:box.height+18,class:'photo-shadow','aria-hidden':'true'}));
       group.append(svgEl('rect',{x:box.x-9,y:box.y-9,width:box.width+18,height:box.height+18,class:'photo-mat','aria-hidden':'true'}));
       const image=svgEl('image',{...box,href:node.photo,preserveAspectRatio:'xMidYMid meet',class:'archive-image','aria-hidden':'true'});
@@ -134,7 +144,7 @@
       group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
       if(year(node))group.append(svgEl('text',{x:0,y:28,class:'code-date'},year(node)));
     }
-    if(featuredImage(node)){
+    if(node.photo){
       group.append(svgEl('text',{x:box.x,y:box.y-17,class:'media-tag'},mediaKind(node)));
       group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
       const info=svgEl('g',{class:'info-trigger',role:'button',tabindex:0,'aria-label':'Abrir ficha: '+node.name});
