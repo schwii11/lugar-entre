@@ -1199,6 +1199,12 @@ window.proyeccion = {
       "description": "Relaciona Brasil, exilio, MoMA y artistas internacionales.",
       "source": "https://archivo.mssa.cl/Detail/objects/3223",
       "credits": null,
+      "relatedImage": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/f/f0/O_Bicho_Linear_-_Lygia_Clark.jpg",
+        "alt": "Bicho Linear, escultura articulada de Lygia Clark, 1960.",
+        "caption": "Bicho Linear, Lygia Clark, 1960. Referencia a la experimentación participativa de esta red; la obra no forma parte de la carta.",
+        "source": "https://commons.wikimedia.org/wiki/File:O_Bicho_Linear_-_Lygia_Clark.jpg"
+      },
       "photo": "imagenes/5548621cd47005c8.jpg",
       "pages": [
         "imagenes/5548621cd47005c8.jpg",

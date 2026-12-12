@@ -244,7 +244,7 @@
     if(reduced.matches){setView(target);return wait(1,token);}
     const from=[...moving];
     const distance=Math.hypot(target[0]+target[2]/2-from[0]-from[2]/2,target[1]+target[3]/2-from[1]-from[3]/2);
-    const duration=clamp(1150+distance*.55,1150,2400);
+    const duration=clamp(timing.cameraBase+distance*timing.cameraDistanceFactor,timing.cameraMin,timing.cameraMax);
     return clock.run(duration,progress=>{
       const ease=progress*progress*progress*(10+progress*(-15+6*progress));
       const width=from[2]+(target[2]-from[2])*ease;
@@ -363,6 +363,24 @@
       html('p',[letterCode(node.id),node.date,node.institution,node.neighbors.size+' conexiones'].filter(Boolean).join(' · '),'muted')
     );
     if(node.description)detail.append(html('p',node.description));
+    if(node.id==='E05'){
+      const homePhoto=external('Ver foto de Pedrosa con artistas en su casa, c. 1953',node.alternateSource);
+      if(homePhoto)detail.append(homePhoto);
+    }
+    if(node.relatedImage){
+      const figure=html('figure',null,'related-artwork');
+      const image=html('img');
+      image.src=node.relatedImage.src;
+      image.alt=node.relatedImage.alt;
+      image.loading='lazy';
+      image.decoding='async';
+      figure.append(image,html('figcaption',node.relatedImage.caption,'muted'));
+      const credit=html('p',null,'artwork-credit');
+      const source=external('Ver imagen, autoría y licencia CC BY-SA 4.0',node.relatedImage.source);
+      if(source)credit.append(source);
+      figure.append(credit);
+      detail.append(figure);
+    }
     const review=imageReview.get(node.id);
     if(review){
       detail.append(html('p',review.note,'muted'));
@@ -442,7 +460,7 @@
       });
       detail.append(pageList);
     }
-    const sources=[external('Fuente documental',node.source),external('Registro complementario',node.alternateSource),external('Fuente de la imagen',node.credits?.url)].filter(Boolean);
+    const sources=[external('Fuente documental',node.source),external('Registro complementario',node.id==='E05'?null:node.alternateSource),external('Fuente de la imagen',node.credits?.url)].filter(Boolean);
     if(sources.length){
       const source=html('p',null,'direct-source');
       source.append(sources[0]);
