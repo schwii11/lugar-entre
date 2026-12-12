@@ -1,9 +1,9 @@
 (() => {
   const timing = {
-    activate: 600,
-    photo: [1550, 2500], history: [2000, 3150], document: [2600, 4200],
-    cameraMin: 900, cameraMax: 1900, cameraBase: 900, cameraDistanceFactor: .45,
-    overview: 2400, fullNetwork: 6000, idle: 25000, stopsBeforeOverview: 3
+    activate: 440,
+    photo: [1050, 1750], history: [1350, 2250], document: [1750, 2850],
+    cameraMin: 620, cameraMax: 1250, cameraBase: 620, cameraDistanceFactor: .29,
+    overview: 1350, fullNetwork: 3200, idle: 25000, stopsBeforeOverview: 3
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const year = node => Number(node.date?.match(/\d{4}/)?.[0] || 0);

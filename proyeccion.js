@@ -62,7 +62,9 @@
   const view=[0,0,map.width,map.height];
   const aspect=map.width/map.height;
   const svg=svgEl('svg',{viewBox:view.join(' '),preserveAspectRatio:'xMidYMid meet',role:'group','aria-label':'Cartografía de Lugar entre'});
-  const world=svgEl('g',{class:'world'});
+  // La cartografía empieza limpia: los vínculos se dibujan durante el diálogo
+  // y la red completa solo se revela al cerrar el ciclo del recorrido.
+  const world=svgEl('g',{class:'world building'});
   const wires=svgEl('g',{'aria-hidden':true});
   const thread=svgEl('path',{class:'thread',pathLength:1});
   const threadLayer=svgEl('g',{'aria-hidden':true});
@@ -124,7 +126,7 @@
     const bundles=[...activeEdges.values()];
     for(let index=0;index<bundles.length;index++){
       bundles[index].classList.add('revealed');
-      if(index%7===0&&!await wait(85,token))return false;
+      if(index%10===0&&!await wait(24,token))return false;
     }
     world.classList.remove('building');
     return true;

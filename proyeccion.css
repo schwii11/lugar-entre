@@ -238,7 +238,7 @@ svg text { font-family:var(--site-font) !important; font-variant-ligatures:none;
 .node .archive-image { opacity:1; transform-origin:center; backface-visibility:hidden; transition:transform .28s ease,opacity .18s ease; }
 .node.flipped .archive-image { transform:perspective(1000px) rotateY(88deg); opacity:0; }
 .node.flipped .hit-area { stroke:none !important; }
-.world.building .relation-bundle:not(.revealed) .edge { opacity:.025 !important; }
+.world.building .relation-bundle:not(.revealed) .edge { opacity:0 !important; }
 .relation-bundle.revealed .edge { opacity:.72; transition:opacity .45s ease; }
 .world.building .relation-bundle.revealed .edge { opacity:.72 !important; }
 .edge[data-category="entre-manos"] { stroke-dasharray:none !important; }
