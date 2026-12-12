@@ -62,7 +62,7 @@
   const view=[0,0,map.width,map.height];
   const aspect=map.width/map.height;
   const svg=svgEl('svg',{viewBox:view.join(' '),preserveAspectRatio:'xMidYMid meet',role:'group','aria-label':'Cartografía de Lugar entre'});
-  const world=svgEl('g',{class:'world building'});
+  const world=svgEl('g',{class:'world'});
   const wires=svgEl('g',{'aria-hidden':true});
   const thread=svgEl('path',{class:'thread',pathLength:1});
   const threadLayer=svgEl('g',{'aria-hidden':true});
@@ -76,9 +76,6 @@
   world.append(wires,threadLayer,legend,pieces);
   svg.append(world);
   main.append(svg);
-  const preview=html('output',null,'connection-preview');
-  preview.hidden=true;
-  main.append(preview);
   const label=(text,x,y,cls)=>{const element=svgEl('text',{x,y,class:cls},text);legend.append(element);return element;};
   const rule=(x1,y1,x2,y2,cls='map-rule')=>legend.append(svgEl('line',{x1,y1,x2,y2,class:cls}));
   const titleLugar=label('Lugar',76,190,'mast');
@@ -138,7 +135,7 @@
   let inspected=null;
   for(const node of [...map.nodes.values()].sort((a,b)=>(a.area||0)-(b.area||0))){
     const review=imageReview.get(node.id);
-    const group=svgEl('g',{class:'node '+(featuredImage(node)?'focus-media':'related-media')+(node.photo?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','data-node':node.id,'aria-label':node.name+' · '+mediaKind(node)+' · '+node.neighbors.size+' conexiones','data-type':node.type});
+    const group=svgEl('g',{class:'node '+(featuredImage(node)?'focus-media':'related-media')+(node.photo?'':' missing'),transform:`translate(${node.x} ${node.y}) rotate(${node.angle||0})`,tabindex:0,role:'button','aria-pressed':'false','data-node':node.id,'aria-label':node.name+' · '+mediaKind(node)+' · '+node.neighbors.size+' conexiones','data-type':node.type});
     const box={x:-node.w/2,y:-node.h/2,width:node.w,height:node.h};
     group.append(svgEl('rect',{...box,class:'hit-area'}));
     if(review&&node.id!=='E31'&&!node.photo){
@@ -161,31 +158,18 @@
       group.append(svgEl('text',{x:0,y:5,class:'code'},letterCode(node.id)));
       if(year(node))group.append(svgEl('text',{x:0,y:28,class:'code-date'},year(node)));
     }
-    if(node.photo){
-      group.append(svgEl('text',{x:box.x,y:box.y-17,class:'media-tag'},mediaKind(node)));
-      group.append(svgEl('text',{x:-node.w/2,y:node.h/2+25,class:'year'},[letterCode(node.id),year(node)].filter(Boolean).join(' · ')));
-      const info=svgEl('g',{class:'info-trigger',role:'button',tabindex:0,'aria-label':'Abrir ficha: '+node.name});
-      const ix=node.w/2-10, iy=-node.h/2+10;
-      info.append(svgEl('circle',{cx:ix,cy:iy,r:18}),svgEl('text',{x:ix,y:iy+7},'+'));
-      const open=event=>{event.stopPropagation();event.preventDefault();if(state==='auto')pause();showDetail(node);};
-      info.addEventListener('click',open);
-      info.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){open(event);}});
-      group.append(info);
-    }
     group.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch'&&state!=='auto')inspect(node.id);});
     group.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch'&&inspected===node.id)inspect(null);});
     group.addEventListener('focus',()=>{inspect(node.id);});
     group.addEventListener('blur',()=>{if(inspected===node.id)inspect(null);});
     group.addEventListener('click',()=>{
       if(dragMoved)return;
-      inspect(null);
-      if(state==='free')void focusFree(node.id); else begin(node.id);
+      toggleNodeCard(node);
     });
     group.addEventListener('keydown',event=>{
       if(event.key!=='Enter'&&event.key!==' ')return;
       event.preventDefault();
-      inspect(null);
-      if(state==='free')void focusFree(node.id); else begin(node.id);
+      toggleNodeCard(node);
     });
     pieces.append(group);
     elements.set(node.id,group);
@@ -199,16 +183,10 @@
       element.classList.toggle('inspected',key===id);
       element.classList.toggle('related',Boolean(peers?.has(key)));
     }
-    const names=new Set();
     for(const [key,element] of activeEdges){
       const related=Boolean(node&&key.split('|').includes(id));
       element.classList.toggle('related',related);
-      if(related)for(const edge of map.bundles.get(key)){
-        for(const name of categoryNames(edge))names.add(name);
-      }
     }
-    preview.hidden=!node;
-    preview.textContent=node?[node.name,node.neighbors.size+(node.neighbors.size===1?' conexión':' conexiones'),...names].join(' · '):'';
   }
   const {timing,clamp,readingTime,createPlanner,createClock}=window.recorridoLugarEntre;
   const clock=createClock(), planner=createPlanner(map,id=>!failedImages.has(id),categories.map(category=>category.id));
@@ -330,32 +308,51 @@
     });
     return el;
   }
+  let detailTimer=0;
   function placeDetail(node){
     const image=elements.get(node.id)?.getBoundingClientRect();
     if(!image)return;
     detail.dataset.node=node.id;
-    const mobile=innerWidth<=700;
-    detail.style.width=mobile?'calc(100vw - 1.1rem)':`${Math.min(420,innerWidth-32)}px`;
+    const width=Math.min(420,innerWidth-20);
+    detail.style.width=`${width}px`;
     const card=detail.getBoundingClientRect();
-    detail.style.right='auto';
-    detail.style.bottom='auto';
-    if(mobile){
-      const above=image.top+image.height/2>innerHeight/2;
-      detail.style.left='0.55rem';
-      detail.style.top=`${above?16:Math.max(16,innerHeight-card.height-76)}px`;
-      detail.dataset.side=above?'top':'bottom';
+    const centerX=image.left+image.width/2;
+    const centerY=image.top+image.height/2;
+    detail.style.left=`${clamp(centerX-card.width/2,10,innerWidth-card.width-10)}px`;
+    detail.style.top=`${clamp(centerY-card.height/2,10,innerHeight-card.height-10)}px`;
+  }
+  function closeDetail(immediate=false){
+    if(detail.hidden)return;
+    clearTimeout(detailTimer);
+    const id=detail.dataset.node;
+    elements.get(id)?.classList.remove('flipped');
+    elements.get(id)?.setAttribute('aria-pressed','false');
+    if(immediate){
+      detail.hidden=true;
+      detail.classList.remove('turning-forward','turning-back');
+      delete detail.dataset.node;
       return;
     }
-    const onRight=image.left+image.width/2<innerWidth/2;
-    const left=onRight?image.right+18:image.left-card.width-18;
-    detail.style.left=`${clamp(left,16,innerWidth-card.width-16)}px`;
-    detail.style.top=`${clamp(image.top+image.height/2-card.height/2,16,innerHeight-card.height-16)}px`;
-    detail.dataset.side=onRight?'right':'left';
+    detail.classList.remove('turning-forward');
+    detail.classList.add('turning-back');
+    detailTimer=setTimeout(()=>{
+      if(detail.dataset.node!==id)return;
+      detail.hidden=true;
+      detail.classList.remove('turning-back');
+      delete detail.dataset.node;
+    },300);
   }
   function showDetail(node,nextId,chosenLink){
-    const close=button('×',()=>{detail.hidden=true;});
+    if(!detail.hidden&&detail.dataset.node!==node.id)closeDetail(true);
+    clearTimeout(detailTimer);
+    if(detail.dataset.node&&detail.dataset.node!==node.id){
+      elements.get(detail.dataset.node)?.classList.remove('flipped');
+      elements.get(detail.dataset.node)?.setAttribute('aria-pressed','false');
+    }
+    const close=button('↶',()=>{closeDetail();inspect(null);});
     close.className='detail-close';
-    close.setAttribute('aria-label','Cerrar ficha');
+    close.setAttribute('aria-label','Volver a la imagen');
+    close.title='Volver a la imagen';
     detail.replaceChildren(
       close,
       html('p',mediaKind(node)+' · '+(node.zone==='proyecto'?'Propuesta del grupo · Encuentro hipotético':node.moment),'eyebrow'),
@@ -467,16 +464,28 @@
       detail.append(source);
       if(sources.length>1)detail.append(disclosure('Más fuentes',...sources.slice(1).map(link=>{const p=html('p');p.append(link);return p;})));
     }
-    if(state==='free') {
+    if(state!=='auto') {
       const actions=html('div',null,'detail-actions');
       actions.append(button('Iniciar recorrido desde aquí',()=>begin(node.id)));
       detail.append(actions);
     }
     detail.hidden=false;
+    detail.classList.remove('turning-back');
+    detail.classList.add('turning-forward');
+    elements.get(node.id)?.classList.add('flipped');
+    elements.get(node.id)?.setAttribute('aria-pressed','true');
     detail.scrollTop=0;
-    detail.style.left='0px';
-    detail.style.top='0px';
     placeDetail(node);
+  }
+  function toggleNodeCard(node){
+    if(!detail.hidden&&detail.dataset.node===node.id){closeDetail();inspect(null);return;}
+    if(state==='auto')pause();
+    if(!detail.hidden)closeDetail(true);
+    selected=node.id;
+    main.dataset.node=node.id;
+    inspect(node.id);
+    showDetail(node);
+    showControls();
   }
   window.addEventListener('resize',()=>{
     if(!detail.hidden&&detail.dataset.node){const node=map.nodes.get(detail.dataset.node);if(node)placeDetail(node);}
@@ -488,7 +497,7 @@
     resetNetwork();
     inspect(null);
     mark(null);
-    detail.hidden=true;
+    closeDetail(true);
     setState('auto');
     if(automatic)hideControls();
     else showControls();
@@ -560,7 +569,7 @@
         setPhase('observacion');
         if(!await wait(readingTime(node,choice?.edge),token))return;
         if(next&&!failedImages.has(next)){
-          detail.hidden=true;
+          closeDetail(true);
           id=next;
           continue;
         }
@@ -574,7 +583,7 @@
         if(token!==generation)return;
         console.warn('Lugar entre · recuperando el recorrido',error);
         mark(null);
-        detail.hidden=true;
+        closeDetail(true);
         setView(view);
         setPhase('contexto');
         if(!await wait(timing.overview,token))return;
@@ -587,7 +596,7 @@
   }
   async function recoverContext(token,endOfCycle){
     setPhase('contexto');
-    detail.hidden=true;
+    closeDetail(true);
     mark(null);
     if(moving.some((value,index)=>Math.abs(value-view[index])>.01)&&!await camera(view,token))return false;
     if(endOfCycle&&!await revealNetwork(token))return false;
@@ -604,7 +613,7 @@
     delete main.dataset.node;
     inspect(null);
     mark(null);
-    detail.hidden=true;
+    closeDetail(true);
     revealNetworkNow();
     setState('overview');
     showControls();
@@ -619,20 +628,9 @@
   }
   function resume(){
     setState('auto');
-    detail.hidden=true;
+    closeDetail(true);
     clock.resume();
     showControls();
-  }
-  async function focusFree(id){
-    const token=interrupt();
-    selected=id;
-    detail.hidden=true;
-    setState('free');
-    mark(id);
-    if(await camera(targetFrame(map.nodes.get(id)),token)){
-      if(!featuredImage(map.nodes.get(id)))showDetail(map.nodes.get(id));
-      scheduleInstallation();
-    }
   }
   function scheduleInstallation(){
     clearTimeout(idleTimer);
@@ -659,10 +657,11 @@
   $('#pause').onclick=()=>state==='paused'?resume():pause();
   $('#explore').onclick=()=>{
     interrupt();
+    revealNetworkNow();
     mark(selected);
     setState('free');
     if(selected)showDetail(map.nodes.get(selected));
-    else detail.hidden=true;
+    else closeDetail(true);
     showControls();
     scheduleInstallation();
   };

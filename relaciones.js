@@ -47,19 +47,24 @@
   function route(a, b, obstacles) {
     const dx = b.x - a.x, dy = b.y - a.y;
     const length = Math.hypot(dx, dy);
-    const limit = Math.min(280, length * .31);
+    const limit = Math.min(510, length * .42);
+    const pair=[a.id,b.id].sort().join('|');
+    let hash=2166136261;
+    for(const character of pair)hash=Math.imul(hash^character.charCodeAt(0),16777619);
+    const lanes=[-1,-.72,-.44,-.16,.16,.44,.72,1];
+    const target=lanes[(hash>>>0)%lanes.length]*limit;
     let best;
-    for (const offset of [0, limit * .34, -limit * .34, limit * .68, -limit * .68, limit, -limit]) {
+    for (const offset of [...new Set([target,0,limit*.34,-limit*.34,limit*.68,-limit*.68,limit,-limit])]) {
       const x = (a.x + b.x) / 2 - dy / length * offset;
       const y = (a.y + b.y) / 2 + dx / length * offset;
       const [ax, ay] = border(a, x, y);
       const [bx, by] = border(b, x, y);
-      let cost = Math.abs(offset) * .003;
+      let cost = Math.abs(offset-target) * .001;
       for (let t = .04; t < 1; t += .04) {
         const px = (1 - t) ** 2 * ax + 2 * (1 - t) * t * x + t ** 2 * bx;
         const py = (1 - t) ** 2 * ay + 2 * (1 - t) * t * y + t ** 2 * by;
         if (obstacles.some(box => box.id !== a.id && box.id !== b.id &&
-          px > box.x && px < box.x + box.width && py > box.y && py < box.y + box.height)) cost++;
+          px > box.x && px < box.x + box.width && py > box.y && py < box.y + box.height)) cost+=.025;
       }
       if (!best || cost < best.cost) best = {cost, path: `M ${ax} ${ay} Q ${x} ${y} ${bx} ${by}`};
     }
