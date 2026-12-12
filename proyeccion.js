@@ -637,7 +637,7 @@
   function scheduleInstallation(){
     clearTimeout(idleTimer);
     if(installation&&(state==='overview'||state==='free')){
-      idleTimer=setTimeout(()=>begin(planner.seed(),true),state==='free'?timing.idle:timing.overview);
+      idleTimer=setTimeout(()=>begin('E56',true),state==='free'?timing.idle:timing.overview);
     }
   }
   async function toggleFullscreen(){
@@ -674,7 +674,7 @@
       try{await document.documentElement.requestFullscreen();}catch{}
     }
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    begin(selected||'E57',true);
+    begin('E56',true);
   };
   $('#install').onclick=startInstallation;
   $('#fullscreen').onclick=toggleFullscreen;
