@@ -253,6 +253,13 @@ window.proyeccion = {
         "url": "https://www.bibliotecanacionaldigital.gob.cl/colecciones/BND/00/PE/PE0001176_0869.pdf#page=1"
       },
       "photo": "imagenes/507866d0d0bd81ae.jpg",
+      "relatedImages": [
+        {
+          "src": "imagenes/mssa-discursos-inauguracion-1972.jpg",
+          "alt": "Fragmento de los discursos de Salvador Allende y Mário Pedrosa durante la inauguración del Museo de la Solidaridad.",
+          "caption": "Discursos de Salvador Allende y Mário Pedrosa en la inauguración de la primera muestra del Museo de la Solidaridad, 1972."
+        }
+      ],
       "pages": [],
       "records": [
         {
@@ -281,6 +288,13 @@ window.proyeccion = {
         "url": "https://www.mssa.cl/wp-content/uploads/2016/05/Folio-046-A-los-artistas-del-mundo.pdf"
       },
       "photo": "imagenes/kazuya-sakai-pintura.jpg",
+      "relatedImages": [
+        {
+          "src": "imagenes/eduardo-rodriguez-ojo-1972.jpg",
+          "alt": "Ojo, obra lumínica de Eduardo Rodríguez, 1972.",
+          "caption": "Eduardo Rodríguez, Ojo, 1972. Obra donada vinculada al entorno experimental del Di Tella."
+        }
+      ],
       "pages": [],
       "records": [
         {
@@ -309,6 +323,18 @@ window.proyeccion = {
         "url": "https://archivo.mssa.cl/Detail/objects/12360"
       },
       "photo": "imagenes/3cbe28c352e63da9.jpg",
+      "relatedImages": [
+        {
+          "src": "imagenes/mssa-documento-memorandum-envios-p1.png",
+          "alt": "Memorándum del Comité Internacional de Solidaridad Artística con Chile, Santiago, marzo de 1972.",
+          "caption": "Memorándum sobre el envío y la recepción de obras, 23 de marzo de 1972."
+        },
+        {
+          "src": "imagenes/mssa-comite-ejecutivo-cisac-1971.jpg",
+          "alt": "Documento con la nómina del Comité Ejecutivo del Comité Internacional de Solidaridad Artística con Chile.",
+          "caption": "Nómina del Comité Ejecutivo del CISAC, incluida en el documento de imágenes compartido por el equipo."
+        }
+      ],
       "pages": [],
       "records": [
         {
@@ -428,6 +454,43 @@ window.proyeccion = {
         "label": "Marta Minujín, ¡Revuélquese y viva!, 1964. Registro de la obra incluido en el documento de imágenes compartido por el equipo."
       },
       "photo": "imagenes/ditella-revuelquese-y-viva-registro.png",
+      "relatedImages": [
+        {
+          "src": "imagenes/ditella-bases-premio-1961.png",
+          "alt": "Documento con las bases del Premio Instituto Torcuato Di Tella de 1961.",
+          "caption": "Bases del Premio Instituto Torcuato Di Tella, 1961. Documento relacionado con la circulación de artistas entre Buenos Aires y Santiago."
+        },
+        {
+          "src": "imagenes/romulo-maccio-escalas-1968.jpg",
+          "alt": "Escalas, obra de Rómulo Macció, 1968.",
+          "caption": "Rómulo Macció, Escalas, 1968."
+        },
+        {
+          "src": "imagenes/clorindo-testa-ondulacion-1965.jpg",
+          "alt": "Ondulación, obra de Clorindo Testa, 1965.",
+          "caption": "Clorindo Testa, Ondulación, 1965."
+        },
+        {
+          "src": "imagenes/leon-ferrari-civilizacion-occidental-cristiana-1965.jpg",
+          "alt": "La civilización occidental y cristiana, obra de León Ferrari, 1965.",
+          "caption": "León Ferrari, La civilización occidental y cristiana, 1965. Presentada al Premio Di Tella y censurada antes de abrir al público."
+        },
+        {
+          "src": "imagenes/happening-jabali-difunto-1966.jpg",
+          "alt": "Recorte periodístico sobre Happening para un jabalí difunto, 1966.",
+          "caption": "Eduardo Costa, Raúl Escari y Roberto Jacoby, Happening para un jabalí difunto, 1966. Registro de un happening mediático ficticio."
+        },
+        {
+          "src": "imagenes/david-lamelas-estructuras-primarias-1967.jpg",
+          "alt": "Estructuras primarias II, también llamada Ambientación acústica, de David Lamelas, 1967.",
+          "caption": "David Lamelas, Estructuras primarias II / Ambientación acústica, 1967."
+        },
+        {
+          "src": "imagenes/alberto-greco-senalamientos-1963.jpg",
+          "alt": "Alberto Greco junto a un señalamiento de Vivo-Dito.",
+          "caption": "Alberto Greco, 20.000 años de historia / Señalamientos, 1963–1965."
+        }
+      ],
       "pages": [],
       "records": [
         {
@@ -1433,6 +1496,28 @@ window.proyeccion = {
       },
       "alternateSource": "https://repositorio.utdt.edu/server/api/core/bitstreams/91a40ff0-92b2-4d16-8f81-28e431b06f2f/content",
       "photo": "imagenes/julio-le-parc-di-tella.jpg",
+      "relatedImages": [
+        {
+          "src": "imagenes/julio-le-parc-taller-mirsa.jpg",
+          "alt": "Julio Le Parc en su taller durante la etapa del MIRSA.",
+          "caption": "Taller de Julio Le Parc. En la etapa del MIRSA, su taller apoyó el resguardo de obras y la coordinación de exposiciones."
+        },
+        {
+          "src": "imagenes/julio-le-parc-serie-23-1976.jpg",
+          "alt": "Serie 23, número 14-2, obra de Julio Le Parc, 1976.",
+          "caption": "Julio Le Parc, Serie 23 Nr. 14-2, 1976."
+        },
+        {
+          "src": "imagenes/mirsa-ficha-donacion-1975-1990.png",
+          "alt": "Ficha de donación del Museo Internacional de la Resistencia Salvador Allende.",
+          "caption": "Ficha de donación del Museo Internacional de la Resistencia Salvador Allende, 1975–1990."
+        },
+        {
+          "src": "imagenes/mirsa-comunicado-1977.jpg",
+          "alt": "Comunicado de 1977 sobre las actividades del MIRSA en distintos países.",
+          "caption": "Comunicado sobre las actividades internacionales del MIRSA, 1977."
+        }
+      ],
       "pages": [],
       "records": [],
       "isCatalog": false
@@ -1453,6 +1538,18 @@ window.proyeccion = {
       },
       "alternateSource": "https://repositorio.utdt.edu/server/api/core/bitstreams/91a40ff0-92b2-4d16-8f81-28e431b06f2f/content",
       "photo": "imagenes/luis-felipe-noe-retrato.jpg",
+      "relatedImages": [
+        {
+          "src": "imagenes/noe-civilizacion-occidental-1962.jpg",
+          "alt": "Obra Introducción a la comprensión de la civilización occidental y cristiana, Luis Felipe Noé, 1962.",
+          "caption": "Luis Felipe Noé, Introducción a la comprensión de la civilización occidental y cristiana, 1962."
+        },
+        {
+          "src": "imagenes/noe-esto-no-tiene-nombre-ii-1976.jpg",
+          "alt": "Esto no tiene nombre II, de la serie América Latina No Tiene Nombre, Luis Felipe Noé, 1976.",
+          "caption": "Luis Felipe Noé, Esto no tiene nombre II, serie América Latina No Tiene Nombre, 1976. Obra de la colección del MSSA."
+        }
+      ],
       "pages": [],
       "records": [],
       "isCatalog": false

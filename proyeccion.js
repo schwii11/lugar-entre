@@ -69,27 +69,14 @@
   const thread=svgEl('path',{class:'thread',pathLength:1});
   const threadLayer=svgEl('g',{'aria-hidden':true});
   threadLayer.append(thread);
-  const legend=svgEl('g',{class:'labels','aria-hidden':true});
   const pieces=svgEl('g');
   const obstacles=[...map.nodes.values()].map(node=>({
     id:node.id,x:node.x-Math.max(node.w/2,node.photo?0:node.id.length*6.5),y:node.y-node.h/2,
     width:Math.max(node.w,node.photo?0:node.id.length*13),height:node.h
   }));
-  world.append(wires,threadLayer,legend,pieces);
+  world.append(wires,threadLayer,pieces);
   svg.append(world);
   main.append(svg);
-  const label=(text,x,y,cls)=>{const element=svgEl('text',{x,y,class:cls},text);legend.append(element);return element;};
-  const rule=(x1,y1,x2,y2,cls='map-rule')=>legend.append(svgEl('line',{x1,y1,x2,y2,class:cls}));
-  const titleLugar=label('Lugar',76,190,'mast');
-  const titleEntre=label('entre',0,190,'mast mast-between');
-  titleEntre.setAttribute('x',String(76+titleLugar.getComputedTextLength()+38));
-  label('Del hormigón al neón',86,285,'subtitle');
-  rule(82,322,2100,322,'header-rule');
-  label('Museo de la Solidaridad',86,390,'institution');
-  label('Instituto Torcuato Di Tella',86,460,'institution');
-  label('ENCUENTRO HIPOTÉTICO',86,520,'plate project-label');
-  label('EDIFICIO DEFENSA DE LA RAZA',86,555,'plate accent');
-  label('ÁREA DE CADA IMAGEN = NÚMERO DE VÍNCULOS',86,600,'plate accent');
   const activeEdges=new Map(), elements=new Map();
   const types={documental:'Vínculo documentado',curatorial:'Lectura del grupo',proyecto:'Vínculo con la propuesta'};
   for(const [key,edges] of map.bundles){
@@ -366,17 +353,18 @@
       const homePhoto=external('Ver foto de Pedrosa con artistas en su casa, c. 1953',node.alternateSource);
       if(homePhoto)detail.append(homePhoto);
     }
-    if(node.relatedImage){
+    const relatedImages=node.relatedImages||(node.relatedImage?[node.relatedImage]:[]);
+    for(const relatedImage of relatedImages){
       const figure=html('figure',null,'related-artwork');
       const image=html('img');
-      image.src=node.relatedImage.src;
-      image.alt=node.relatedImage.alt;
+      image.src=relatedImage.src;
+      image.alt=relatedImage.alt;
       image.loading='lazy';
       image.decoding='async';
-      figure.append(image,html('figcaption',node.relatedImage.caption,'muted'));
-      if(node.relatedImage.source){
+      figure.append(image,html('figcaption',relatedImage.caption,'muted'));
+      if(relatedImage.source){
         const credit=html('p',null,'artwork-credit');
-        const source=external('Ver fuente de la imagen',node.relatedImage.source);
+        const source=external('Ver fuente de la imagen',relatedImage.source);
         if(source)credit.append(source);
         if(credit.childNodes.length)figure.append(credit);
       }
