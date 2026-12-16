@@ -425,10 +425,9 @@ window.proyeccion = {
       "description": "Centro de Artes Visuales del ITDT. Su programa abarcó premios, prácticas experimentales y obras pop; el cierre de 1970 queda como dato de contexto, sin una escena fotográfica separada.",
       "source": "https://itdt.edu/0centro-de-artes-visuales/",
       "credits": {
-        "label": "Marta Minujín, Revuélquese y viva, 1964, obra del CAV. El eje pop de la ficha E35 se integra aquí; no queda como escena aparte.",
-        "url": "https://itdt.edu/0centro-de-artes-visuales/"
+        "label": "Marta Minujín, ¡Revuélquese y viva!, 1964. Registro de la obra incluido en el documento de imágenes compartido por el equipo."
       },
-      "photo": "imagenes/ditella-cav-revuelquese-y-viva.jpg",
+      "photo": "imagenes/ditella-revuelquese-y-viva-registro.png",
       "pages": [],
       "records": [
         {
@@ -437,7 +436,7 @@ window.proyeccion = {
           "moment": "Gestación de la experimentación",
           "description": "Centro del Di Tella dedicado a la vanguardia artística.",
           "source": "https://itdt.edu/0centro-de-artes-visuales/",
-          "image": "imagenes/ditella-cav-revuelquese-y-viva.jpg"
+          "image": "imagenes/ditella-revuelquese-y-viva-registro.png"
         },
         {
           "date": "1970",
@@ -461,10 +460,9 @@ window.proyeccion = {
       "description": "Centro dedicado a prácticas y lenguajes audiovisuales.",
       "source": "https://itdt.edu/historia/",
       "credits": {
-        "label": "Registro de una escena del Centro de Experimentación Audiovisual, archivo fotográfico del ITDT.",
-        "url": "https://itdt.edu/0centro-de-experimentacion-audiovisual/"
+        "label": "Marta Minujín, Simultaneidad en simultaneidad, 1966. Registro de la acción audiovisual incluido en el documento de imágenes compartido por el equipo."
       },
-      "photo": "imagenes/ditella-cea-archivo-escena-1960s.jpg",
+      "photo": "imagenes/ditella-simultaneidad-1966.png",
       "pages": [],
       "records": [
         {
@@ -473,7 +471,7 @@ window.proyeccion = {
           "moment": "Gestación de la experimentación",
           "description": "Centro dedicado a prácticas y lenguajes audiovisuales.",
           "source": "https://itdt.edu/0centro-de-experimentacion-audiovisual/",
-          "image": "imagenes/ditella-cea-archivo-escena-1960s.jpg"
+          "image": "imagenes/ditella-simultaneidad-1966.png"
         }
       ],
       "isCatalog": true
@@ -1200,10 +1198,9 @@ window.proyeccion = {
       "source": "https://archivo.mssa.cl/Detail/objects/3223",
       "credits": null,
       "relatedImage": {
-        "src": "https://upload.wikimedia.org/wikipedia/commons/f/f0/O_Bicho_Linear_-_Lygia_Clark.jpg",
-        "alt": "Bicho Linear, escultura articulada de Lygia Clark, 1960.",
-        "caption": "Bicho Linear, Lygia Clark, 1960. Referencia a la experimentación participativa de esta red; la obra no forma parte de la carta.",
-        "source": "https://commons.wikimedia.org/wiki/File:O_Bicho_Linear_-_Lygia_Clark.jpg"
+        "src": "imagenes/lygia-clark-bichos-mssa.png",
+        "alt": "Escultura articulada Bichos de Lygia Clark.",
+        "caption": "Lygia Clark, serie Bichos (1960–1965), colección MSSA. Obra relacionada con la carta; no forma parte del documento epistolar."
       },
       "photo": "imagenes/5548621cd47005c8.jpg",
       "pages": [
@@ -1395,10 +1392,9 @@ window.proyeccion = {
       "description": "La censura de una de las instalaciones desencadenó el retiro de las obras de Experiencias 1968.",
       "source": "https://www.moma.org/collection/works/187729?locale=es",
       "credits": {
-        "label": "Artículo contemporáneo sobre la censura a Roberto Plate, revista Así, junio de 1968",
-        "url": "https://archivosenuso.org/viewer/2235"
+        "label": "Roberto Plate, El baño, 1968. Registro de la instalación reproducido en el documento de imágenes compartido por el equipo."
       },
-      "photo": "imagenes/ditella-censura-prensa-1968.jpg",
+      "photo": "imagenes/roberto-plate-el-bano-1968.png",
       "pages": [],
       "records": [],
       "isCatalog": false

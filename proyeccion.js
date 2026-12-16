@@ -374,10 +374,12 @@
       image.loading='lazy';
       image.decoding='async';
       figure.append(image,html('figcaption',node.relatedImage.caption,'muted'));
-      const credit=html('p',null,'artwork-credit');
-      const source=external('Ver imagen, autoría y licencia CC BY-SA 4.0',node.relatedImage.source);
-      if(source)credit.append(source);
-      figure.append(credit);
+      if(node.relatedImage.source){
+        const credit=html('p',null,'artwork-credit');
+        const source=external('Ver fuente de la imagen',node.relatedImage.source);
+        if(source)credit.append(source);
+        if(credit.childNodes.length)figure.append(credit);
+      }
       detail.append(figure);
     }
     const review=imageReview.get(node.id);

@@ -240,7 +240,7 @@ window.catalogoUtopias = {
     ],
     [
       "E21",
-      "imagenes/ditella-cav-revuelquese-y-viva.jpg",
+      "imagenes/ditella-revuelquese-y-viva-registro.png",
       "Centro de Artes Visuales",
       "Espacio",
       "Evento",
@@ -253,11 +253,11 @@ window.catalogoUtopias = {
       "Di Tella",
       "https://itdt.edu/historia/",
       "Gestación de la experimentación",
-      "Marta Minujín, Revuélquese y viva, 1964, obra del CAV. El eje pop de la ficha E35 se integra aquí; no queda como escena aparte."
+      "Marta Minujín, ¡Revuélquese y viva!, 1964. Registro de la obra incluido en el documento de imágenes compartido por el equipo."
     ],
     [
       "E22",
-      "imagenes/ditella-cea-archivo-escena-1960s.jpg",
+      "imagenes/ditella-simultaneidad-1966.png",
       "Centro de Experimentación Audiovisual",
       "Espacio",
       "Agente",
@@ -270,7 +270,7 @@ window.catalogoUtopias = {
       "Di Tella",
       "https://itdt.edu/historia/",
       "Gestación de la experimentación",
-      "Registro de una escena del Centro de Experimentación Audiovisual, archivo fotográfico del ITDT."
+      "Marta Minujín, Simultaneidad en simultaneidad, 1966. Registro de la acción audiovisual incluido en el documento de imágenes compartido por el equipo."
     ],
     [
       "E31",
@@ -857,7 +857,7 @@ window.catalogoUtopias = {
     ],
     [
       "DT-CENSURA",
-      "imagenes/ditella-censura-prensa-1968.jpg",
+      "imagenes/roberto-plate-el-bano-1968.png",
       "Censura de la instalación de Roberto Plate",
       "Evento",
       "Ruptura y transformación",
@@ -1108,10 +1108,10 @@ window.catalogoUtopias = {
     "E19:14": "imagenes/ditella-experiencias-1968.jpg",
     "E20": "imagenes/ditella-florida-cea-performers.jpg",
     "E20:15": "imagenes/ditella-florida-cea-performers.jpg",
-    "E21": "imagenes/ditella-cav-revuelquese-y-viva.jpg",
-    "E21:16": "imagenes/ditella-cav-revuelquese-y-viva.jpg",
-    "E22": "imagenes/ditella-cea-archivo-escena-1960s.jpg",
-    "E22:17": "imagenes/ditella-cea-archivo-escena-1960s.jpg",
+    "E21": "imagenes/ditella-revuelquese-y-viva-registro.png",
+    "E21:16": "imagenes/ditella-revuelquese-y-viva-registro.png",
+    "E22": "imagenes/ditella-simultaneidad-1966.png",
+    "E22:17": "imagenes/ditella-simultaneidad-1966.png",
     "E31": "imagenes/267d07056e4ab6f9.jpg",
     "E31:18": "imagenes/267d07056e4ab6f9.jpg",
     "E34": "imagenes/dce36c9bacdb4915.jpg",
@@ -1178,8 +1178,8 @@ window.catalogoUtopias = {
     "E76:49": "imagenes/3b87421d93abeb01.jpg",
     "E77": "imagenes/22774431f2fde9e3.jpg",
     "E77:50": "imagenes/22774431f2fde9e3.jpg",
-    "DT-CENSURA": "imagenes/ditella-censura-prensa-1968.jpg",
-    "DT-CENSURA:51": "imagenes/ditella-censura-prensa-1968.jpg",
+    "DT-CENSURA": "imagenes/roberto-plate-el-bano-1968.png",
+    "DT-CENSURA:51": "imagenes/roberto-plate-el-bano-1968.png",
     "DT-RETIRO": "imagenes/ditella-retiro-obras-1968.jpg",
     "DT-RETIRO:52": "imagenes/ditella-retiro-obras-1968.jpg",
     "LE-PARC": "imagenes/julio-le-parc-di-tella.jpg",
